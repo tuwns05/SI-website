@@ -11,8 +11,7 @@
   <meta property="og:title" content="Công ty Cổ phần Hệ thống Thông tin SI" />
   <meta property="og:description" content="Kết nối hệ thống, kết nối giá trị. Tư vấn hạ tầng máy tính, chuyển đổi số, AI và hệ thống thông tin nguồn." />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#08090a" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="icon" type="image/webp" href="./src/assets/Logo.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,16 +19,6 @@
     href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Roboto+Slab:wght@600;700&family=Roboto:wght@500;700&display=swap"
     rel="stylesheet"
   />
-  <script>
-    (() => {
-      try {
-        const saved = localStorage.getItem('si-theme');
-        if (saved === 'light' || saved === 'dark') {
-          document.documentElement.classList.add(saved);
-        }
-      } catch {}
-    })();
-  </script>
   <script type="importmap">
     {
       "imports": {
@@ -43,7 +32,7 @@
        1. MINTLIFY COLOR TOKENS + GELEX TYPOGRAPHY & BORDERLESS SYSTEM
        ============================================================ */
     :root {
-      color-scheme: light dark;
+      color-scheme: light;
 
       /* Hero Canvas variables: --a (primary nodes & edges), --b (pointer accent) */
       --a: #0c8c5e;
@@ -79,63 +68,8 @@
       --font-hero: 'Roboto', 'Montserrat', sans-serif;
       --font-kpi: 'Roboto Slab', Georgia, serif;
 
-      --header-h: 69px;
+      --header-h: 84px;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root:not(.light) {
-        --a: #18e299;
-        --b: #ffa723;
-
-        --bg-main: #08090a;
-        --bg-surface: #111216;
-        --bg-card: #0f0f12;
-        --bg-footer: #050607;
-        --bg-dropdown: #111216;
-
-        --text-main: #ffffff;
-        --text-primary: #faf8f5;
-        --text-secondary: #d9d7d4;
-        --text-muted: #969e9b;
-
-        --brand: #18e299;
-        --brand-fill: #0c8c5e;
-        --brand-fill-hover: #14a470;
-        --brand-text: #18e299;
-        --border-hairline: rgba(255, 255, 255, 0.11);
-        --border-input: rgba(255, 255, 255, 0.16);
-        --hero-scrim: rgba(8, 9, 10, 0.82);
-      }
-    }
-
-    html.dark {
-      color-scheme: dark;
-      --a: #18e299;
-      --b: #ffa723;
-
-      --bg-main: #08090a;
-      --bg-surface: #111216;
-      --bg-card: #0f0f12;
-      --bg-footer: #050607;
-      --bg-dropdown: #111216;
-
-      --text-main: #ffffff;
-      --text-primary: #faf8f5;
-      --text-secondary: #d9d7d4;
-      --text-muted: #969e9b;
-
-      --brand: #18e299;
-      --brand-fill: #0c8c5e;
-      --brand-fill-hover: #14a470;
-      --brand-text: #18e299;
-      --border-hairline: rgba(255, 255, 255, 0.11);
-      --border-input: rgba(255, 255, 255, 0.16);
-      --hero-scrim: rgba(8, 9, 10, 0.82);
-    }
-
-    html.light {
-      color-scheme: light;
     }
 
     /* ============================================================
@@ -148,7 +82,6 @@
     }
 
     html {
-      scroll-behavior: smooth;
       font-size: 16px;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
@@ -163,7 +96,6 @@
       background-color: var(--bg-main);
       color: var(--text-main);
       overflow-x: hidden;
-      transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
     }
 
     a {
@@ -239,18 +171,6 @@
       box-shadow: 0 2px 16px rgba(8, 9, 10, 0.08);
     }
 
-    html.dark body.is-scrolled .site-header,
-    html.dark body.solid-header .site-header {
-      box-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root:not(.light) body.is-scrolled .site-header,
-      :root:not(.light) body.solid-header .site-header {
-        box-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
-      }
-    }
-
     .header-inner {
       max-width: 1380px;
       height: 100%;
@@ -270,15 +190,9 @@
     }
 
     .brand img {
-      height: 36px;
+      height: 62px;
       width: auto;
       object-fit: contain;
-    }
-
-    .brand-title {
-      font-size: 14px;
-      font-weight: 600;
-      white-space: nowrap;
     }
 
     .nav-list {
@@ -403,31 +317,6 @@
 
     .header-phone:hover {
       color: var(--brand-text);
-    }
-
-    /* Gelex Circular Utility Button (morphs to solid emerald circle on scroll) */
-    .circle-util-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid currentColor;
-      background: transparent;
-      color: inherit;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.12s var(--ease-out);
-    }
-
-    .circle-util-btn:active {
-      transform: scale(0.95);
-    }
-
-    body.is-scrolled .circle-util-btn,
-    body.solid-header .circle-util-btn {
-      background: var(--brand-fill);
-      border-color: var(--brand-fill);
-      color: #ffffff;
     }
 
     .mobile-menu-btn {
@@ -609,8 +498,8 @@
     .hero-dashboard {
       position: relative;
       width: 100%;
-      min-height: 92vh;
-      min-height: 92svh;
+      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       align-items: center;
       padding: calc(var(--header-h) + 40px) 32px 64px;
@@ -1564,7 +1453,7 @@
     }
 
     .footer-brand-row img {
-      height: 34px;
+      height: 56px;
       width: auto;
     }
 
@@ -1631,31 +1520,6 @@
     .footer-circle-btn:hover {
       border-color: var(--brand-mint);
       background: rgba(24, 226, 153, 0.14);
-    }
-
-    .theme-switch {
-      display: inline-flex;
-      gap: 4px;
-      padding: 3px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    .theme-btn {
-      padding: 4px 10px;
-      border-radius: 6px;
-      border: none;
-      background: transparent;
-      color: rgba(255, 255, 255, 0.65);
-      font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background-color 0.15s var(--ease-out), color 0.15s var(--ease-out);
-    }
-
-    .theme-btn.active {
-      background: var(--brand-fill);
-      color: #ffffff;
     }
 
     .footer-copyright {
@@ -1735,54 +1599,40 @@
 
     #robot-canvas {
       position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+      right: 12px;
+      bottom: 8px;
+      width: 240px;
+      height: 276px;
       pointer-events: none;
       z-index: 95;
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.25s var(--ease-out);
+      will-change: opacity;
     }
 
     .robot-dock-hit {
       position: fixed;
+      right: 28px;
+      bottom: 22px;
+      width: 196px;
+      height: 232px;
       z-index: 102;
       border: none;
       background: transparent;
       padding: 0;
       cursor: pointer;
       display: none;
-      border-radius: 12px;
+      border-radius: 14px;
     }
 
     .robot-dock-hit.active {
       display: block;
     }
 
-    .robot-dock-hint {
-      position: fixed;
-      z-index: 103;
-      font-size: 11px;
-      font-weight: 500;
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: var(--brand-fill);
-      color: #ffffff;
-      pointer-events: none;
-      opacity: 0;
-      transform: translateY(4px);
-      transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out);
-      white-space: nowrap;
-    }
-
-    .robot-dock-hint.visible {
-      opacity: 0.94;
-      transform: translateY(0);
-    }
-
     .robot-greeting {
       position: fixed;
+      right: 242px;
+      bottom: 42px;
       z-index: 105;
       width: min(336px, calc(100vw - 32px));
       padding: 20px;
@@ -1791,6 +1641,7 @@
       box-shadow: 0 14px 36px rgba(8, 9, 10, 0.16);
       opacity: 0;
       visibility: hidden;
+      pointer-events: none;
       transform: translateY(8px);
       transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out), visibility 0.2s;
     }
@@ -1798,6 +1649,7 @@
     .robot-greeting.open {
       opacity: 1;
       visibility: visible;
+      pointer-events: auto;
       transform: translateY(0);
     }
 
@@ -1864,18 +1716,46 @@
       }
     }
 
+    @media (max-width: 900px) {
+      #robot-canvas {
+        right: 4px;
+        bottom: 4px;
+        width: 170px;
+        height: 196px;
+      }
+
+      .robot-dock-hit {
+        right: 14px;
+        bottom: 14px;
+        width: 140px;
+        height: 164px;
+      }
+
+      .robot-greeting {
+        left: 16px;
+        right: 16px;
+        bottom: 204px;
+        width: auto;
+      }
+    }
+
     @media (max-width: 680px) {
+      :root {
+        --header-h: 72px;
+      }
+
       .header-inner {
         padding: 0 18px;
       }
 
-      .brand-title {
-        display: none;
+      .brand img {
+        height: 50px;
       }
 
       .hero-dashboard {
-        padding: calc(var(--header-h) + 20px) 16px 48px;
-        min-height: 86svh;
+        padding: calc(var(--header-h) + 20px) 16px 76px;
+        min-height: 100vh;
+        min-height: 100dvh;
       }
 
       .hero-copy-box {
@@ -1938,8 +1818,7 @@
   <header class="site-header" role="banner">
     <div class="header-inner">
       <a href="#/" class="brand" data-page-link="home" aria-label="Công ty Cổ phần Hệ thống Thông tin SI">
-        <img src="./src/assets/Logo.webp" alt="Logo Công ty Cổ phần Hệ thống Thông tin SI" height="36" />
-        <span class="brand-title">SI Systems</span>
+        <img src="./src/assets/Logo.webp" alt="Logo Công ty Cổ phần Hệ thống Thông tin SI" height="62" />
       </a>
 
       <nav aria-label="Điều hướng chính">
@@ -1970,12 +1849,6 @@
 
       <div class="header-utils">
         <a href="tel:0347775677" class="header-phone" data-smile-cta>0347 775 677</a>
-        <button type="button" class="circle-util-btn" id="header-theme-btn" aria-label="Đổi chế độ sáng hoặc tối" title="Đổi giao diện Sáng / Tối">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <circle cx="12" cy="12" r="4"/>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-          </svg>
-        </button>
         <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Mở menu điều hướng">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="4" y1="7" x2="20" y2="7"/>
@@ -1990,7 +1863,7 @@
   <!-- Gelex Full-Screen Mobile Overlay Drawer -->
   <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
     <div class="mobile-drawer-head">
-      <img src="./src/assets/Logo.webp" alt="SI" height="32" />
+      <img src="./src/assets/Logo.webp" alt="SI" height="52" />
       <button type="button" class="mobile-drawer-close" id="mobile-drawer-close" aria-label="Đóng menu">×</button>
     </div>
     <nav class="mobile-drawer-nav" aria-label="Menu di động">
@@ -2068,7 +1941,7 @@
             </svg>
           </article>
           <div class="checker-photo">
-            <img src="./src/assets/images/pillar-infra.webp" alt="Hạ tầng máy chủ và trung tâm dữ liệu" loading="lazy" />
+            <img src="./src/assets/images/pillar-infra.webp" alt="Hạ tầng máy chủ và trung tâm dữ liệu" loading="lazy" decoding="async" />
           </div>
 
           <article class="checker-text">
@@ -2082,11 +1955,11 @@
             </svg>
           </article>
           <div class="checker-photo">
-            <img src="./src/assets/images/pillar-ai.webp" alt="Trung tâm vận hành trí tuệ nhân tạo" loading="lazy" />
+            <img src="./src/assets/images/pillar-ai.webp" alt="Trung tâm vận hành trí tuệ nhân tạo" loading="lazy" decoding="async" />
           </div>
 
           <div class="checker-photo">
-            <img src="./src/assets/images/pillar-dx.webp" alt="Kiến trúc chuyển đổi số doanh nghiệp" loading="lazy" />
+            <img src="./src/assets/images/pillar-dx.webp" alt="Kiến trúc chuyển đổi số doanh nghiệp" loading="lazy" decoding="async" />
           </div>
           <article class="checker-text">
             <div>
@@ -2101,7 +1974,7 @@
           </article>
 
           <div class="checker-photo">
-            <img src="./src/assets/images/pillar-broadcast.webp" alt="Hệ thống thông tin nguồn và truyền thanh số" loading="lazy" />
+            <img src="./src/assets/images/pillar-broadcast.webp" alt="Hệ thống thông tin nguồn và truyền thanh số" loading="lazy" decoding="async" />
           </div>
           <article class="checker-text">
             <div>
@@ -2182,7 +2055,7 @@
 
       <!-- Band 5: Định hướng phát triển (Gelex 400px Full-Bleed Vision Carousel) -->
       <section class="band-vision" aria-label="Định hướng phát triển">
-        <img src="./src/assets/images/banner-vision.webp" alt="Không gian kiến trúc kính hiện đại" class="band-vision-bg" loading="lazy" />
+        <img src="./src/assets/images/banner-vision.webp" alt="Không gian kiến trúc kính hiện đại" class="band-vision-bg" loading="lazy" decoding="async" />
         <button type="button" class="vision-nav-btn prev" id="vision-prev" aria-label="Nội dung trước">
           <svg width="20" height="44" viewBox="0 0 20 44" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 4L4 22l12 18"/></svg>
         </button>
@@ -2252,14 +2125,14 @@
       <!-- Gelex 50/50 Vision & Mission Split -->
       <section class="vision-mission-split" id="about-vm">
         <article class="vm-panel">
-          <img src="./src/assets/images/pillar-dx.webp" alt="Tầm nhìn công nghệ SI" loading="lazy" />
+          <img src="./src/assets/images/pillar-dx.webp" alt="Tầm nhìn công nghệ SI" loading="lazy" decoding="async" />
           <div class="vm-panel-inner">
             <h2>Tầm nhìn</h2>
             <p>Trở thành đối tác công nghệ tin cậy trong tư vấn hạ tầng CNTT, chuyển đổi số và triển khai các nền tảng trí tuệ nhân tạo ứng dụng thực chất cho cơ quan, đơn vị và doanh nghiệp.</p>
           </div>
         </article>
         <article class="vm-panel">
-          <img src="./src/assets/images/pillar-infra.webp" alt="Sứ mệnh kết nối hệ thống" loading="lazy" />
+          <img src="./src/assets/images/pillar-infra.webp" alt="Sứ mệnh kết nối hệ thống" loading="lazy" decoding="async" />
           <div class="vm-panel-inner">
             <h2>Sứ mệnh</h2>
             <p>Kết nối đồng bộ hạ tầng máy tính, dữ liệu nguồn và các công cụ AI hiện đại nhằm nâng cao hiệu quả quản trị, truyền thông cơ sở và phục vụ người dân.</p>
@@ -2269,7 +2142,7 @@
 
       <!-- Gelex Core Values Dark Banner -->
       <section class="core-values-banner" id="about-values">
-        <img src="./src/assets/images/banner-vision.webp" alt="Giá trị cốt lõi SI" loading="lazy" />
+        <img src="./src/assets/images/banner-vision.webp" alt="Giá trị cốt lõi SI" loading="lazy" decoding="async" />
         <div class="core-values-inner">
           <h2 style="font-size:28px;font-weight:500;">Giá trị cốt lõi</h2>
           <div class="core-values-cols">
@@ -2342,7 +2215,7 @@
             </button>
           </div>
           <div class="zigzag-photo">
-            <img src="./src/assets/images/pillar-ai.webp" alt="Giải pháp Chuyển đổi số và Trí tuệ nhân tạo" loading="lazy" />
+            <img src="./src/assets/images/pillar-ai.webp" alt="Giải pháp Chuyển đổi số và Trí tuệ nhân tạo" loading="lazy" decoding="async" />
           </div>
         </article>
 
@@ -2365,7 +2238,7 @@
             </button>
           </div>
           <div class="zigzag-photo">
-            <img src="./src/assets/images/pillar-dx.webp" alt="Hệ thống thông tin nguồn" loading="lazy" />
+            <img src="./src/assets/images/pillar-dx.webp" alt="Hệ thống thông tin nguồn" loading="lazy" decoding="async" />
           </div>
         </article>
 
@@ -2388,7 +2261,7 @@
             </button>
           </div>
           <div class="zigzag-photo">
-            <img src="./src/assets/images/pillar-broadcast.webp" alt="Giải pháp Truyền thanh thông minh thế hệ mới" loading="lazy" />
+            <img src="./src/assets/images/pillar-broadcast.webp" alt="Giải pháp Truyền thanh thông minh thế hệ mới" loading="lazy" decoding="async" />
           </div>
         </article>
 
@@ -2411,7 +2284,7 @@
             </button>
           </div>
           <div class="zigzag-photo">
-            <img src="./src/assets/images/pillar-infra.webp" alt="Triển khai trợ lý ảo AI tại tỉnh Gia Lai" loading="lazy" />
+            <img src="./src/assets/images/pillar-infra.webp" alt="Triển khai trợ lý ảo AI tại tỉnh Gia Lai" loading="lazy" decoding="async" />
           </div>
         </article>
       </section>
@@ -2575,7 +2448,7 @@
     <div class="footer-inner">
       <div>
         <div class="footer-brand-row">
-          <img src="./src/assets/Logo.webp" alt="SI" height="34" />
+          <img src="./src/assets/Logo.webp" alt="SI" height="56" />
           <h2 class="footer-legal-title">Công ty Cổ phần Hệ thống Thông tin SI</h2>
         </div>
 
@@ -2600,12 +2473,6 @@
           <a href="tel:0347775677" class="footer-circle-btn" aria-label="Gọi 0347775677">Gọi</a>
           <a href="https://zalo.me/0347775677" target="_blank" rel="noopener noreferrer" class="footer-circle-btn" aria-label="Zalo 0347775677">Zalo</a>
           <a href="https://wa.me/84347775677" target="_blank" rel="noopener noreferrer" class="footer-circle-btn" aria-label="WhatsApp 0347775677">WA</a>
-        </div>
-
-        <div class="theme-switch" role="group" aria-label="Chế độ giao diện">
-          <button type="button" class="theme-btn" data-theme-set="light">Sáng</button>
-          <button type="button" class="theme-btn" data-theme-set="dark">Tối</button>
-          <button type="button" class="theme-btn" data-theme-set="system">Hệ thống</button>
         </div>
 
         <div class="footer-copyright">© 2026 Công ty Cổ phần Hệ thống Thông tin SI. Bảo lưu mọi quyền.</div>
@@ -2644,7 +2511,6 @@
     id="robot-dock-hit"
     aria-label="Đại diện số SI — Rê chuột để xem lời chào hoặc nhấn để tới trang Liên hệ"
   ></button>
-  <div class="robot-dock-hint" id="robot-dock-hint" aria-hidden="true">Rê chuột · Xin chào</div>
   <div class="robot-greeting" id="robot-greeting" role="status" aria-live="polite" aria-hidden="true">
     <span class="robot-greeting-tag">Đại diện số SI</span>
     <p class="robot-greeting-text">
@@ -2677,7 +2543,7 @@
 
       // 2. Đường kẻ chạy chéo kiểu Mintlify
       ribbonStrands: 17,       // Số sợi đường cong song song tạo dải ruy-băng
-      ribbonSamples: 56,       // Độ mịn chia đoạn theo chiều dài sợi
+      ribbonSamples: 30,       // Độ mịn chia đoạn theo chiều dài sợi
       ribbonRevealMs: 1500,    // Thời gian vẽ mở đầu từ trái dưới lên phải trên (ms)
       ribbonSpeed: 0.42,       // Tốc độ uốn lượn tự nhiên của dải sợi
       pulseCount: 4,           // Số xung sáng chạy dọc theo các sợi cùng lúc
@@ -2713,11 +2579,8 @@
 
     const readCanvasPalette = () => {
       const styles = getComputedStyle(document.documentElement);
-      const isDark = document.documentElement.classList.contains('dark') ||
-        (!document.documentElement.classList.contains('light') &&
-         window.matchMedia('(prefers-color-scheme: dark)').matches);
       return {
-        isDark,
+        isDark: false,
         primary: parseCssColorToRgb(styles.getPropertyValue('--a')),
         accent: parseCssColorToRgb(styles.getPropertyValue('--b')),
       };
@@ -2730,15 +2593,92 @@
     const heroCanvas = document.getElementById('hero-network-canvas');
     const heroCtx = heroCanvas.getContext('2d');
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const darkSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
     let paletteState = readCanvasPalette();
     let heroW = 0;
     let heroH = 0;
+    let heroDocLeft = 0;
+    let heroDocTop = 0;
     let heroNodes = [];
     let heroRafId = 0;
     let ribbonStartMs = performance.now();
     const pointerState = { x: 0, y: 0, active: false };
+
+    let isHomeRoute = true;
+    let isHeroInViewport = true;
+    let isTabVisible = !document.hidden;
+
+    const LINK_BUCKET_COUNT = 5;
+    const PTR_BUCKET_COUNT = 4;
+    const linkBuckets = Array.from({ length: LINK_BUCKET_COUNT }, () => []);
+    const linkBucketCounts = new Int32Array(LINK_BUCKET_COUNT);
+    const ptrBuckets = Array.from({ length: PTR_BUCKET_COUNT }, () => []);
+    const ptrBucketCounts = new Int32Array(PTR_BUCKET_COUNT);
+
+    let strandGradients = [];
+    let linkBucketStyles = [];
+    let ptrBucketStyles = [];
+    let nodeFillStyle = '';
+
+    const RIBBON_SAMPLES = HERO_NET_CONFIG.ribbonSamples;
+    const ribbonT = new Float32Array(RIBBON_SAMPLES + 1);
+    const ribbonSinPi = new Float32Array(RIBBON_SAMPLES + 1);
+    const ribbonPow88 = new Float32Array(RIBBON_SAMPLES + 1);
+    const ribbonSinPi115 = new Float32Array(RIBBON_SAMPLES + 1);
+    const ribbonPi215 = new Float32Array(RIBBON_SAMPLES + 1);
+    const ribbonPi11 = new Float32Array(RIBBON_SAMPLES + 1);
+    for (let k = 0; k <= RIBBON_SAMPLES; k++) {
+      const t = k / RIBBON_SAMPLES;
+      ribbonT[k] = t;
+      ribbonSinPi[k] = Math.sin(t * Math.PI);
+      ribbonPow88[k] = Math.pow(t, 0.88);
+      ribbonSinPi115[k] = Math.sin(t * Math.PI * 1.15);
+      ribbonPi215[k] = t * Math.PI * 2.15;
+      ribbonPi11[k] = t * Math.PI * 1.1;
+    }
+
+    const _ribbonPt = { x: 0, y: 0 };
+    const _pulseA = { x: 0, y: 0 };
+    const _pulseB = { x: 0, y: 0 };
+
+    const rebuildHeroRenderCaches = () => {
+      const { primary, accent, isDark } = paletteState;
+      nodeFillStyle = `rgba(${primary.r}, ${primary.g}, ${primary.b}, 0.85)`;
+
+      linkBucketStyles = new Array(LINK_BUCKET_COUNT);
+      for (let b = 0; b < LINK_BUCKET_COUNT; b++) {
+        const a = (((b + 0.5) / LINK_BUCKET_COUNT) * HERO_NET_CONFIG.maxLinkAlpha).toFixed(3);
+        linkBucketStyles[b] = `rgba(${primary.r}, ${primary.g}, ${primary.b}, ${a})`;
+      }
+
+      ptrBucketStyles = new Array(PTR_BUCKET_COUNT);
+      for (let b = 0; b < PTR_BUCKET_COUNT; b++) {
+        const a = (((b + 0.5) / PTR_BUCKET_COUNT) * HERO_NET_CONFIG.maxPointerAlpha).toFixed(3);
+        ptrBucketStyles[b] = `rgba(${accent.r}, ${accent.g}, ${accent.b}, ${a})`;
+      }
+
+      const strands = HERO_NET_CONFIG.ribbonStrands;
+      strandGradients = new Array(strands);
+      if (heroW > 0 && heroH > 0) {
+        const gx0 = -0.04 * heroW;
+        const gy0 = 0.96 * heroH;
+        const gx1 = 0.94 * heroW;
+        const gy1 = -0.04 * heroH;
+        const peakAlpha = isDark ? 0.42 : 0.34;
+        for (let s = 0; s < strands; s++) {
+          const frac = strands > 1 ? s / (strands - 1) : 0;
+          const r = Math.round(lerp(isDark ? 13 : 12, isDark ? 168 : 132, frac));
+          const g = Math.round(lerp(isDark ? 226 : 140, isDark ? 251 : 204, frac));
+          const b = Math.round(lerp(isDark ? 153 : 94, isDark ? 54 : 22, frac));
+          const grad = heroCtx.createLinearGradient(gx0, gy0, gx1, gy1);
+          grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0)`);
+          grad.addColorStop(0.18, `rgba(${r}, ${g}, ${b}, ${peakAlpha})`);
+          grad.addColorStop(0.82, `rgba(${r}, ${g}, ${b}, ${peakAlpha})`);
+          grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+          strandGradients[s] = grad;
+        }
+      }
+    };
 
     const randomSpeed = () => {
       const s = (Math.random() * 2 - 1) * HERO_NET_CONFIG.maxSpeed;
@@ -2761,69 +2701,61 @@
 
       if (heroNodes.length > target) heroNodes.length = target;
       while (heroNodes.length < target) heroNodes.push(createHeroNode(w, h));
-      heroNodes.forEach((n) => {
-        n.x = clamp(n.x, 0, w);
-        n.y = clamp(n.y, 0, h);
-      });
+      for (let i = 0; i < heroNodes.length; i++) {
+        heroNodes[i].x = clamp(heroNodes[i].x, 0, w);
+        heroNodes[i].y = clamp(heroNodes[i].y, 0, h);
+      }
     };
 
-    // Sample point along Mintlify-style braided diagonal curve from bottom-left to top-right
-    const sampleRibbonPoint = (strandIdx, totalStrands, t, elapsedSec, w, h) => {
+    // Sample point along Mintlify-style braided diagonal curve (mutates out to avoid GC)
+    const sampleRibbonPoint = (strandIdx, totalStrands, t, elapsedSec, w, h, out) => {
       const norm = totalStrands > 1 ? strandIdx / (totalStrands - 1) : 0.5;
-      const spread = (norm - 0.5) * 2; // -1 .. +1
-
-      // Diagonal spine sweeping from bottom-left (-4%..18%, 95%) up to top-right (88%, -4%)
+      const spread = (norm - 0.5) * 2;
       const baseX = lerp(-0.04 * w, 0.94 * w, t) + Math.sin(t * Math.PI) * (0.08 * w);
       const baseY = lerp(0.96 * h, -0.04 * h, Math.pow(t, 0.88)) + Math.sin(t * Math.PI * 1.15) * (0.06 * h);
-
-      // Braided waist envelope + smooth undulation
       const envelope = Math.sin(t * Math.PI * 2.15 + elapsedSec * 0.45 + norm * 0.7) * 0.65
         + Math.cos(t * Math.PI * 1.1 - elapsedSec * 0.25) * 0.35;
-      const ribbonWidth = Math.min(w, h) * 0.16;
-      const offset = spread * ribbonWidth * envelope;
+      const offset = spread * Math.min(w, h) * 0.16 * envelope;
+      out.x = baseX + offset * 0.48;
+      out.y = baseY + offset * 0.88;
+    };
 
-      // Normal vector roughly perpendicular to diagonal
-      return {
-        x: baseX + offset * 0.48,
-        y: baseY + offset * 0.88,
-      };
+    const sampleRibbonPointTable = (strandIdx, totalStrands, k, elapsedSec, w, h, out) => {
+      const norm = totalStrands > 1 ? strandIdx / (totalStrands - 1) : 0.5;
+      const spread = (norm - 0.5) * 2;
+      const t = ribbonT[k];
+      const baseX = lerp(-0.04 * w, 0.94 * w, t) + ribbonSinPi[k] * (0.08 * w);
+      const baseY = lerp(0.96 * h, -0.04 * h, ribbonPow88[k]) + ribbonSinPi115[k] * (0.06 * h);
+      const envelope = Math.sin(ribbonPi215[k] + elapsedSec * 0.45 + norm * 0.7) * 0.65
+        + Math.cos(ribbonPi11[k] - elapsedSec * 0.25) * 0.35;
+      const offset = spread * Math.min(w, h) * 0.16 * envelope;
+      out.x = baseX + offset * 0.48;
+      out.y = baseY + offset * 0.88;
     };
 
     const drawMintlifyRibbon = (ctx, elapsedSec, revealProgress) => {
       const strands = HERO_NET_CONFIG.ribbonStrands;
-      const samples = HERO_NET_CONFIG.ribbonSamples;
+      const samples = RIBBON_SAMPLES;
       const isDark = paletteState.isDark;
       const maxT = clamp(revealProgress, 0.02, 1);
+      const fullReveal = maxT >= 1;
 
       ctx.save();
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
+      ctx.lineWidth = 1.15;
 
       for (let s = 0; s < strands; s++) {
-        const frac = strands > 1 ? s / (strands - 1) : 0;
-        // Blend color smoothly across strands: emerald/mint -> lime
-        const r = Math.round(lerp(isDark ? 13 : 12, isDark ? 168 : 132, frac));
-        const g = Math.round(lerp(isDark ? 226 : 140, isDark ? 251 : 204, frac));
-        const b = Math.round(lerp(isDark ? 153 : 94, isDark ? 54 : 22, frac));
-
-        const pStart = sampleRibbonPoint(s, strands, 0, elapsedSec, heroW, heroH);
-        const pEnd = sampleRibbonPoint(s, strands, maxT, elapsedSec, heroW, heroH);
-
-        const grad = ctx.createLinearGradient(pStart.x, pStart.y, pEnd.x, pEnd.y);
-        const peakAlpha = isDark ? 0.42 : 0.34;
-        grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0)`);
-        grad.addColorStop(0.18, `rgba(${r}, ${g}, ${b}, ${peakAlpha})`);
-        grad.addColorStop(0.82, `rgba(${r}, ${g}, ${b}, ${peakAlpha})`);
-        grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
-
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = 1.15;
+        ctx.strokeStyle = strandGradients[s];
         ctx.beginPath();
         for (let k = 0; k <= samples; k++) {
-          const t = (k / samples) * maxT;
-          const pt = sampleRibbonPoint(s, strands, t, elapsedSec, heroW, heroH);
-          if (k === 0) ctx.moveTo(pt.x, pt.y);
-          else ctx.lineTo(pt.x, pt.y);
+          if (fullReveal) {
+            sampleRibbonPointTable(s, strands, k, elapsedSec, heroW, heroH, _ribbonPt);
+          } else {
+            sampleRibbonPoint(s, strands, (k / samples) * maxT, elapsedSec, heroW, heroH, _ribbonPt);
+          }
+          if (k === 0) ctx.moveTo(_ribbonPt.x, _ribbonPt.y);
+          else ctx.lineTo(_ribbonPt.x, _ribbonPt.y);
         }
         ctx.stroke();
       }
@@ -2832,6 +2764,7 @@
       if (revealProgress >= 0.65) {
         const pulses = HERO_NET_CONFIG.pulseCount;
         const len = HERO_NET_CONFIG.pulseLength;
+        ctx.lineWidth = 2.0;
         for (let p = 0; p < pulses; p++) {
           const strandIdx = Math.floor(((p * 4 + 2) % strands));
           const speed = 0.14 + (p % 3) * 0.035;
@@ -2840,28 +2773,27 @@
           const clampedHead = clamp(headT, 0, 1);
           if (clampedHead - tailT < 0.01) continue;
 
-          const pA = sampleRibbonPoint(strandIdx, strands, tailT, elapsedSec, heroW, heroH);
-          const pB = sampleRibbonPoint(strandIdx, strands, clampedHead, elapsedSec, heroW, heroH);
+          sampleRibbonPoint(strandIdx, strands, tailT, elapsedSec, heroW, heroH, _pulseA);
+          sampleRibbonPoint(strandIdx, strands, clampedHead, elapsedSec, heroW, heroH, _pulseB);
 
           const isAmber = p % 2 === 1;
           const pulseColor = isAmber
             ? (isDark ? '255, 167, 35' : '235, 148, 17')
             : (isDark ? '24, 226, 153' : '12, 140, 94');
 
-          const pGrad = ctx.createLinearGradient(pA.x, pA.y, pB.x, pB.y);
+          const pGrad = ctx.createLinearGradient(_pulseA.x, _pulseA.y, _pulseB.x, _pulseB.y);
           pGrad.addColorStop(0, `rgba(${pulseColor}, 0)`);
           pGrad.addColorStop(0.65, `rgba(${pulseColor}, 0.72)`);
           pGrad.addColorStop(1, isDark ? 'rgba(255, 255, 255, 0.95)' : `rgba(${pulseColor}, 0.95)`);
 
           ctx.strokeStyle = pGrad;
-          ctx.lineWidth = 2.0;
           ctx.beginPath();
-          const segSteps = 14;
+          const segSteps = 10;
           for (let k = 0; k <= segSteps; k++) {
             const t = lerp(tailT, clampedHead, k / segSteps);
-            const pt = sampleRibbonPoint(strandIdx, strands, t, elapsedSec, heroW, heroH);
-            if (k === 0) ctx.moveTo(pt.x, pt.y);
-            else ctx.lineTo(pt.x, pt.y);
+            sampleRibbonPoint(strandIdx, strands, t, elapsedSec, heroW, heroH, _ribbonPt);
+            if (k === 0) ctx.moveTo(_ribbonPt.x, _ribbonPt.y);
+            else ctx.lineTo(_ribbonPt.x, _ribbonPt.y);
           }
           ctx.stroke();
         }
@@ -2871,7 +2803,8 @@
     };
 
     const drawHeroFrame = (nowMs, advanceMotion) => {
-      const { primary, accent } = paletteState;
+      if (heroW <= 0 || heroH <= 0) return;
+
       const linkDist = HERO_NET_CONFIG.linkDistance;
       const linkDistSq = linkDist * linkDist;
       const ptrRad = HERO_NET_CONFIG.pointerRadius;
@@ -2886,9 +2819,10 @@
         : 1;
       drawMintlifyRibbon(heroCtx, elapsedSec, revealProgress);
 
-      // Layer 2: Interactive node network
+      // Layer 2: Interactive node network (batched by alpha bucket + single fill path)
+      const count = heroNodes.length;
       if (advanceMotion) {
-        for (let i = 0; i < heroNodes.length; i++) {
+        for (let i = 0; i < count; i++) {
           const n = heroNodes[i];
           n.x += n.vx;
           n.y += n.vy;
@@ -2901,50 +2835,85 @@
         }
       }
 
-      heroCtx.lineWidth = 1;
-      for (let i = 0; i < heroNodes.length; i++) {
+      linkBucketCounts.fill(0);
+      for (let i = 0; i < count; i++) {
         const a = heroNodes[i];
-        for (let j = i + 1; j < heroNodes.length; j++) {
+        for (let j = i + 1; j < count; j++) {
           const b = heroNodes[j];
           const dx = a.x - b.x;
           const dy = a.y - b.y;
           const dSq = dx * dx + dy * dy;
           if (dSq < linkDistSq) {
-            const alpha = (1 - Math.sqrt(dSq) / linkDist) * HERO_NET_CONFIG.maxLinkAlpha;
-            heroCtx.strokeStyle = `rgba(${primary.r}, ${primary.g}, ${primary.b}, ${alpha.toFixed(3)})`;
-            heroCtx.beginPath();
-            heroCtx.moveTo(a.x, a.y);
-            heroCtx.lineTo(b.x, b.y);
-            heroCtx.stroke();
+            const bIdx = Math.min(LINK_BUCKET_COUNT - 1, Math.floor((1 - Math.sqrt(dSq) / linkDist) * LINK_BUCKET_COUNT));
+            const arr = linkBuckets[bIdx];
+            const pos = linkBucketCounts[bIdx];
+            arr[pos] = a.x;
+            arr[pos + 1] = a.y;
+            arr[pos + 2] = b.x;
+            arr[pos + 3] = b.y;
+            linkBucketCounts[bIdx] = pos + 4;
           }
         }
+      }
+
+      heroCtx.lineWidth = 1;
+      for (let b = 0; b < LINK_BUCKET_COUNT; b++) {
+        const len = linkBucketCounts[b];
+        if (!len) continue;
+        const arr = linkBuckets[b];
+        heroCtx.strokeStyle = linkBucketStyles[b];
+        heroCtx.beginPath();
+        for (let k = 0; k < len; k += 4) {
+          heroCtx.moveTo(arr[k], arr[k + 1]);
+          heroCtx.lineTo(arr[k + 2], arr[k + 3]);
+        }
+        heroCtx.stroke();
       }
 
       if (pointerState.active) {
-        heroCtx.lineWidth = 1.25;
-        for (let i = 0; i < heroNodes.length; i++) {
+        ptrBucketCounts.fill(0);
+        const px = pointerState.x;
+        const py = pointerState.y;
+        for (let i = 0; i < count; i++) {
           const n = heroNodes[i];
-          const dx = n.x - pointerState.x;
-          const dy = n.y - pointerState.y;
+          const dx = n.x - px;
+          const dy = n.y - py;
           const dSq = dx * dx + dy * dy;
           if (dSq < ptrRadSq) {
-            const alpha = (1 - Math.sqrt(dSq) / ptrRad) * HERO_NET_CONFIG.maxPointerAlpha;
-            heroCtx.strokeStyle = `rgba(${accent.r}, ${accent.g}, ${accent.b}, ${alpha.toFixed(3)})`;
-            heroCtx.beginPath();
-            heroCtx.moveTo(n.x, n.y);
-            heroCtx.lineTo(pointerState.x, pointerState.y);
-            heroCtx.stroke();
+            const bIdx = Math.min(PTR_BUCKET_COUNT - 1, Math.floor((1 - Math.sqrt(dSq) / ptrRad) * PTR_BUCKET_COUNT));
+            const arr = ptrBuckets[bIdx];
+            const pos = ptrBucketCounts[bIdx];
+            arr[pos] = n.x;
+            arr[pos + 1] = n.y;
+            arr[pos + 2] = px;
+            arr[pos + 3] = py;
+            ptrBucketCounts[bIdx] = pos + 4;
           }
+        }
+
+        heroCtx.lineWidth = 1.25;
+        for (let b = 0; b < PTR_BUCKET_COUNT; b++) {
+          const len = ptrBucketCounts[b];
+          if (!len) continue;
+          const arr = ptrBuckets[b];
+          heroCtx.strokeStyle = ptrBucketStyles[b];
+          heroCtx.beginPath();
+          for (let k = 0; k < len; k += 4) {
+            heroCtx.moveTo(arr[k], arr[k + 1]);
+            heroCtx.lineTo(arr[k + 2], arr[k + 3]);
+          }
+          heroCtx.stroke();
         }
       }
 
-      heroCtx.fillStyle = `rgba(${primary.r}, ${primary.g}, ${primary.b}, 0.85)`;
-      for (let i = 0; i < heroNodes.length; i++) {
+      heroCtx.fillStyle = nodeFillStyle;
+      heroCtx.beginPath();
+      for (let i = 0; i < count; i++) {
         const n = heroNodes[i];
-        heroCtx.beginPath();
+        heroCtx.moveTo(n.x + n.r, n.y);
         heroCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        heroCtx.fill();
       }
+      heroCtx.fill();
     };
 
     const resizeHeroCanvas = () => {
@@ -2952,43 +2921,61 @@
       if (rect.width <= 0 || rect.height <= 0) return;
       heroW = Math.round(rect.width);
       heroH = Math.round(rect.height);
+      heroDocLeft = rect.left + window.scrollX;
+      heroDocTop = rect.top + window.scrollY;
       const dpr = Math.min(window.devicePixelRatio || 1, HERO_NET_CONFIG.maxDpr);
 
       heroCanvas.width = Math.round(heroW * dpr);
       heroCanvas.height = Math.round(heroH * dpr);
       heroCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
+      rebuildHeroRenderCaches();
       syncNodeCount(heroW, heroH);
       if (reducedMotionQuery.matches) {
         drawHeroFrame(performance.now(), false);
       }
     };
 
-    let heroVisible = true;
-    const startHeroLoop = () => {
-      cancelAnimationFrame(heroRafId);
-      if (reducedMotionQuery.matches) {
-        drawHeroFrame(performance.now(), false);
+    const stepHeroLoop = (now) => {
+      if (!isHomeRoute || !isHeroInViewport || !isTabVisible || reducedMotionQuery.matches) {
+        heroRafId = 0;
+        heroCanvas.dataset.loopState = reducedMotionQuery.matches ? 'static' : 'paused';
         return;
       }
-      const step = (now) => {
-        if (heroVisible) {
-          drawHeroFrame(now, true);
+      drawHeroFrame(now, true);
+      heroRafId = requestAnimationFrame(stepHeroLoop);
+    };
+
+    const syncHeroLoopState = () => {
+      if (reducedMotionQuery.matches) {
+        cancelAnimationFrame(heroRafId);
+        heroRafId = 0;
+        heroCanvas.dataset.loopState = 'static';
+        if (isHomeRoute && heroW > 0) drawHeroFrame(performance.now(), false);
+        return;
+      }
+
+      const shouldRun = isHomeRoute && isHeroInViewport && isTabVisible;
+      if (shouldRun) {
+        heroCanvas.dataset.loopState = 'running';
+        if (!heroRafId) {
+          heroRafId = requestAnimationFrame(stepHeroLoop);
         }
-        heroRafId = requestAnimationFrame(step);
-      };
-      heroRafId = requestAnimationFrame(step);
+      } else {
+        cancelAnimationFrame(heroRafId);
+        heroRafId = 0;
+        heroCanvas.dataset.loopState = 'paused';
+      }
     };
 
     const updatePointerFromClient = (clientX, clientY) => {
-      const rect = heroSection.getBoundingClientRect();
-      pointerState.x = clientX - rect.left;
-      pointerState.y = clientY - rect.top;
+      pointerState.x = clientX - (heroDocLeft - window.scrollX);
+      pointerState.y = clientY - (heroDocTop - window.scrollY);
       pointerState.active =
         pointerState.x >= 0 &&
-        pointerState.x <= rect.width &&
+        pointerState.x <= heroW &&
         pointerState.y >= 0 &&
-        pointerState.y <= rect.height;
+        pointerState.y <= heroH;
       if (reducedMotionQuery.matches) drawHeroFrame(performance.now(), false);
     };
 
@@ -3009,25 +2996,36 @@
     heroSection.addEventListener('touchend', clearPointer);
     heroSection.addEventListener('touchcancel', clearPointer);
 
-    window.addEventListener('resize', resizeHeroCanvas);
-    reducedMotionQuery.addEventListener('change', startHeroLoop);
+    if (typeof IntersectionObserver === 'function') {
+      const heroObserver = new IntersectionObserver((entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        isHeroInViewport = entry.isIntersecting;
+        syncHeroLoopState();
+      }, { threshold: 0, rootMargin: '80px 0px' });
+      heroObserver.observe(heroSection);
+    }
 
-    const refreshCanvasTheme = () => {
-      paletteState = readCanvasPalette();
-      drawHeroFrame(performance.now(), false);
-    };
-    darkSchemeQuery.addEventListener('change', refreshCanvasTheme);
+    document.addEventListener('visibilitychange', () => {
+      isTabVisible = !document.hidden;
+      syncHeroLoopState();
+      robotHooks.syncVisibility(window.scrollY);
+    });
+
+    window.addEventListener('resize', resizeHeroCanvas);
+    reducedMotionQuery.addEventListener('change', syncHeroLoopState);
 
     resizeHeroCanvas();
-    startHeroLoop();
+    syncHeroLoopState();
 
     /* ============================================================
-       3. HERO 4-KEYWORD ROTATOR & THEME SWITCHER
+       3. HERO 4-KEYWORD ROTATOR
        ============================================================ */
     const keywordEls = Array.from(document.querySelectorAll('.hero-keyword'));
     if (keywordEls.length > 1 && !reducedMotionQuery.matches) {
       let kwIdx = 0;
       window.setInterval(() => {
+        if (!isHomeRoute || !isHeroInViewport || !isTabVisible) return;
         const current = keywordEls[kwIdx];
         const nextIdx = (kwIdx + 1) % keywordEls.length;
         const next = keywordEls[nextIdx];
@@ -3041,40 +3039,6 @@
         kwIdx = nextIdx;
       }, HERO_NET_CONFIG.keywordIntervalMs);
     }
-
-    const themeButtons = Array.from(document.querySelectorAll('[data-theme-set]'));
-    const headerThemeBtn = document.getElementById('header-theme-btn');
-    let currentThemeMode = (() => {
-      try {
-        const s = localStorage.getItem('si-theme');
-        return s === 'light' || s === 'dark' ? s : 'system';
-      } catch {
-        return 'system';
-      }
-    })();
-
-    const applyThemePreference = (mode) => {
-      currentThemeMode = mode;
-      const root = document.documentElement;
-      root.classList.remove('light', 'dark');
-      if (mode === 'light' || mode === 'dark') {
-        root.classList.add(mode);
-        try { localStorage.setItem('si-theme', mode); } catch {}
-      } else {
-        try { localStorage.removeItem('si-theme'); } catch {}
-      }
-      themeButtons.forEach((b) => b.classList.toggle('active', b.dataset.themeSet === mode));
-      refreshCanvasTheme();
-    };
-
-    applyThemePreference(currentThemeMode);
-    themeButtons.forEach((btn) => {
-      btn.addEventListener('click', () => applyThemePreference(btn.dataset.themeSet));
-    });
-    headerThemeBtn.addEventListener('click', () => {
-      const next = paletteState.isDark ? 'light' : 'dark';
-      applyThemePreference(next);
-    });
 
     /* ============================================================
        4. MULTI-PAGE ROUTER (GELEX SEPARATE PAGES + SCROLL HEADER UX)
@@ -3172,7 +3136,7 @@
         card.className = 'gelex-news-card';
         card.innerHTML = `
           <div class="gelex-news-thumb">
-            <img src="${item.img}" alt="${item.title}" loading="lazy" />
+            <img src="${item.img}" alt="${item.title}" loading="lazy" decoding="async" />
           </div>
           <div class="gelex-news-body">
             <div>
@@ -3228,7 +3192,7 @@
         card.className = 'archive-card';
         card.innerHTML = `
           <div class="gelex-news-thumb">
-            <img src="${item.img}" alt="${item.title}" loading="lazy" />
+            <img src="${item.img}" alt="${item.title}" loading="lazy" decoding="async" />
           </div>
           <div class="gelex-news-body">
             <div>
@@ -3277,7 +3241,7 @@
         const row = document.createElement('article');
         row.className = 'related-row';
         row.innerHTML = `
-          <img src="${rel.img}" alt="${rel.title}" loading="lazy" />
+          <img src="${rel.img}" alt="${rel.title}" loading="lazy" decoding="async" />
           <div>
             <h3 style="font-size:15px;font-weight:600;margin-bottom:6px;">${rel.title}</h3>
             <p style="font-size:13.5px;color:var(--text-secondary);line-height:20px;">${rel.summary}</p>
@@ -3307,12 +3271,24 @@
       onAcknowledge: () => {},
       setCtaSmile: () => {},
       setRobotHovered: () => {},
+      syncVisibility: () => {},
     };
 
+    let lastBodyScrolled = null;
+    let lastBackToTopVisible = null;
     const syncHeaderScrollState = () => {
       const y = window.scrollY;
-      document.body.classList.toggle('is-scrolled', y > 40);
-      backToTopBtn.classList.toggle('visible', y > 420);
+      const scrolled = y > 40;
+      if (scrolled !== lastBodyScrolled) {
+        lastBodyScrolled = scrolled;
+        document.body.classList.toggle('is-scrolled', scrolled);
+      }
+      const bttVisible = y > 420;
+      if (bttVisible !== lastBackToTopVisible) {
+        lastBackToTopVisible = bttVisible;
+        backToTopBtn.classList.toggle('visible', bttVisible);
+      }
+      robotHooks.syncVisibility(y);
     };
     window.addEventListener('scroll', syncHeaderScrollState, { passive: true });
 
@@ -3357,7 +3333,8 @@
     function applyRouteFromHash(opts = {}) {
       const parsed = parseHashRoute(window.location.hash);
       activePage = parsed.view;
-      heroVisible = activePage === 'home';
+      isHomeRoute = activePage === 'home';
+      syncHeroLoopState();
 
       document.body.dataset.page = activePage;
       document.body.classList.toggle('has-dark-banner', parsed.darkBanner);
@@ -3388,6 +3365,7 @@
         requestAnimationFrame(() => {
           resizeHeroCanvas();
           syncHomeNewsTransform();
+          robotHooks.syncVisibility(window.scrollY);
         });
       }
 
@@ -3474,7 +3452,6 @@
        5. GREETING HOOKS & SCROLL-DOCKED 3D ROBOT (THREE.JS 0.160.0)
        ============================================================ */
     const dockHitBtn = document.getElementById('robot-dock-hit');
-    const dockHintEl = document.getElementById('robot-dock-hint');
     const robotGreetingEl = document.getElementById('robot-greeting');
     const robotGreetingCta = document.getElementById('robot-greeting-cta');
 
@@ -3552,13 +3529,17 @@
 
     if (renderer) {
       document.body.dataset.webgl = 'ready';
-      renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(window.innerWidth, window.innerHeight);
+      const getRobotViewport = () => (window.innerWidth <= 900 ? { w: 170, h: 196 } : { w: 240, h: 276 });
+      const getRobotDpr = () => (isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
+
+      let currentVp = getRobotViewport();
+      let currentDpr = getRobotDpr();
+      renderer.setPixelRatio(currentDpr);
+      renderer.setSize(currentVp.w, currentVp.h, false);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.05;
-      renderer.shadowMap.enabled = !isSoftwareGl;
-      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.shadowMap.enabled = false;
       renderer.setClearColor(0x000000, 0);
 
       const scene = new THREE.Scene();
@@ -3567,24 +3548,15 @@
       scene.environment = envRT.texture;
       pmrem.dispose();
 
-      const camera = new THREE.PerspectiveCamera(30, window.innerWidth / window.innerHeight, 0.1, 100);
-      camera.position.set(0, 1.1, 11.6);
+      const camera = new THREE.PerspectiveCamera(30, currentVp.w / currentVp.h, 0.1, 30);
+      camera.position.set(0, 0.48, 9.2);
 
       const hemiLight = new THREE.HemisphereLight(0xfff6ee, 0xd9d2c8, 0.72);
       scene.add(hemiLight);
 
       const keyLight = new THREE.DirectionalLight(0xfff3e6, 1.7);
       keyLight.position.set(-3, 5, 4);
-      keyLight.castShadow = !isSoftwareGl;
-      keyLight.shadow.mapSize.set(1024, 1024);
-      keyLight.shadow.camera.near = 0.5;
-      keyLight.shadow.camera.far = 18;
-      keyLight.shadow.camera.left = -3.2;
-      keyLight.shadow.camera.right = 3.2;
-      keyLight.shadow.camera.top = 3.8;
-      keyLight.shadow.camera.bottom = -3.2;
-      keyLight.shadow.radius = 6;
-      keyLight.shadow.bias = -0.0005;
+      keyLight.castShadow = false;
       scene.add(keyLight);
 
       const rimLight = new THREE.DirectionalLight(0xfff0e6, 1.2);
@@ -3595,14 +3567,14 @@
       fillLight.position.set(-3.2, 1.2, 0.6);
       scene.add(fillLight);
 
-      const maxAniso = renderer.capabilities.getMaxAnisotropy();
+      const maxAniso = Math.min(4, renderer.capabilities.getMaxAnisotropy());
       const createRingTexture = () => {
         const c = document.createElement('canvas');
-        c.width = 512;
-        c.height = 512;
+        c.width = 256;
+        c.height = 256;
         const ctx = c.getContext('2d');
-        const cx = 256;
-        const cy = 256;
+        const cx = 128;
+        const cy = 128;
         let grad;
         if (typeof ctx.createConicGradient === 'function') {
           grad = ctx.createConicGradient((200 * Math.PI) / 180, cx, cy);
@@ -3612,13 +3584,13 @@
           grad.addColorStop(0.75, '#58e97f');
           grad.addColorStop(1.0, '#0c8c5e');
         } else {
-          grad = ctx.createLinearGradient(0, 0, 512, 512);
+          grad = ctx.createLinearGradient(0, 0, 256, 256);
           grad.addColorStop(0, '#0c8c5e');
           grad.addColorStop(0.5, '#18e299');
           grad.addColorStop(1, '#58e97f');
         }
         ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, 512, 512);
+        ctx.fillRect(0, 0, 256, 256);
         const tex = new THREE.CanvasTexture(c);
         tex.colorSpace = THREE.SRGBColorSpace;
         tex.anisotropy = maxAniso;
@@ -3628,8 +3600,8 @@
 
       const ringTex = createRingTexture();
       const faceCanvas = document.createElement('canvas');
-      faceCanvas.width = 512;
-      faceCanvas.height = 512;
+      faceCanvas.width = 256;
+      faceCanvas.height = 256;
       const faceCtx = faceCanvas.getContext('2d');
       const faceTex = new THREE.CanvasTexture(faceCanvas);
       faceTex.colorSpace = THREE.SRGBColorSpace;
@@ -3646,35 +3618,55 @@
 
       const drawFace = (blinkScaleY, eyeDx = 0, eyeDy = 0) => {
         faceCtx.globalAlpha = 1;
-        faceCtx.shadowBlur = 0;
         faceCtx.fillStyle = '#000000';
-        faceCtx.fillRect(0, 0, 512, 512);
+        faceCtx.fillRect(0, 0, 256, 256);
 
+        const alpha = clamp(faceAlpha, 0, 1);
         faceCtx.save();
-        faceCtx.globalAlpha = clamp(faceAlpha, 0, 1);
-        faceCtx.fillStyle = '#ffffff';
-        faceCtx.strokeStyle = '#ffffff';
-        faceCtx.shadowColor = 'rgba(24, 226, 153, 0.85)';
-        faceCtx.shadowBlur = 18;
 
         if (faceMode === 'eyes') {
-          const ry = Math.max(3.8, 38 * blinkScaleY);
+          const ry = Math.max(2, 19 * blinkScaleY);
+          const lx = 98 + eyeDx;
+          const ly = 129 + eyeDy;
+          const rxPos = 158 + eyeDx;
+          const ryPos = 126 + eyeDy;
+
+          faceCtx.globalAlpha = alpha * 0.34;
+          faceCtx.fillStyle = '#18e299';
           faceCtx.beginPath();
-          faceCtx.ellipse(196 + eyeDx, 258 + eyeDy, 30, ry, 0, 0, Math.PI * 2);
+          faceCtx.ellipse(lx, ly, 18.5, ry + 3.5, 0, 0, Math.PI * 2);
+          faceCtx.ellipse(rxPos, ryPos, 18.5, ry + 3.5, 0, 0, Math.PI * 2);
           faceCtx.fill();
+
+          faceCtx.globalAlpha = alpha;
+          faceCtx.fillStyle = '#ffffff';
           faceCtx.beginPath();
-          faceCtx.ellipse(316 + eyeDx, 252 + eyeDy, 30, ry, 0, 0, Math.PI * 2);
+          faceCtx.ellipse(lx, ly, 15, ry, 0, 0, Math.PI * 2);
+          faceCtx.ellipse(rxPos, ryPos, 15, ry, 0, 0, Math.PI * 2);
           faceCtx.fill();
         } else {
-          faceCtx.lineWidth = 22;
           faceCtx.lineCap = 'round';
           const sx = eyeDx * 0.45;
           const sy = eyeDy * 0.45;
+
+          faceCtx.globalAlpha = alpha * 0.34;
+          faceCtx.strokeStyle = '#18e299';
+          faceCtx.lineWidth = 18;
           faceCtx.beginPath();
-          faceCtx.arc(194 + sx, 276 + sy, 36, Math.PI * 1.15, Math.PI * 1.85);
+          faceCtx.arc(97 + sx, 138 + sy, 18, Math.PI * 1.15, Math.PI * 1.85);
           faceCtx.stroke();
           faceCtx.beginPath();
-          faceCtx.arc(318 + sx, 272 + sy, 36, Math.PI * 1.15, Math.PI * 1.85);
+          faceCtx.arc(159 + sx, 136 + sy, 18, Math.PI * 1.15, Math.PI * 1.85);
+          faceCtx.stroke();
+
+          faceCtx.globalAlpha = alpha;
+          faceCtx.strokeStyle = '#ffffff';
+          faceCtx.lineWidth = 11;
+          faceCtx.beginPath();
+          faceCtx.arc(97 + sx, 138 + sy, 18, Math.PI * 1.15, Math.PI * 1.85);
+          faceCtx.stroke();
+          faceCtx.beginPath();
+          faceCtx.arc(159 + sx, 136 + sy, 18, Math.PI * 1.15, Math.PI * 1.85);
           faceCtx.stroke();
         }
         lastDrawnEyeDx = eyeDx;
@@ -3684,12 +3676,12 @@
       };
       drawFace(1, 0, 0);
 
-      const matShell = new THREE.MeshPhysicalMaterial({ color: 0xeeebe6, roughness: 0.38, metalness: 0.0, clearcoat: 0.45, clearcoatRoughness: 0.3, envMapIntensity: 0.9 });
-      const matShellLight = new THREE.MeshPhysicalMaterial({ color: 0xf8f6f2, roughness: 0.34, metalness: 0.0, clearcoat: 0.45, clearcoatRoughness: 0.3, envMapIntensity: 0.9 });
+      const matShell = new THREE.MeshStandardMaterial({ color: 0xeeebe6, roughness: 0.32, metalness: 0.04, envMapIntensity: 0.9 });
+      const matShellLight = new THREE.MeshStandardMaterial({ color: 0xf8f6f2, roughness: 0.28, metalness: 0.04, envMapIntensity: 0.9 });
       const matDark = new THREE.MeshStandardMaterial({ color: 0x1b1b1f, roughness: 0.55, metalness: 0.3, envMapIntensity: 0.9 });
       const matDeepDark = new THREE.MeshStandardMaterial({ color: 0x0f0f12, roughness: 0.62, metalness: 0.2, envMapIntensity: 0.9 });
-      const matRing = new THREE.MeshPhysicalMaterial({ color: 0xffffff, map: ringTex, emissive: 0xffffff, emissiveMap: ringTex, emissiveIntensity: 0.22, roughness: 0.5, metalness: 0.0, clearcoat: 0.35, clearcoatRoughness: 0.25, envMapIntensity: 0.9 });
-      const matScreen = new THREE.MeshPhysicalMaterial({ color: 0x060608, roughness: 0.08, metalness: 0.05, clearcoat: 1.0, clearcoatRoughness: 0.05, emissive: 0xffffff, emissiveMap: faceTex, emissiveIntensity: 1.6, envMapIntensity: 0.9 });
+      const matRing = new THREE.MeshStandardMaterial({ color: 0xffffff, map: ringTex, emissive: 0xffffff, emissiveMap: ringTex, emissiveIntensity: 0.22, roughness: 0.42, metalness: 0.02, envMapIntensity: 0.9 });
+      const matScreen = new THREE.MeshStandardMaterial({ color: 0x060608, roughness: 0.10, metalness: 0.06, emissive: 0xffffff, emissiveMap: faceTex, emissiveIntensity: 1.6, envMapIntensity: 0.9 });
 
       const makeRoundedRectShape = (w, h, r) => {
         const shape = new THREE.Shape();
@@ -3734,11 +3726,7 @@
         uv.needsUpdate = true;
       };
 
-      const enableShadow = (mesh, cast = true, receive = true) => {
-        mesh.castShadow = cast;
-        mesh.receiveShadow = receive;
-        return mesh;
-      };
+      const enableShadow = (mesh) => mesh;
 
       const robot = new THREE.Group();
       scene.add(robot);
@@ -3748,11 +3736,11 @@
       robot.add(headPivot);
 
       const headCenterY = 0.78;
-      const skull = enableShadow(new THREE.Mesh(new RoundedBoxGeometry(1.5, 1.42, 1.3, 6, 0.2), matShell));
+      const skull = enableShadow(new THREE.Mesh(new RoundedBoxGeometry(1.5, 1.42, 1.3, 3, 0.2), matShell));
       skull.position.set(0, headCenterY, 0);
       headPivot.add(skull);
 
-      const backBlock = enableShadow(new THREE.Mesh(new RoundedBoxGeometry(1.28, 1.14, 0.9, 4, 0.12), matDark));
+      const backBlock = enableShadow(new THREE.Mesh(new RoundedBoxGeometry(1.28, 1.14, 0.9, 3, 0.12), matDark));
       backBlock.position.set(0, headCenterY, -0.32);
       headPivot.add(backBlock);
 
@@ -3791,7 +3779,7 @@
 
       const ringShape = makeRoundedRectShape(1.5, 1.44, 0.3);
       ringShape.holes.push(makeRoundedRectHole(1.08, 1.02, 0.2));
-      const ringGeo = new THREE.ExtrudeGeometry(ringShape, { depth: 0.1, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 4, curveSegments: 24 });
+      const ringGeo = new THREE.ExtrudeGeometry(ringShape, { depth: 0.1, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 2, curveSegments: 14 });
       remapPlanarUVs(ringGeo, -0.78, 0.78, -0.75, 0.75);
       const faceRing = enableShadow(new THREE.Mesh(ringGeo, matRing));
       faceRing.position.set(0, headCenterY, 0.6);
@@ -3799,21 +3787,21 @@
 
       const bezelShape = makeRoundedRectShape(1.09, 1.03, 0.2);
       bezelShape.holes.push(makeRoundedRectHole(0.89, 0.83, 0.13));
-      const bezelGeo = new THREE.ExtrudeGeometry(bezelShape, { depth: 0.075, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.015, bevelSegments: 3, curveSegments: 20 });
+      const bezelGeo = new THREE.ExtrudeGeometry(bezelShape, { depth: 0.075, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.015, bevelSegments: 2, curveSegments: 12 });
       const bezel = enableShadow(new THREE.Mesh(bezelGeo, matShellLight));
       bezel.position.set(0, headCenterY, 0.62);
       headPivot.add(bezel);
 
       const screenShape = makeRoundedRectShape(0.9, 0.84, 0.13);
-      const screenGeo = new THREE.ShapeGeometry(screenShape, 20);
+      const screenGeo = new THREE.ShapeGeometry(screenShape, 12);
       remapPlanarUVs(screenGeo, -0.45, 0.45, -0.42, 0.42);
       const screenMesh = new THREE.Mesh(screenGeo, matScreen);
       screenMesh.position.set(0, headCenterY, 0.665);
       headPivot.add(screenMesh);
 
-      const earCylGeo = new THREE.CylinderGeometry(0.22, 0.22, 0.18, 28);
-      const earCapGeo = new THREE.CylinderGeometry(0.16, 0.19, 0.07, 24);
-      const earDotGeo = new THREE.CylinderGeometry(0.06, 0.06, 0.04, 18);
+      const earCylGeo = new THREE.CylinderGeometry(0.22, 0.22, 0.18, 18);
+      const earCapGeo = new THREE.CylinderGeometry(0.16, 0.19, 0.07, 16);
+      const earDotGeo = new THREE.CylinderGeometry(0.06, 0.06, 0.04, 14);
       [-1, 1].forEach((side) => {
         const ear = new THREE.Group();
         ear.position.set(side * 0.76, headCenterY, 0.02);
@@ -3831,27 +3819,27 @@
         headPivot.add(ear);
       });
 
-      const cableGeo = new THREE.TorusGeometry(0.22, 0.036, 12, 26, Math.PI);
+      const cableGeo = new THREE.TorusGeometry(0.22, 0.036, 10, 18, Math.PI);
       const cable = enableShadow(new THREE.Mesh(cableGeo, matDeepDark));
       cable.position.set(0.68, headCenterY - 0.16, -0.02);
       cable.rotation.z = -Math.PI * 0.68;
       cable.rotation.y = 0.12;
       headPivot.add(cable);
 
-      const neck = enableShadow(new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 0.30, 24), matDark));
+      const neck = enableShadow(new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 0.30, 16), matDark));
       neck.position.set(0, 0.68, 0);
       robot.add(neck);
 
-      const torso = enableShadow(new THREE.Mesh(new RoundedBoxGeometry(1.22, 1.12, 0.92, 5, 0.24), matShell));
+      const torso = enableShadow(new THREE.Mesh(new RoundedBoxGeometry(1.22, 1.12, 0.92, 3, 0.24), matShell));
       torso.position.set(0, 0.04, 0);
       robot.add(torso);
 
-      const chestSlab = enableShadow(new THREE.Mesh(new RoundedBoxGeometry(0.86, 0.13, 0.68, 4, 0.05), matShellLight));
+      const chestSlab = enableShadow(new THREE.Mesh(new RoundedBoxGeometry(0.86, 0.13, 0.68, 3, 0.05), matShellLight));
       chestSlab.position.set(0, 0.56, 0.04);
       robot.add(chestSlab);
 
       const ledColors = [0x18e299, 0x0c8c5e, 0x58e97f];
-      const ledGeo = new THREE.SphereGeometry(0.036, 16, 12);
+      const ledGeo = new THREE.SphereGeometry(0.036, 12, 10);
       ledColors.forEach((hex, idx) => {
         const ledMat = new THREE.MeshStandardMaterial({ color: hex, emissive: hex, emissiveIntensity: 1.5, roughness: 0.25 });
         const led = new THREE.Mesh(ledGeo, ledMat);
@@ -3861,7 +3849,7 @@
       });
 
       const slotGeo = new THREE.BoxGeometry(0.058, 0.26, 0.05);
-      const lipGeo = new THREE.TorusGeometry(0.068, 0.022, 10, 20, Math.PI);
+      const lipGeo = new THREE.TorusGeometry(0.068, 0.022, 8, 14, Math.PI);
       [-0.22, 0.22].forEach((sx) => {
         const slot = new THREE.Mesh(slotGeo, matDeepDark);
         slot.position.set(sx, -0.02, 0.445);
@@ -3871,14 +3859,14 @@
         robot.add(lip);
       });
 
-      const pelvis = enableShadow(new THREE.Mesh(new RoundedBoxGeometry(0.88, 0.24, 0.68, 4, 0.09), matDark));
+      const pelvis = enableShadow(new THREE.Mesh(new RoundedBoxGeometry(0.88, 0.24, 0.68, 3, 0.09), matDark));
       pelvis.position.set(0, -0.50, 0);
       robot.add(pelvis);
 
-      const shoulderBallGeo = new THREE.SphereGeometry(0.145, 20, 16);
-      const upperArmGeo = new RoundedBoxGeometry(0.28, 0.44, 0.28, 4, 0.09);
-      const elbowBallGeo = new THREE.SphereGeometry(0.125, 18, 14);
-      const handBlockGeo = new RoundedBoxGeometry(0.30, 0.44, 0.30, 4, 0.10);
+      const shoulderBallGeo = new THREE.SphereGeometry(0.145, 14, 12);
+      const upperArmGeo = new RoundedBoxGeometry(0.28, 0.44, 0.28, 3, 0.09);
+      const elbowBallGeo = new THREE.SphereGeometry(0.125, 14, 12);
+      const handBlockGeo = new RoundedBoxGeometry(0.30, 0.44, 0.30, 3, 0.10);
       const thumbGeo = new RoundedBoxGeometry(0.095, 0.16, 0.095, 3, 0.04);
 
       const arms = [-1, 1].map((side) => {
@@ -3907,10 +3895,10 @@
         return { side, shoulderPivot, forearmPivot };
       });
 
-      const hipBallGeo = new THREE.SphereGeometry(0.155, 20, 16);
-      const legBlockGeo = new RoundedBoxGeometry(0.38, 0.48, 0.40, 4, 0.10);
-      const ankleGeo = new THREE.CylinderGeometry(0.115, 0.125, 0.16, 20);
-      const footGeo = new RoundedBoxGeometry(0.42, 0.22, 0.56, 4, 0.075);
+      const hipBallGeo = new THREE.SphereGeometry(0.155, 14, 12);
+      const legBlockGeo = new RoundedBoxGeometry(0.38, 0.48, 0.40, 3, 0.10);
+      const ankleGeo = new THREE.CylinderGeometry(0.115, 0.125, 0.16, 14);
+      const footGeo = new RoundedBoxGeometry(0.42, 0.22, 0.56, 3, 0.075);
       [-1, 1].forEach((side) => {
         const lx = side * 0.34;
         const hip = enableShadow(new THREE.Mesh(hipBallGeo, matDark));
@@ -3927,16 +3915,17 @@
         robot.add(foot);
       });
 
-      // Robot visible ONLY after scrolling down past Hero / banner
-      const getRobotVisible = () => {
+      // Robot visible ONLY after scrolling down past Hero / banner (pure math, zero layout reads)
+      const computeRobotShouldShow = (scrollY = window.scrollY) => {
         if (activePage === 'home') {
-          const rect = heroSection.getBoundingClientRect();
-          return rect.bottom <= window.innerHeight * 0.42;
+          const threshold = Math.max(120, (heroH || window.innerHeight * 0.88) - window.innerHeight * 0.42);
+          return scrollY >= threshold;
         }
-        return window.scrollY > 220;
+        return scrollY > 220;
       };
 
-      let robotReveal = getRobotVisible() ? 1 : 0;
+      let robotShouldShow = computeRobotShouldShow(window.scrollY);
+      let robotReveal = robotShouldShow ? 1 : 0;
       let targetPtrX = 0;
       let targetPtrY = 0;
       let ptrX = 0;
@@ -3948,9 +3937,11 @@
       let robotHovered = false;
       let waveBlend = 0;
 
-      const projTop = new THREE.Vector3();
-      const projBot = new THREE.Vector3();
-      const projCenter = new THREE.Vector3();
+      let robotLoopRunning = false;
+      let lastCanvasVisible = false;
+      let lastOpacityStr = '0.00';
+      let lastInteractive = false;
+      let lastRevealState = '0.0';
 
       robotHooks.onAcknowledge = () => { nodElapsed = 0; };
       robotHooks.setCtaSmile = (smiling) => { ctaSmiling = Boolean(smiling); };
@@ -3964,13 +3955,6 @@
         targetPtrY = (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
       }, { passive: true });
 
-      window.addEventListener('resize', () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
-      });
-
       robotCanvas.addEventListener('webglcontextlost', (e) => {
         e.preventDefault();
         document.body.dataset.webgl = 'lost';
@@ -3978,7 +3962,7 @@
 
       if (!isSoftwareGl) renderer.compile(scene, camera);
 
-      const lookTarget = new THREE.Vector3(0, 0.55, 0);
+      const lookTarget = new THREE.Vector3(-0.08, 0.42, 0);
       let lastTime = performance.now();
       let elapsed = 0;
       let frameHandle = 0;
@@ -3989,6 +3973,10 @@
           const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
           gl.flush();
           const poll = () => {
+            if (!robotLoopRunning) {
+              if (sync) gl.deleteSync(sync);
+              return;
+            }
             const state = sync && gl.getSyncParameter(sync, gl.SYNC_STATUS);
             if (state === gl.UNSIGNALED) frameHandle = window.setTimeout(poll, 5);
             else {
@@ -4002,35 +3990,75 @@
         }
       };
 
+      const scheduleNextFrame = () => {
+        if (!robotLoopRunning) return;
+        if (isSoftwareGl) afterDraw(tick);
+        else frameHandle = requestAnimationFrame(tick);
+      };
+
       const tick = () => {
+        if (!isTabVisible) {
+          robotLoopRunning = false;
+          robotCanvas.dataset.loopState = 'paused';
+          return;
+        }
+
         const now = performance.now();
         const dt = clamp((now - lastTime) / 1000, 0.001, 0.1);
         lastTime = now;
         elapsed += dt;
 
-        const targetReveal = getRobotVisible() ? 1 : 0;
+        const targetReveal = robotShouldShow ? 1 : 0;
         if (targetReveal === 0 && isRobotGreetHovered) {
           setRobotGreetingOpen(false);
         }
         robotReveal += (targetReveal - robotReveal) * dampAlpha(targetReveal ? 0.14 : 0.32, dt);
 
-        if (robotReveal < 0.02) {
-          robotCanvas.style.opacity = '0';
-          robotCanvas.style.visibility = 'hidden';
-          dockHitBtn.classList.remove('active');
-          dockHintEl.classList.remove('visible');
+        if (robotReveal < 0.02 && !robotShouldShow) {
+          robotReveal = 0;
+          if (lastOpacityStr !== '0.00') {
+            robotCanvas.style.opacity = '0';
+            lastOpacityStr = '0.00';
+          }
+          if (lastCanvasVisible) {
+            robotCanvas.style.visibility = 'hidden';
+            lastCanvasVisible = false;
+          }
+          if (lastInteractive) {
+            dockHitBtn.classList.remove('active');
+            lastInteractive = false;
+          }
           if (isRobotGreetHovered) setRobotGreetingOpen(false);
-          document.body.dataset.robotReveal = '0.00';
-
-          if (isSoftwareGl) frameHandle = window.setTimeout(tick, 90);
-          else frameHandle = requestAnimationFrame(tick);
+          if (lastRevealState !== '0.0') {
+            document.body.dataset.robotReveal = '0.00';
+            lastRevealState = '0.0';
+          }
+          robotLoopRunning = false;
+          robotCanvas.dataset.loopState = 'paused';
           return;
         }
 
         const easeReveal = easeOutCubic(robotReveal);
-        robotCanvas.style.opacity = easeReveal.toFixed(3);
-        robotCanvas.style.visibility = 'visible';
-        document.body.dataset.robotReveal = easeReveal.toFixed(2);
+        const opacityStr = easeReveal.toFixed(2);
+        if (opacityStr !== lastOpacityStr) {
+          robotCanvas.style.opacity = opacityStr;
+          lastOpacityStr = opacityStr;
+        }
+        if (!lastCanvasVisible) {
+          robotCanvas.style.visibility = 'visible';
+          lastCanvasVisible = true;
+        }
+        const revealState = easeReveal.toFixed(1);
+        if (revealState !== lastRevealState) {
+          document.body.dataset.robotReveal = easeReveal.toFixed(2);
+          lastRevealState = revealState;
+        }
+
+        const isInteractive = easeReveal > 0.65;
+        if (isInteractive !== lastInteractive) {
+          dockHitBtn.classList.toggle('active', isInteractive);
+          lastInteractive = isInteractive;
+        }
 
         const reduceMotion = reducedMotionQuery.matches;
         const motionAmt = reduceMotion ? 0 : 1;
@@ -4039,7 +4067,7 @@
         ptrX += (targetPtrX - ptrX) * ptrAlpha;
         ptrY += (targetPtrY - ptrY) * ptrAlpha;
 
-        const waveTarget = (robotHovered && easeReveal > 0.65 && !reduceMotion) ? 1 : 0;
+        const waveTarget = (robotHovered && isInteractive && !reduceMotion) ? 1 : 0;
         waveBlend += (waveTarget - waveBlend) * dampAlpha(0.14, dt);
 
         const gazeAlpha = dampAlpha(0.18, dt);
@@ -4056,27 +4084,15 @@
           }
         }
 
-        const isMobile = window.innerWidth < 900;
-        const camZ = 11.6 * (isMobile ? 1.25 : 1);
-        camera.position.set(ptrX * 0.10 * motionAmt, 1.1 - ptrY * 0.05 * motionAmt, camZ);
-        lookTarget.set(0, 0.55, 0);
+        camera.position.set(ptrX * 0.16 * motionAmt, 0.48 - ptrY * 0.08 * motionAmt, 9.2);
         camera.lookAt(lookTarget);
-        camera.updateMatrixWorld();
 
-        const aspect = Math.max(0.35, window.innerWidth / Math.max(1, window.innerHeight));
-        const halfH = Math.tan(((camera.fov * 0.5) * Math.PI) / 180) * camZ;
-        const halfW = halfH * aspect;
-
-        const dockTargetX = isMobile ? halfW * 0.56 : halfW * 0.78;
-        const dockTargetY = isMobile ? -halfH * 0.62 : -halfH * 0.48;
-        const dockTargetScale = isMobile ? 0.34 : 0.50;
-
-        const robotScale = dockTargetScale * lerp(0.86, 1, easeReveal);
-        const robotBaseY = lerp(dockTargetY - 0.9, dockTargetY, easeReveal);
+        const robotScale = 0.90 * lerp(0.86, 1, easeReveal);
+        const robotBaseY = lerp(-0.85, 0.0, easeReveal);
 
         const greetHop = Math.abs(Math.sin(elapsed * 4.5)) * 0.035 * waveBlend;
         robot.scale.setScalar(robotScale);
-        robot.position.set(dockTargetX, robotBaseY + Math.sin(elapsed * 1.4) * 0.015 * motionAmt + greetHop, 0);
+        robot.position.set(0, robotBaseY + Math.sin(elapsed * 1.4) * 0.02 * motionAmt + greetHop, 0);
         robot.rotation.y = -0.36 + gazeX * 0.18;
 
         headPivot.rotation.y = -0.14 + clamp(gazeX * 0.78, -0.82, 0.82);
@@ -4099,51 +4115,6 @@
           }
         });
 
-        projTop.set(robot.position.x, robot.position.y + 2.34 * robotScale, 0).project(camera);
-        projBot.set(robot.position.x, robot.position.y - 1.45 * robotScale, 0).project(camera);
-        projCenter.set(robot.position.x, robot.position.y + 0.35 * robotScale, 0).project(camera);
-
-        const sx = (projCenter.x * 0.5 + 0.5) * window.innerWidth;
-        const topY = (-projTop.y * 0.5 + 0.5) * window.innerHeight;
-        const botY = (-projBot.y * 0.5 + 0.5) * window.innerHeight;
-        const hitH = Math.max(96, botY - topY + 18);
-        const hitW = Math.max(88, hitH * 0.84);
-        const hitLeft = clamp(sx - hitW * 0.52, 8, window.innerWidth - hitW - 8);
-        const hitTop = clamp(topY - 10, 72, window.innerHeight - hitH - 6);
-
-        const isInteractive = easeReveal > 0.65;
-        dockHitBtn.classList.toggle('active', isInteractive);
-        if (isInteractive) {
-          dockHitBtn.style.left = `${Math.round(hitLeft)}px`;
-          dockHitBtn.style.top = `${Math.round(hitTop)}px`;
-          dockHitBtn.style.width = `${Math.round(hitW)}px`;
-          dockHitBtn.style.height = `${Math.round(hitH)}px`;
-
-          const showHint = easeReveal > 0.82 && !isRobotGreetHovered && !isMobile;
-          dockHintEl.classList.toggle('visible', showHint);
-          if (showHint) {
-            const hintW = dockHintEl.offsetWidth || 126;
-            dockHintEl.style.left = `${Math.round(clamp(sx - hintW * 0.5, 12, window.innerWidth - hintW - 12))}px`;
-            dockHintEl.style.top = `${Math.round(Math.max(72, hitTop - 30))}px`;
-          }
-
-          if (isMobile) {
-            robotGreetingEl.style.left = '16px';
-            robotGreetingEl.style.top = 'auto';
-            robotGreetingEl.style.bottom = `${Math.round(clamp(window.innerHeight - hitTop + 12, 62, window.innerHeight - 220))}px`;
-          } else {
-            const greetW = robotGreetingEl.offsetWidth || 336;
-            const greetH = robotGreetingEl.offsetHeight || 168;
-            const gLeft = clamp(hitLeft - greetW - 14, 16, window.innerWidth - greetW - 16);
-            const gTop = clamp(hitTop + 8, 72, window.innerHeight - greetH - 18);
-            robotGreetingEl.style.left = `${Math.round(gLeft)}px`;
-            robotGreetingEl.style.top = `${Math.round(gTop)}px`;
-            robotGreetingEl.style.bottom = 'auto';
-          }
-        } else {
-          dockHintEl.classList.remove('visible');
-        }
-
         const desiredMode = (ctaSmiling || waveBlend > 0.15) ? 'smile' : 'eyes';
         let faceDirty = false;
         if (desiredMode !== faceMode) {
@@ -4156,9 +4127,9 @@
           faceDirty = true;
         }
 
-        const eyeDx = clamp(gazeX * 64, -72, 72);
-        const eyeDy = clamp(gazeY * 48, -54, 58);
-        if (Math.abs(eyeDx - lastDrawnEyeDx) > 0.35 || Math.abs(eyeDy - lastDrawnEyeDy) > 0.35) {
+        const eyeDx = clamp(gazeX * 32, -36, 36);
+        const eyeDy = clamp(gazeY * 24, -27, 29);
+        if (Math.abs(eyeDx - lastDrawnEyeDx) > 1.2 || Math.abs(eyeDy - lastDrawnEyeDy) > 1.2) {
           faceDirty = true;
         }
 
@@ -4184,11 +4155,46 @@
         if (faceDirty) drawFace(blinkScaleY, eyeDx, eyeDy);
         renderer.render(scene, camera);
 
-        if (isSoftwareGl) afterDraw(tick);
-        else frameHandle = requestAnimationFrame(tick);
+        scheduleNextFrame();
       };
 
-      tick();
+      robotHooks.syncVisibility = (scrollY = window.scrollY) => {
+        robotShouldShow = computeRobotShouldShow(scrollY);
+        if (!robotShouldShow && isRobotGreetHovered) {
+          setRobotGreetingOpen(false);
+        }
+        if (!isTabVisible) {
+          cancelAnimationFrame(frameHandle);
+          clearTimeout(frameHandle);
+          robotLoopRunning = false;
+          robotCanvas.dataset.loopState = 'paused';
+          return;
+        }
+        if (!robotLoopRunning && (robotShouldShow || robotReveal >= 0.02)) {
+          robotLoopRunning = true;
+          lastTime = performance.now();
+          robotCanvas.dataset.loopState = 'running';
+          frameHandle = requestAnimationFrame(tick);
+        }
+      };
+
+      window.addEventListener('resize', () => {
+        const vp = getRobotViewport();
+        const dpr = getRobotDpr();
+        if (vp.w !== currentVp.w || vp.h !== currentVp.h || dpr !== currentDpr) {
+          currentVp = vp;
+          currentDpr = dpr;
+          camera.aspect = vp.w / vp.h;
+          camera.updateProjectionMatrix();
+          renderer.setPixelRatio(dpr);
+          renderer.setSize(vp.w, vp.h, false);
+        }
+        robotHooks.syncVisibility(window.scrollY);
+      });
+
+      robotCanvas.dataset.loopState = 'paused';
+      document.body.dataset.robotReveal = '0.00';
+      robotHooks.syncVisibility(window.scrollY);
 
       window.addEventListener('beforeunload', () => {
         cancelAnimationFrame(frameHandle);
