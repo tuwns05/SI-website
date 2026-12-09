@@ -34,34 +34,37 @@
     :root {
       color-scheme: light;
 
-      /* Hero Canvas variables: --a (primary nodes & edges), --b (pointer accent) */
-      --a: #0c8c5e;
-      --b: #eb9411;
+      /* Hero Canvas variables: --a (SI cyan nodes & edges), --b (SI royal blue pointer accent) */
+      --a: #01B2FD;
+      --b: #0046A6;
 
-      /* Mintlify Light Palette */
+      /* SI Brand Harmonized Light Palette (design-taste-frontend, 90-95% cool neutral + SI dual-blue) */
       --bg-main: #ffffff;
-      --bg-surface: #faf8f5;
-      --bg-card: #f9f6f3;
-      --bg-footer: #08090a;
+      --bg-surface: #f4f8fc;
+      --bg-card: #ebf3fa;
+      --bg-footer: #0b1626;
+      --bg-navy-hover: #0e2a4d;
       --bg-dropdown: #ffffff;
 
-      --text-main: #08090a;
-      --text-primary: #121715;
-      --text-secondary: #485450;
-      --text-muted: #717d79;
+      --text-main: #081220;
+      --text-primary: #0f1b2d;
+      --text-secondary: #1e2d42;
+      --text-muted: #3b4f68;
       --text-on-dark: #ffffff;
-      --text-on-dark-muted: rgba(255, 255, 255, 0.72);
+      --text-on-dark-muted: rgba(255, 255, 255, 0.74);
 
-      --brand: #0c8c5e;
-      --brand-fill: #0c8c5e;
-      --brand-fill-hover: #0a734d;
-      --brand-text: #0c8c5e;
-      --brand-mint: #18e299;
-      --brand-lime: #a8fb36;
-      --brand-tint: rgba(12, 140, 94, 0.08);
-      --border-hairline: rgba(8, 9, 10, 0.09);
-      --border-input: #d4d4d4;
-      --hero-scrim: rgba(255, 255, 255, 0.86);
+      --brand: #01B2FD;
+      --brand-fill: #01B2FD;
+      --brand-on-fill: #06182c;
+      --brand-fill-hover: #0056b8;
+      --brand-text: #0068c9;
+      --brand-cyan: #01B2FD;
+      --brand-mint: #01B2FD;
+      --brand-lime: #5cd2ff;
+      --brand-tint: rgba(1, 178, 253, 0.10);
+      --border-hairline: rgba(11, 22, 38, 0.10);
+      --border-input: #cbd8e6;
+      --hero-scrim: rgba(255, 255, 255, 0.90);
 
       /* Gelex Fonts */
       --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -70,6 +73,13 @@
 
       --header-h: 84px;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --motion-dur-hero: 620ms;
+      --motion-dur-carousel: 540ms;
+      --motion-dur-hover: 420ms;
+      --motion-dur-reveal: 680ms;
+      --motion-scale-hover: 1.04;
+      --motion-autoplay-ms: 5600ms;
+      --vision-shift: 36px;
     }
 
     /* ============================================================
@@ -138,8 +148,8 @@
       padding: 8px 16px;
       border-radius: 8px;
       background: var(--brand-fill);
-      color: #ffffff;
-      font-weight: 500;
+      color: var(--brand-on-fill);
+      font-weight: 600;
       transition: top 0.15s var(--ease-out);
     }
     .skip-link:focus { top: 12px; }
@@ -168,7 +178,7 @@
     body.solid-header .site-header {
       background: var(--bg-main);
       color: var(--text-main);
-      box-shadow: 0 2px 16px rgba(8, 9, 10, 0.08);
+      box-shadow: 0 2px 16px rgba(11, 22, 38, 0.08);
     }
 
     .header-inner {
@@ -260,7 +270,7 @@
       padding: 16px;
       background: var(--bg-dropdown);
       color: var(--text-main);
-      box-shadow: 0 12px 32px rgba(8, 9, 10, 0.12);
+      box-shadow: 0 12px 32px rgba(11, 22, 38, 0.12);
       border-radius: 0;
       opacity: 0;
       visibility: hidden;
@@ -391,16 +401,17 @@
       padding: 12px 24px;
       border-radius: 10px;
       background: var(--brand-fill);
-      color: #ffffff;
+      color: var(--brand-on-fill);
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 600;
       border: none;
       cursor: pointer;
-      transition: background-color 0.2s var(--ease-out), transform 0.12s var(--ease-out);
+      transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out), transform 0.12s var(--ease-out);
     }
 
     .btn-roll:hover {
       background: var(--brand-fill-hover);
+      color: #ffffff;
     }
 
     .btn-roll:active {
@@ -457,6 +468,13 @@
       transform: scale(0.97);
     }
 
+    @keyframes aspect-button-icon {
+      0%   { clip-path: inset(0px); transform: translateX(0px); }
+      50%  { clip-path: inset(0px 0px 0px 100%); transform: translateX(5px); }
+      51%  { clip-path: inset(0px 100% 0px 0px); transform: translateX(-5px); }
+      100% { clip-path: inset(0px); transform: translateX(0px); }
+    }
+
     .gelex-more {
       display: inline-flex;
       align-items: center;
@@ -470,12 +488,15 @@
     .gelex-more svg {
       width: 8px;
       height: 14px;
-      color: var(--brand-text);
-      transition: transform 0.2s var(--ease-out), color 0.2s var(--ease-out);
+      color: var(--brand-cyan);
+      transition: transform 0.22s var(--ease-out), color 0.22s var(--ease-out);
     }
 
-    .gelex-more:hover svg {
-      transform: translateX(3px);
+    .gelex-more:hover svg,
+    .gelex-news-card:hover .gelex-more svg,
+    .archive-card:hover .gelex-more svg,
+    .quick-link-row:hover .gelex-more svg {
+      animation: aspect-button-icon 0.45s var(--ease-out);
     }
 
     /* ============================================================
@@ -533,8 +554,8 @@
 
     .hero-kicker {
       font-size: 14px;
-      font-weight: 600;
-      color: var(--brand-text);
+      font-weight: 700;
+      color: var(--text-main);
       margin-bottom: 12px;
     }
 
@@ -560,7 +581,7 @@
     .hero-keyword-slot {
       display: inline-grid;
       vertical-align: bottom;
-      color: var(--brand-text);
+      color: var(--brand-cyan);
       min-width: 9ch;
     }
 
@@ -602,10 +623,48 @@
     /* ============================================================
        6. GELEX HOMEPAGE BANDS (CHECKERBOARD, SNAPSHOT, NEWS, VISION)
        ============================================================ */
+    /* Gelex AOS Scroll-Reveal & Slide Transitions */
+    [data-aos] {
+      opacity: 0;
+      transition-property: opacity, transform;
+      transition-duration: var(--motion-dur-reveal);
+      transition-timing-function: var(--ease-out);
+      will-change: opacity, transform;
+    }
+
+    [data-aos="fade-up"] {
+      transform: translate3d(0, 56px, 0);
+    }
+
+    [data-aos="fade-left"] {
+      transform: translate3d(64px, 0, 0);
+    }
+
+    [data-aos="fade-right"] {
+      transform: translate3d(-64px, 0, 0);
+    }
+
+    [data-aos].aos-animate {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    [data-aos].aos-done {
+      will-change: auto;
+      transition-delay: 0s !important;
+    }
+
+    [data-aos-delay="100"].aos-animate { transition-delay: 0.1s; }
+    [data-aos-delay="200"].aos-animate { transition-delay: 0.2s; }
+    [data-aos-delay="300"].aos-animate { transition-delay: 0.3s; }
+    [data-aos-delay="400"].aos-animate { transition-delay: 0.4s; }
+    [data-aos-delay="500"].aos-animate { transition-delay: 0.5s; }
+    [data-aos-delay="600"].aos-animate { transition-delay: 0.6s; }
+
     .section-title {
       font-family: var(--font-sans);
       font-size: 24px;
-      font-weight: 500;
+      font-weight: 700;
       line-height: 28.8px;
       letter-spacing: -0.25px;
       text-align: center;
@@ -617,6 +676,7 @@
     .band-checker {
       padding-top: 48px;
       background: var(--bg-main);
+      overflow-x: clip;
     }
 
     .checker-grid {
@@ -638,59 +698,65 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out);
+      transition: background-color 0.32s var(--ease-out), color 0.28s var(--ease-out), opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
     }
 
     .checker-text h3 {
       font-size: 20px;
-      font-weight: 500;
+      font-weight: 700;
       line-height: 26px;
       color: var(--text-main);
       margin-bottom: 16px;
-      transition: color 0.25s var(--ease-out);
+      transition: color 0.28s var(--ease-out);
     }
 
     .checker-text p {
       font-size: 14px;
       line-height: 20px;
       color: var(--text-secondary);
-      transition: color 0.25s var(--ease-out);
+      transition: color 0.28s var(--ease-out);
     }
 
     .checker-icon {
       width: 44px;
       height: 44px;
-      color: var(--brand-text);
-      transition: color 0.25s var(--ease-out);
+      color: var(--brand-cyan);
+      transition: color 0.28s var(--ease-out), transform 0.32s var(--ease-out);
     }
 
     .checker-photo img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.55s var(--ease-out);
+      transition: transform var(--motion-dur-hover) var(--ease-out);
     }
 
     .checker-text:hover {
-      background: var(--brand-fill);
+      background: var(--bg-navy-hover);
     }
 
     .checker-text:hover h3,
     .checker-text:hover p,
-    .checker-text:hover .checker-icon,
     .checker-text:hover a {
       color: #ffffff;
     }
 
+    .checker-text:hover .checker-icon {
+      color: var(--brand-cyan);
+      transform: translateY(-4px) scale(1.06);
+    }
+
     .checker-text:hover + .checker-photo img,
+    .checker-photo:has(+ .checker-text:hover) img,
     .checker-photo:hover img {
-      transform: scale(1.04);
+      transform: scale(var(--motion-scale-hover));
     }
 
     /* Band 3: Gelex Executive Snapshot (Giới thiệu nhanh) */
     .band-snapshot {
       background: var(--bg-surface);
       padding: 48px 24px;
+      overflow-x: clip;
     }
 
     .snapshot-wrap {
@@ -711,7 +777,7 @@
       font-size: 46px;
       font-weight: 600;
       line-height: 1.05;
-      color: var(--brand-text);
+      color: var(--brand-cyan);
       font-variant-numeric: tabular-nums;
     }
 
@@ -760,29 +826,45 @@
       border-bottom: 1px solid var(--border-hairline);
       font-size: 14px;
       font-weight: 600;
-      transition: color 0.18s var(--ease-out);
+      transition: color 0.22s var(--ease-out), padding-left 0.22s var(--ease-out);
     }
 
     .quick-link-row:hover {
       color: var(--brand-text);
+      padding-left: 6px;
     }
 
     /* Band 4: Gelex Edge-to-Edge 3-Column News Carousel */
     .band-news {
       padding: 48px 0 56px;
       background: var(--bg-main);
+      overflow-x: clip;
     }
 
     .news-carousel-viewport {
       width: 100%;
       overflow: hidden;
+      padding: 8px 0 18px;
+      cursor: grab;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .news-carousel-viewport.is-dragging {
+      cursor: grabbing;
     }
 
     .news-carousel-track {
       display: flex;
       gap: 20px;
       padding: 0 20px;
-      transition: transform 0.45s var(--ease-out);
+      will-change: transform;
+      transition: transform var(--motion-dur-carousel) var(--ease-out);
+    }
+
+    .news-carousel-track.is-dragging {
+      transition: none !important;
     }
 
     .gelex-news-card {
@@ -791,7 +873,11 @@
       display: flex;
       flex-direction: column;
       cursor: pointer;
-      transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out);
+      transition: background-color 0.3s var(--ease-out), color 0.25s var(--ease-out), opacity var(--motion-dur-reveal) var(--ease-out), transform var(--motion-dur-reveal) var(--ease-out), box-shadow 0.34s var(--ease-out);
+    }
+
+    .gelex-news-card.aos-done {
+      transition: background-color 0.3s var(--ease-out), color 0.25s var(--ease-out), transform 0.34s var(--ease-out), box-shadow 0.34s var(--ease-out);
     }
 
     .gelex-news-thumb {
@@ -804,7 +890,8 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.5s var(--ease-out);
+      transition: transform var(--motion-dur-hover) var(--ease-out);
+      pointer-events: none;
     }
 
     .gelex-news-body {
@@ -837,27 +924,89 @@
     }
 
     .gelex-news-card:hover {
-      background: var(--brand-fill);
+      background: var(--bg-navy-hover);
+      transform: translate3d(0, -6px, 0);
+      box-shadow: 0 18px 36px rgba(11, 22, 38, 0.14);
     }
 
     .gelex-news-card:hover .gelex-news-thumb img {
-      transform: scale(1.04);
+      transform: scale(var(--motion-scale-hover));
     }
 
     .gelex-news-card:hover h3,
     .gelex-news-card:hover p,
-    .gelex-news-card:hover .gelex-more,
-    .gelex-news-card:hover .gelex-more svg {
+    .gelex-news-card:hover .gelex-more {
       color: #ffffff;
+    }
+
+    .gelex-news-card:hover .gelex-more svg {
+      color: var(--brand-cyan);
     }
 
     .carousel-controls {
       max-width: 1380px;
-      margin: 20px auto 0;
+      margin: 16px auto 0;
       padding: 0 32px;
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .carousel-arrows {
+      display: flex;
+      align-items: center;
       gap: 12px;
+    }
+
+    .slider-indicators {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .slider-dot {
+      position: relative;
+      width: 10px;
+      height: 6px;
+      padding: 0;
+      border: none;
+      border-radius: 999px;
+      background: rgba(11, 22, 38, 0.16);
+      overflow: hidden;
+      cursor: pointer;
+      transition: width 0.34s var(--ease-out), background-color 0.24s var(--ease-out);
+    }
+
+    .slider-dot:hover {
+      background: rgba(11, 22, 38, 0.3);
+    }
+
+    .slider-dot.is-active {
+      width: 36px;
+      background: rgba(11, 22, 38, 0.16);
+    }
+
+    .slider-dot-fill {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: var(--brand-fill);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+
+    .slider-dot.is-active .slider-dot-fill {
+      animation: sliderProgress var(--motion-autoplay-ms) linear forwards;
+    }
+
+    .slider-indicators.is-paused .slider-dot.is-active .slider-dot-fill {
+      animation-play-state: paused;
+    }
+
+    @keyframes sliderProgress {
+      from { transform: scaleX(0); }
+      to   { transform: scaleX(1); }
     }
 
     .carousel-arrow-btn {
@@ -876,57 +1025,145 @@
     .carousel-arrow-btn:hover {
       background: var(--brand-fill);
       border-color: var(--brand-fill);
-      color: #ffffff;
+      color: var(--brand-on-fill);
     }
 
-    /* Band 5: Gelex Full-Bleed Vision Banner Carousel */
+    /* Band 5: Gelex Full-Bleed Vision Banner Carousel (Parallax + Pure White Centered Typography) */
     .band-vision {
       position: relative;
-      height: 400px;
+      min-height: clamp(380px, 46vh, 460px);
       display: flex;
       align-items: center;
       justify-content: center;
       color: #ffffff;
       overflow: hidden;
-      background: #08090a;
+      background: var(--bg-footer);
+      cursor: grab;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+      outline: none;
+    }
+
+    .band-vision.is-dragging {
+      cursor: grabbing;
+    }
+
+    .band-vision::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(8, 18, 32, 0.28) 0%, rgba(8, 18, 32, 0.44) 50%, rgba(8, 18, 32, 0.34) 100%);
     }
 
     .band-vision-bg {
       position: absolute;
-      inset: 0;
+      left: 0;
+      top: -45%;
       width: 100%;
-      height: 100%;
+      height: 190%;
       object-fit: cover;
-      opacity: 0.42;
+      opacity: 0.64;
+      will-change: transform;
+      transform: translate3d(0, 0%, 0);
+      pointer-events: none;
     }
 
     .vision-inner {
       position: relative;
-      z-index: 1;
-      max-width: 820px;
-      padding: 0 64px;
+      z-index: 2;
+      max-width: 980px;
+      padding: 0 88px;
       text-align: center;
+      text-shadow: 0 2px 18px rgba(8, 18, 32, 0.38);
+    }
+
+    .vision-kicker {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 14px;
     }
 
     .vision-inner h2 {
-      font-size: 28px;
+      font-family: var(--font-sans);
+      font-size: clamp(30px, 3.4vw, 48px);
       font-weight: 400;
-      line-height: 36px;
+      line-height: 1.22;
+      letter-spacing: -0.4px;
       color: #ffffff;
-      margin-bottom: 16px;
-    }
-
-    .vision-sub {
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--brand-mint);
-      margin-bottom: 12px;
+      margin-bottom: 18px;
     }
 
     .vision-text {
-      font-size: 14px;
-      line-height: 24px;
-      color: rgba(255, 255, 255, 0.88);
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    .vision-slide-body {
+      will-change: transform, opacity;
+    }
+
+    .vision-slide-body.is-slide-next {
+      animation: visionSlideNext var(--motion-dur-hero) var(--ease-out);
+    }
+
+    .vision-slide-body.is-slide-prev {
+      animation: visionSlidePrev var(--motion-dur-hero) var(--ease-out);
+    }
+
+    .vision-slide-body.is-exit-next {
+      animation: visionExitNext 180ms var(--ease-out) forwards;
+    }
+
+    .vision-slide-body.is-exit-prev {
+      animation: visionExitPrev 180ms var(--ease-out) forwards;
+    }
+
+    @keyframes visionSlideNext {
+      from { opacity: 0; transform: translate3d(var(--vision-shift), 0, 0) scale(0.985); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    @keyframes visionSlidePrev {
+      from { opacity: 0; transform: translate3d(calc(var(--vision-shift) * -1), 0, 0) scale(0.985); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    @keyframes visionExitNext {
+      from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      to   { opacity: 0; transform: translate3d(calc(var(--vision-shift) * -0.65), 0, 0) scale(0.985); }
+    }
+
+    @keyframes visionExitPrev {
+      from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      to   { opacity: 0; transform: translate3d(calc(var(--vision-shift) * 0.65), 0, 0) scale(0.985); }
+    }
+
+    .vision-dots {
+      margin-top: 28px;
+    }
+
+    .vision-dots .slider-dot {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .vision-dots .slider-dot:hover {
+      background: rgba(255, 255, 255, 0.48);
+    }
+
+    .vision-dots .slider-dot.is-active {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .vision-dots .slider-dot-fill {
+      background: #ffffff;
     }
 
     .vision-nav-btn {
@@ -934,11 +1171,11 @@
       top: 50%;
       transform: translateY(-50%);
       z-index: 2;
-      width: 44px;
-      height: 72px;
+      width: 52px;
+      height: 84px;
       border: none;
       background: transparent;
-      color: rgba(255, 255, 255, 0.72);
+      color: rgba(255, 255, 255, 0.85);
       cursor: pointer;
       display: grid;
       place-items: center;
@@ -949,8 +1186,8 @@
       color: #ffffff;
     }
 
-    .vision-nav-btn.prev { left: 20px; }
-    .vision-nav-btn.next { right: 20px; }
+    .vision-nav-btn.prev { left: 28px; }
+    .vision-nav-btn.next { right: 28px; }
 
     /* ============================================================
        7. INNER PAGES (GELEX SUBPAGE BANNERS, STICKY SUBNAV, ZIGZAG, READER)
@@ -961,7 +1198,7 @@
       display: flex;
       align-items: center;
       overflow: hidden;
-      background: #08090a;
+      background: var(--bg-footer);
       color: #ffffff;
     }
 
@@ -978,7 +1215,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(8, 9, 10, 0.78) 0%, rgba(8, 9, 10, 0.25) 70%);
+      background: linear-gradient(90deg, rgba(11, 22, 38, 0.80) 0%, rgba(11, 22, 38, 0.28) 70%);
     }
 
     .inner-hero-content {
@@ -1004,7 +1241,7 @@
       top: var(--header-h);
       z-index: 90;
       background: var(--bg-main);
-      box-shadow: 0 2px 12px rgba(8, 9, 10, 0.04);
+      box-shadow: 0 2px 12px rgba(11, 22, 38, 0.05);
       display: flex;
       justify-content: center;
       gap: 32px;
@@ -1055,11 +1292,12 @@
       grid-template-columns: 1fr 2.8fr;
       gap: 48px;
       align-items: start;
+      overflow-x: clip;
     }
 
     .about-split h2 {
       font-size: 24px;
-      font-weight: 500;
+      font-weight: 700;
       margin-bottom: 16px;
     }
 
@@ -1074,13 +1312,24 @@
       border-radius: 16px;
       border: 1px solid var(--border-hairline);
       background: var(--bg-main);
+      transition: border-color 0.25s var(--ease-out), opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out), box-shadow 0.32s var(--ease-out);
+    }
+
+    .milestone-card.aos-done {
+      transition: border-color 0.25s var(--ease-out), transform 0.32s var(--ease-out), box-shadow 0.32s var(--ease-out);
+    }
+
+    .milestone-card:hover {
+      transform: translate3d(0, -4px, 0);
+      border-color: var(--brand-text);
+      box-shadow: 0 14px 28px rgba(11, 22, 38, 0.09);
     }
 
     .milestone-year {
       font-family: var(--font-kpi);
       font-size: 28px;
-      font-weight: 600;
-      color: var(--brand-text);
+      font-weight: 700;
+      color: var(--text-main);
       margin-bottom: 8px;
     }
 
@@ -1101,6 +1350,7 @@
       grid-template-columns: 1fr 1fr;
       gap: 16px;
       margin-bottom: 16px;
+      overflow-x: clip;
     }
 
     .vm-panel {
@@ -1108,7 +1358,7 @@
       height: 440px;
       padding: 44px;
       color: #ffffff;
-      background: #08090a;
+      background: var(--bg-footer);
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -1122,13 +1372,18 @@
       height: 100%;
       object-fit: cover;
       opacity: 0.45;
+      transition: transform var(--motion-dur-hover) var(--ease-out);
+    }
+
+    .vm-panel:hover img {
+      transform: scale(var(--motion-scale-hover));
     }
 
     .vm-panel::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(8, 9, 10, 0.72) 0%, rgba(8, 9, 10, 0.25) 100%);
+      background: linear-gradient(180deg, rgba(11, 22, 38, 0.76) 0%, rgba(11, 22, 38, 0.28) 100%);
     }
 
     .vm-panel-inner {
@@ -1146,7 +1401,7 @@
     .core-values-banner {
       position: relative;
       min-height: 340px;
-      background: #08090a;
+      background: var(--bg-footer);
       color: #ffffff;
       display: flex;
       align-items: center;
@@ -1198,6 +1453,7 @@
     .zigzag-wrap {
       padding: 56px 0 40px;
       background: var(--bg-main);
+      overflow-x: clip;
     }
 
     .zigzag-row {
@@ -1221,9 +1477,9 @@
 
     .zigzag-text h3 {
       font-size: 22px;
-      font-weight: 500;
+      font-weight: 700;
       line-height: 1.35;
-      color: var(--brand-text);
+      color: var(--text-main);
       margin-bottom: 20px;
     }
 
@@ -1245,12 +1501,18 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      transition: transform var(--motion-dur-hover) var(--ease-out);
+    }
+
+    .zigzag-row:hover .zigzag-photo img {
+      transform: scale(var(--motion-scale-hover));
     }
 
     /* News Archive & Detail Page (Gelex /category/tin-tuc-su-kien & /tin-tuc/*.html) */
     .archive-band {
       background: var(--bg-surface);
       padding: 48px 32px 64px;
+      overflow-x: clip;
     }
 
     .archive-grid {
@@ -1266,18 +1528,31 @@
       display: flex;
       flex-direction: column;
       cursor: pointer;
-      transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out);
+      transition: background-color 0.3s var(--ease-out), color 0.25s var(--ease-out), opacity var(--motion-dur-reveal) var(--ease-out), transform var(--motion-dur-reveal) var(--ease-out), box-shadow 0.34s var(--ease-out);
+    }
+
+    .archive-card.aos-done {
+      transition: background-color 0.3s var(--ease-out), color 0.25s var(--ease-out), transform 0.34s var(--ease-out), box-shadow 0.34s var(--ease-out);
     }
 
     .archive-card:hover {
-      background: var(--brand-fill);
+      background: var(--bg-navy-hover);
+      transform: translate3d(0, -6px, 0);
+      box-shadow: 0 18px 36px rgba(11, 22, 38, 0.14);
+    }
+
+    .archive-card:hover .gelex-news-thumb img {
+      transform: scale(var(--motion-scale-hover));
     }
 
     .archive-card:hover h3,
     .archive-card:hover p,
-    .archive-card:hover .gelex-more,
-    .archive-card:hover .gelex-more svg {
+    .archive-card:hover .gelex-more {
       color: #ffffff;
+    }
+
+    .archive-card:hover .gelex-more svg {
+      color: var(--brand-cyan);
     }
 
     .article-shell {
@@ -1355,13 +1630,24 @@
       padding: 16px 0;
       align-items: center;
       cursor: pointer;
+      transition: transform 0.25s var(--ease-out);
+    }
+
+    .related-row:hover {
+      transform: translateX(4px);
     }
 
     .related-row img {
       width: 160px;
       height: 104px;
       object-fit: cover;
+      border-radius: 6px;
       flex-shrink: 0;
+      transition: transform 0.35s var(--ease-out);
+    }
+
+    .related-row:hover img {
+      transform: scale(1.03);
     }
 
     /* Contact Page (Gelex 50/50 Split Form) */
@@ -1369,6 +1655,7 @@
       max-width: 1080px;
       margin: 0 auto;
       padding: 56px 24px 64px;
+      overflow-x: clip;
     }
 
     .gelex-form-grid {
@@ -1434,6 +1721,7 @@
       background: var(--bg-footer);
       color: #ffffff;
       padding: 56px 32px 44px;
+      overflow-x: clip;
     }
 
     .footer-inner {
@@ -1519,7 +1807,7 @@
 
     .footer-circle-btn:hover {
       border-color: var(--brand-mint);
-      background: rgba(24, 226, 153, 0.14);
+      background: rgba(1, 178, 253, 0.16);
     }
 
     .footer-copyright {
@@ -1549,14 +1837,14 @@
       border-radius: 8px;
       background: var(--bg-main);
       color: var(--text-main);
-      box-shadow: 0 6px 20px rgba(8, 9, 10, 0.12);
+      box-shadow: 0 6px 20px rgba(11, 22, 38, 0.12);
       font-size: 12.5px;
       font-weight: 500;
       transition: transform 0.15s var(--ease-out), background-color 0.18s var(--ease-out), color 0.18s var(--ease-out);
     }
 
     .float-pill:hover {
-      background: var(--brand-fill);
+      background: var(--bg-footer);
       color: #ffffff;
       transform: translateX(2px);
     }
@@ -1568,7 +1856,7 @@
     }
 
     .float-pill:hover .float-badge {
-      color: #ffffff;
+      color: var(--brand-cyan);
     }
 
     .back-to-top {
@@ -1581,14 +1869,19 @@
       border-radius: 50%;
       border: none;
       background: var(--brand-fill);
-      color: #ffffff;
+      color: var(--brand-on-fill);
       display: grid;
       place-items: center;
       cursor: pointer;
       opacity: 0;
       visibility: hidden;
       transform: translateY(8px);
-      transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out), visibility 0.2s;
+      transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out), background-color 0.18s var(--ease-out), color 0.18s var(--ease-out), visibility 0.2s;
+    }
+
+    .back-to-top:hover {
+      background: var(--brand-fill-hover);
+      color: #ffffff;
     }
 
     .back-to-top.visible {
@@ -1638,7 +1931,7 @@
       padding: 20px;
       border-radius: 12px;
       background: var(--bg-main);
-      box-shadow: 0 14px 36px rgba(8, 9, 10, 0.16);
+      box-shadow: 0 14px 36px rgba(11, 22, 38, 0.16);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
@@ -1655,8 +1948,8 @@
 
     .robot-greeting-tag {
       font-size: 12px;
-      font-weight: 600;
-      color: var(--brand-text);
+      font-weight: 700;
+      color: var(--text-main);
       margin-bottom: 6px;
       display: block;
     }
@@ -1742,6 +2035,7 @@
     @media (max-width: 680px) {
       :root {
         --header-h: 72px;
+        --vision-shift: 20px;
       }
 
       .header-inner {
@@ -1800,12 +2094,58 @@
         left: 12px;
         bottom: 56px;
       }
+
+      .band-vision {
+        min-height: 360px;
+      }
+
+      .vision-inner {
+        padding: 0 24px;
+      }
+
+      .vision-nav-btn,
+      .carousel-arrows {
+        display: none;
+      }
+
+      .carousel-controls {
+        justify-content: center;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
+      :root {
+        --motion-dur-hero: 0ms;
+        --motion-dur-carousel: 0ms;
+        --motion-dur-hover: 0ms;
+        --motion-dur-reveal: 0ms;
+      }
       html { scroll-behavior: auto; }
       .hero-keyword,
-      .page-view { animation: none; transition: none; }
+      .page-view,
+      .vision-slide-body.is-slide-next,
+      .vision-slide-body.is-slide-prev,
+      .gelex-more:hover svg,
+      .gelex-news-card:hover .gelex-more svg,
+      .archive-card:hover .gelex-more svg,
+      .quick-link-row:hover .gelex-more svg {
+        animation: none;
+        transition: none;
+      }
+      .slider-dot.is-active .slider-dot-fill {
+        animation: none;
+        transform: scaleX(1);
+      }
+      .band-vision-bg {
+        top: 0;
+        height: 100%;
+        transform: none !important;
+      }
+      [data-aos] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
     }
   </style>
 </head>
@@ -1918,9 +2258,9 @@
 
       <!-- Band 2: Lĩnh vực hoạt động (Gelex 4x2 Full-Bleed Square Checkerboard) -->
       <section class="band-checker" aria-labelledby="home-fields-heading">
-        <h2 class="section-title" id="home-fields-heading">Lĩnh vực hoạt động</h2>
+        <h2 class="section-title" id="home-fields-heading" data-aos="fade-up">Lĩnh vực hoạt động</h2>
         <div class="checker-grid">
-          <article class="checker-text">
+          <article class="checker-text" data-aos="fade-left" data-aos-delay="100">
             <div>
               <h3>
                 <a
@@ -1940,11 +2280,11 @@
               <circle cx="12" cy="29" r="1.5" fill="currentColor"/>
             </svg>
           </article>
-          <div class="checker-photo">
+          <div class="checker-photo" data-aos="fade-left" data-aos-delay="100">
             <img src="./src/assets/images/pillar-infra.webp" alt="Hạ tầng máy chủ và trung tâm dữ liệu" loading="lazy" decoding="async" />
           </div>
 
-          <article class="checker-text">
+          <article class="checker-text" data-aos="fade-left" data-aos-delay="200">
             <div>
               <h3>Trí tuệ nhân tạo (AI)</h3>
               <p>Phát triển trợ lý ảo AI chuyên ngành tiếng Việt, xử lý văn bản hành chính và giọng đọc phát thanh tự động.</p>
@@ -1954,14 +2294,14 @@
               <path d="M22 6v6M22 32v6M6 22h6M32 22h6M10.7 10.7l4.2 4.2M29.1 29.1l4.2 4.2M33.3 10.7l-4.2 4.2M14.9 29.1l-4.2 4.2"/>
             </svg>
           </article>
-          <div class="checker-photo">
+          <div class="checker-photo" data-aos="fade-left" data-aos-delay="200">
             <img src="./src/assets/images/pillar-ai.webp" alt="Trung tâm vận hành trí tuệ nhân tạo" loading="lazy" decoding="async" />
           </div>
 
-          <div class="checker-photo">
+          <div class="checker-photo" data-aos="fade-right" data-aos-delay="300">
             <img src="./src/assets/images/pillar-dx.webp" alt="Kiến trúc chuyển đổi số doanh nghiệp" loading="lazy" decoding="async" />
           </div>
-          <article class="checker-text">
+          <article class="checker-text" data-aos="fade-right" data-aos-delay="300">
             <div>
               <h3>Chuyển đổi số</h3>
               <p>Số hóa quy trình nghiệp vụ, đồng bộ dữ liệu tập trung và cung cấp phần mềm điều hành phù hợp thực tiễn đơn vị.</p>
@@ -1973,10 +2313,10 @@
             </svg>
           </article>
 
-          <div class="checker-photo">
+          <div class="checker-photo" data-aos="fade-right" data-aos-delay="400">
             <img src="./src/assets/images/pillar-broadcast.webp" alt="Hệ thống thông tin nguồn và truyền thanh số" loading="lazy" decoding="async" />
           </div>
-          <article class="checker-text">
+          <article class="checker-text" data-aos="fade-right" data-aos-delay="400">
             <div>
               <h3>Hệ thống thông tin nguồn</h3>
               <p>Kết nối quản trị nội dung đa cấp từ tỉnh đến cơ sở cùng hạ tầng truyền thanh thông minh thế hệ mới IP/4G.</p>
@@ -1992,10 +2332,10 @@
       <!-- Band 3: Giới thiệu nhanh công ty (Gelex Executive Snapshot Band) -->
       <section class="band-snapshot" aria-labelledby="home-about-heading">
         <div class="snapshot-wrap">
-          <h2 class="section-title" id="home-about-heading">Công ty Cổ phần Hệ thống Thông tin SI</h2>
-          <div class="snapshot-cols">
+          <h2 class="section-title" id="home-about-heading" data-aos="fade-up">Công ty Cổ phần Hệ thống Thông tin SI</h2>
+          <div class="snapshot-cols" data-aos="fade-up" data-aos-delay="100">
             <div>
-              <div class="kpi-figure">4</div>
+              <div class="kpi-figure" data-count="4">4</div>
               <div class="kpi-sub">Trụ cột giải pháp công nghệ đồng bộ</div>
               <div class="kpi-foot">Điện thoại: <a href="tel:0347775677" style="font-weight:600;">0347 775 677</a></div>
             </div>
@@ -2041,33 +2381,38 @@
         </div>
       </section>
 
-      <!-- Band 4: Tin tức (Gelex Edge-to-Edge 3-Column Carousel) -->
-      <section class="band-news" aria-labelledby="home-news-heading">
-        <h2 class="section-title" id="home-news-heading">Tin tức</h2>
-        <div class="news-carousel-viewport">
+      <!-- Band 4: Tin tức (Gelex Edge-to-Edge 3-Column Carousel + Swipe + Autoplay) -->
+      <section class="band-news" id="band-news" tabindex="0" aria-roledescription="carousel" aria-labelledby="home-news-heading">
+        <h2 class="section-title" id="home-news-heading" data-aos="fade-up">Tin tức</h2>
+        <div class="news-carousel-viewport" id="home-news-viewport">
           <div class="news-carousel-track" id="home-news-track"></div>
         </div>
         <div class="carousel-controls">
-          <button type="button" class="carousel-arrow-btn" id="home-news-prev" aria-label="Tin trước">←</button>
-          <button type="button" class="carousel-arrow-btn" id="home-news-next" aria-label="Tin tiếp theo">→</button>
+          <div class="slider-indicators" id="home-news-dots" role="tablist" aria-label="Chọn trang tin tức"></div>
+          <div class="carousel-arrows">
+            <button type="button" class="carousel-arrow-btn" id="home-news-prev" aria-label="Tin trước">←</button>
+            <button type="button" class="carousel-arrow-btn" id="home-news-next" aria-label="Tin tiếp theo">→</button>
+          </div>
         </div>
       </section>
 
-      <!-- Band 5: Định hướng phát triển (Gelex 400px Full-Bleed Vision Carousel) -->
-      <section class="band-vision" aria-label="Định hướng phát triển">
-        <img src="./src/assets/images/banner-vision.webp" alt="Không gian kiến trúc kính hiện đại" class="band-vision-bg" loading="lazy" decoding="async" />
+      <!-- Band 5: Định hướng phát triển (Gelex Full-Bleed Vision Parallax Carousel) -->
+      <section class="band-vision" id="band-vision" tabindex="0" aria-roledescription="carousel" aria-label="Định hướng phát triển">
+        <img src="./src/assets/images/banner-vision.webp" alt="Không gian kiến trúc kính hiện đại" class="band-vision-bg" id="band-vision-bg" loading="lazy" decoding="async" />
         <button type="button" class="vision-nav-btn prev" id="vision-prev" aria-label="Nội dung trước">
-          <svg width="20" height="44" viewBox="0 0 20 44" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 4L4 22l12 18"/></svg>
+          <svg width="24" height="58" viewBox="0 0 24 58" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20 4L4 29l16 25"/></svg>
         </button>
-        <div class="vision-inner">
-          <h2>Kết nối hệ thống, kết nối giá trị</h2>
-          <p class="vision-sub" id="vision-slide-title">Hạ tầng tin cậy</p>
-          <p class="vision-text" id="vision-slide-desc">
-            Mỗi hệ thống máy tính, nền tảng thông tin nguồn và trợ lý ảo AI được xây dựng bám sát quy trình nghiệp vụ, bảo đảm an toàn dữ liệu và vận hành ổn định lâu dài.
-          </p>
+        <div class="vision-inner" data-aos="fade-up" data-aos-delay="100">
+          <div class="vision-slide-body" id="vision-slide-body">
+            <h2 id="vision-slide-title">Hạ tầng tin cậy</h2>
+            <p class="vision-text" id="vision-slide-desc">
+              Mỗi hệ thống máy tính, nền tảng thông tin nguồn và trợ lý ảo AI được xây dựng bám sát quy trình nghiệp vụ, bảo đảm an toàn dữ liệu và vận hành ổn định lâu dài.
+            </p>
+          </div>
+          <div class="slider-indicators vision-dots" id="vision-dots" role="tablist" aria-label="Chọn nội dung định hướng"></div>
         </div>
         <button type="button" class="vision-nav-btn next" id="vision-next" aria-label="Nội dung tiếp theo">
-          <svg width="20" height="44" viewBox="0 0 20 44" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4l12 18L4 40"/></svg>
+          <svg width="24" height="58" viewBox="0 0 24 58" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 4l16 25L4 54"/></svg>
         </button>
       </section>
     </div>
@@ -2099,22 +2444,22 @@
           </p>
         </div>
         <div class="milestone-grid">
-          <article class="milestone-card">
+          <article class="milestone-card" data-aos="fade-up" data-aos-delay="100">
             <div class="milestone-year">01</div>
             <h3>Tư vấn máy tính và quản lý hạ tầng</h3>
             <p>Khảo sát, thiết kế kiến trúc máy chủ, mạng nội bộ và quản trị vận hành hạ tầng CNTT theo mã ngành 6220.</p>
           </article>
-          <article class="milestone-card">
+          <article class="milestone-card" data-aos="fade-up" data-aos-delay="200">
             <div class="milestone-year">02</div>
             <h3>Trí tuệ nhân tạo (AI)</h3>
             <p>Phát triển trợ lý ảo AI hỗ trợ tra cứu văn bản hành chính và công nghệ tổng hợp giọng đọc tiếng Việt.</p>
           </article>
-          <article class="milestone-card">
+          <article class="milestone-card" data-aos="fade-up" data-aos-delay="300">
             <div class="milestone-year">03</div>
             <h3>Chuyển đổi số</h3>
             <p>Xây dựng phần mềm điều hành, chuẩn hóa dữ liệu tập trung và liên thông quy trình giữa các đơn vị.</p>
           </article>
-          <article class="milestone-card">
+          <article class="milestone-card" data-aos="fade-up" data-aos-delay="400">
             <div class="milestone-year">04</div>
             <h3>Hệ thống thông tin nguồn</h3>
             <p>Quản trị bản tin cơ sở đa cấp kết hợp giải pháp truyền thanh thông minh thế hệ mới trên hạ tầng IP/4G.</p>
@@ -2124,14 +2469,14 @@
 
       <!-- Gelex 50/50 Vision & Mission Split -->
       <section class="vision-mission-split" id="about-vm">
-        <article class="vm-panel">
+        <article class="vm-panel" data-aos="fade-left" data-aos-delay="100">
           <img src="./src/assets/images/pillar-dx.webp" alt="Tầm nhìn công nghệ SI" loading="lazy" decoding="async" />
           <div class="vm-panel-inner">
             <h2>Tầm nhìn</h2>
             <p>Trở thành đối tác công nghệ tin cậy trong tư vấn hạ tầng CNTT, chuyển đổi số và triển khai các nền tảng trí tuệ nhân tạo ứng dụng thực chất cho cơ quan, đơn vị và doanh nghiệp.</p>
           </div>
         </article>
-        <article class="vm-panel">
+        <article class="vm-panel" data-aos="fade-right" data-aos-delay="200">
           <img src="./src/assets/images/pillar-infra.webp" alt="Sứ mệnh kết nối hệ thống" loading="lazy" decoding="async" />
           <div class="vm-panel-inner">
             <h2>Sứ mệnh</h2>
@@ -2140,33 +2485,32 @@
         </article>
       </section>
 
-      <!-- Gelex Core Values Dark Banner -->
-      <section class="core-values-banner" id="about-values">
-        <img src="./src/assets/images/banner-vision.webp" alt="Giá trị cốt lõi SI" loading="lazy" decoding="async" />
-        <div class="core-values-inner">
-          <h2 style="font-size:28px;font-weight:500;">Giá trị cốt lõi</h2>
-          <div class="core-values-cols">
-            <div>
-              <h3>Tin cậy</h3>
-              <p>Đặt tính ổn định của hạ tầng và an toàn dữ liệu của đơn vị làm tiêu chuẩn xuyên suốt mọi dự án.</p>
-            </div>
-            <div>
-              <h3>Đồng bộ</h3>
-              <p>Thiết kế giải pháp liên thông từ phần cứng, hệ thống thông tin nguồn đến lớp ứng dụng điều hành và AI.</p>
-            </div>
-            <div>
-              <h3>Thực tiễn</h3>
-              <p>Tập trung vào bài toán vận hành cụ thể tại địa phương, dễ sử dụng cho cán bộ và nhân sự kỹ thuật.</p>
-            </div>
+      <!-- Gelex Core Values Parallax Banner Slider -->
+      <section class="band-vision" id="about-values" tabindex="0" aria-roledescription="carousel" aria-label="Giá trị cốt lõi">
+        <img src="./src/assets/images/banner-vision.webp" alt="Giá trị cốt lõi SI" class="band-vision-bg" id="values-banner-bg" loading="lazy" decoding="async" />
+        <button type="button" class="vision-nav-btn prev" id="values-prev" aria-label="Giá trị trước">
+          <svg width="24" height="58" viewBox="0 0 24 58" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20 4L4 29l16 25"/></svg>
+        </button>
+        <div class="vision-inner" data-aos="fade-up" data-aos-delay="100">
+          <p class="vision-kicker">Giá trị cốt lõi</p>
+          <div class="vision-slide-body" id="values-slide-body">
+            <h2 id="values-slide-title">Tin cậy</h2>
+            <p class="vision-text" id="values-slide-desc">
+              Đặt tính ổn định của hạ tầng và an toàn dữ liệu của đơn vị làm tiêu chuẩn xuyên suốt mọi dự án.
+            </p>
           </div>
+          <div class="slider-indicators vision-dots" id="values-dots" role="tablist" aria-label="Chọn giá trị cốt lõi"></div>
         </div>
+        <button type="button" class="vision-nav-btn next" id="values-next" aria-label="Giá trị tiếp theo">
+          <svg width="24" height="58" viewBox="0 0 24 58" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 4l16 25L4 54"/></svg>
+        </button>
       </section>
 
       <!-- Legal Profile Band -->
       <section class="band-snapshot" id="about-legal">
         <div class="snapshot-wrap">
-          <h2 class="section-title">Thông tin pháp lý doanh nghiệp</h2>
-          <ul class="spec-list" style="max-width:760px;margin:0 auto;">
+          <h2 class="section-title" data-aos="fade-up">Thông tin pháp lý doanh nghiệp</h2>
+          <ul class="spec-list" style="max-width:760px;margin:0 auto;" data-aos="fade-up" data-aos-delay="100">
             <li class="spec-row"><b>Tên pháp lý</b><span>Công ty Cổ phần Hệ thống Thông tin SI</span></li>
             <li class="spec-row"><b>Mã số thuế</b><span>4101699487</span></li>
             <li class="spec-row"><b>Địa chỉ</b><span>44 Phan Bá Vành, Phường Quy Nhơn Đông, Tỉnh Gia Lai, Việt Nam</span></li>
@@ -2197,7 +2541,7 @@
 
       <section class="zigzag-wrap">
         <!-- Row 1: Text Left / Photo Right -->
-        <article class="zigzag-row">
+        <article class="zigzag-row" data-aos="fade-left" data-aos-delay="100">
           <div class="zigzag-text">
             <h3>Giải pháp Chuyển đổi số &amp; Ứng dụng Trí tuệ nhân tạo (AI)</h3>
             <p>
@@ -2220,7 +2564,7 @@
         </article>
 
         <!-- Row 2: Photo Left / Text Right -->
-        <article class="zigzag-row is-reverse">
+        <article class="zigzag-row is-reverse" data-aos="fade-right" data-aos-delay="100">
           <div class="zigzag-text">
             <h3>Hệ thống thông tin nguồn</h3>
             <p>
@@ -2243,7 +2587,7 @@
         </article>
 
         <!-- Row 3: Text Left / Photo Right -->
-        <article class="zigzag-row">
+        <article class="zigzag-row" data-aos="fade-left" data-aos-delay="100">
           <div class="zigzag-text">
             <h3>Giải pháp Truyền thanh thông minh thế hệ mới, ứng dụng AI vào truyền thanh</h3>
             <p>
@@ -2266,7 +2610,7 @@
         </article>
 
         <!-- Row 4: Photo Left / Text Right -->
-        <article class="zigzag-row is-reverse" style="margin-bottom:0;">
+        <article class="zigzag-row is-reverse" style="margin-bottom:0;" data-aos="fade-right" data-aos-delay="100">
           <div class="zigzag-text">
             <h3>Triển khai trợ lý ảo AI cho các cơ quan đơn vị tỉnh Gia Lai</h3>
             <p>
@@ -2345,9 +2689,9 @@
       </section>
 
       <section class="contact-band">
-        <h2 class="section-title">Gửi tin nhắn cho chúng tôi</h2>
+        <h2 class="section-title" data-aos="fade-up">Gửi tin nhắn cho chúng tôi</h2>
 
-        <form id="contact-form" novalidate>
+        <form id="contact-form" novalidate data-aos="fade-up" data-aos-delay="100">
           <div class="gelex-form-grid">
             <div class="gelex-form-left">
               <div>
@@ -2446,7 +2790,7 @@
        ============================================================ -->
   <footer class="site-footer" role="contentinfo">
     <div class="footer-inner">
-      <div>
+      <div data-aos="fade-left" data-aos-delay="100">
         <div class="footer-brand-row">
           <img src="./src/assets/Logo.webp" alt="SI" height="56" />
           <h2 class="footer-legal-title">Công ty Cổ phần Hệ thống Thông tin SI</h2>
@@ -2468,7 +2812,7 @@
         </nav>
       </div>
 
-      <div class="footer-right">
+      <div class="footer-right" data-aos="fade-left" data-aos-delay="200">
         <div class="footer-circles">
           <a href="tel:0347775677" class="footer-circle-btn" aria-label="Gọi 0347775677">Gọi</a>
           <a href="https://zalo.me/0347775677" target="_blank" rel="noopener noreferrer" class="footer-circle-btn" aria-label="Zalo 0347775677">Zalo</a>
@@ -2574,7 +2918,7 @@
       }
       const m = value.match(/rgba?\(\s*([\d.]+)\s*[,\s]\s*([\d.]+)\s*[,\s]\s*([\d.]+)/i);
       if (m) return { r: Number(m[1]), g: Number(m[2]), b: Number(m[3]) };
-      return { r: 12, g: 140, b: 94 };
+      return { r: 1, g: 178, b: 253 };
     };
 
     const readCanvasPalette = () => {
@@ -2667,9 +3011,9 @@
         const peakAlpha = isDark ? 0.42 : 0.34;
         for (let s = 0; s < strands; s++) {
           const frac = strands > 1 ? s / (strands - 1) : 0;
-          const r = Math.round(lerp(isDark ? 13 : 12, isDark ? 168 : 132, frac));
-          const g = Math.round(lerp(isDark ? 226 : 140, isDark ? 251 : 204, frac));
-          const b = Math.round(lerp(isDark ? 153 : 94, isDark ? 54 : 22, frac));
+          const r = Math.round(lerp(0, 92, frac));
+          const g = Math.round(lerp(70, 210, frac));
+          const b = Math.round(lerp(166, 255, frac));
           const grad = heroCtx.createLinearGradient(gx0, gy0, gx1, gy1);
           grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0)`);
           grad.addColorStop(0.18, `rgba(${r}, ${g}, ${b}, ${peakAlpha})`);
@@ -2776,10 +3120,8 @@
           sampleRibbonPoint(strandIdx, strands, tailT, elapsedSec, heroW, heroH, _pulseA);
           sampleRibbonPoint(strandIdx, strands, clampedHead, elapsedSec, heroW, heroH, _pulseB);
 
-          const isAmber = p % 2 === 1;
-          const pulseColor = isAmber
-            ? (isDark ? '255, 167, 35' : '235, 148, 17')
-            : (isDark ? '24, 226, 153' : '12, 140, 94');
+          const isRoyal = p % 2 === 1;
+          const pulseColor = isRoyal ? '0, 86, 184' : '1, 178, 253';
 
           const pGrad = ctx.createLinearGradient(_pulseA.x, _pulseA.y, _pulseB.x, _pulseB.y);
           pGrad.addColorStop(0, `rgba(${pulseColor}, 0)`);
@@ -3006,14 +3348,23 @@
       heroObserver.observe(heroSection);
     }
 
+    const sliderMotionSyncs = [];
+    const notifySliderMotionChange = () => {
+      for (let i = 0; i < sliderMotionSyncs.length; i++) sliderMotionSyncs[i]();
+    };
+
     document.addEventListener('visibilitychange', () => {
       isTabVisible = !document.hidden;
       syncHeroLoopState();
       robotHooks.syncVisibility(window.scrollY);
+      notifySliderMotionChange();
     });
 
     window.addEventListener('resize', resizeHeroCanvas);
-    reducedMotionQuery.addEventListener('change', syncHeroLoopState);
+    reducedMotionQuery.addEventListener('change', () => {
+      syncHeroLoopState();
+      notifySliderMotionChange();
+    });
 
     resizeHeroCanvas();
     syncHeroLoopState();
@@ -3115,25 +3466,439 @@
       },
     ];
 
-    let visionIdx = 0;
-    const visionTitleEl = document.getElementById('vision-slide-title');
-    const visionDescEl = document.getElementById('vision-slide-desc');
-    const setVisionSlide = (idx) => {
-      visionIdx = (idx + VISION_SLIDES.length) % VISION_SLIDES.length;
-      visionTitleEl.textContent = VISION_SLIDES[visionIdx].title;
-      visionDescEl.textContent = VISION_SLIDES[visionIdx].desc;
+    // Gelex-style AOS Scroll Reveal + KPI Counter (Zero layout thrash)
+    let aosObserver = null;
+    const animateKpiCounter = (el) => {
+      const target = Number(el.dataset.count);
+      if (!Number.isFinite(target) || el.dataset.counted === '1') return;
+      el.dataset.counted = '1';
+      if (reducedMotionQuery.matches) {
+        el.textContent = String(target);
+        return;
+      }
+      const startMs = performance.now();
+      const durationMs = 650;
+      const tickCount = (now) => {
+        const p = clamp((now - startMs) / durationMs, 0, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = String(Math.round(target * eased));
+        if (p < 1) requestAnimationFrame(tickCount);
+      };
+      requestAnimationFrame(tickCount);
     };
-    document.getElementById('vision-prev').addEventListener('click', () => setVisionSlide(visionIdx - 1));
-    document.getElementById('vision-next').addEventListener('click', () => setVisionSlide(visionIdx + 1));
 
-    // Homepage News Carousel
+    const revealAosEl = (el) => {
+      if (!el || el.classList.contains('aos-animate')) return;
+      el.classList.add('aos-animate');
+      if (aosObserver) aosObserver.unobserve(el);
+      const delay = Number(el.dataset.aosDelay || 0);
+      window.setTimeout(() => {
+        el.classList.add('aos-done');
+      }, delay + 720);
+      el.querySelectorAll?.('[data-count]').forEach(animateKpiCounter);
+      if (el.hasAttribute('data-count')) animateKpiCounter(el);
+      if (el.parentElement && el.parentElement.id === 'home-news-track') {
+        el.parentElement.querySelectorAll('.gelex-news-card:not(.aos-animate)').forEach(revealAosEl);
+      }
+    };
+
+    if (typeof IntersectionObserver === 'function') {
+      aosObserver = new IntersectionObserver((entries) => {
+        for (let i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            revealAosEl(entries[i].target);
+          }
+        }
+      }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+    }
+
+    const observeAosTargets = (root = document) => {
+      if (!root) return;
+      const els = root.querySelectorAll('[data-aos]:not(.aos-animate)');
+      for (let i = 0; i < els.length; i++) {
+        const el = els[i];
+        const parentView = el.closest('[data-page-view]');
+        if (parentView && !parentView.classList.contains('active')) continue;
+        if (reducedMotionQuery.matches || !aosObserver) {
+          el.classList.add('aos-animate', 'aos-done');
+          el.querySelectorAll?.('[data-count]').forEach(animateKpiCounter);
+        } else {
+          aosObserver.observe(el);
+        }
+      }
+    };
+
+    // Unified Motion & Gesture Helpers (60fps swipe/drag, keyboard & smart autoplay)
+    const AUTOPLAY_MS = 5600;
+    const SWIPE_THRESHOLD_PX = 40;
+
+    const attachHorizontalSwipe = (surfaceEl, { shouldIgnoreTarget, onDragStart, onDragMove, onDragEnd }) => {
+      if (!surfaceEl) return;
+      let activeId = null;
+      let startX = 0;
+      let startY = 0;
+      let lastDx = 0;
+      let axis = '';
+
+      const resetGesture = (commit) => {
+        if (activeId === null) return;
+        const dx = axis === 'x' ? lastDx : 0;
+        const wasHorizontal = axis === 'x';
+        try {
+          if (surfaceEl.hasPointerCapture?.(activeId)) surfaceEl.releasePointerCapture(activeId);
+        } catch {}
+        activeId = null;
+        axis = '';
+        surfaceEl.classList.remove('is-dragging');
+        onDragEnd(commit ? dx : 0, wasHorizontal);
+      };
+
+      surfaceEl.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        if (shouldIgnoreTarget?.(e.target)) return;
+        activeId = e.pointerId;
+        startX = e.clientX;
+        startY = e.clientY;
+        lastDx = 0;
+        axis = '';
+      });
+
+      surfaceEl.addEventListener('pointermove', (e) => {
+        if (e.pointerId !== activeId) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (!axis) {
+          if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+          if (Math.abs(dx) > Math.abs(dy)) {
+            axis = 'x';
+            surfaceEl.classList.add('is-dragging');
+            try { surfaceEl.setPointerCapture?.(activeId); } catch {}
+            onDragStart?.();
+          } else {
+            axis = 'y';
+            activeId = null;
+            return;
+          }
+        }
+        lastDx = dx;
+        onDragMove?.(dx);
+      });
+
+      surfaceEl.addEventListener('pointerup', (e) => {
+        if (e.pointerId === activeId) resetGesture(true);
+      });
+      surfaceEl.addEventListener('pointercancel', (e) => {
+        if (e.pointerId === activeId) resetGesture(false);
+      });
+    };
+
+    const renderSliderDots = (containerEl, count, activeIdx, onSelect, labelPrefix) => {
+      if (!containerEl) return;
+      if (containerEl.childElementCount !== count) {
+        containerEl.innerHTML = '';
+        for (let i = 0; i < count; i++) {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'slider-dot';
+          dot.setAttribute('role', 'tab');
+          dot.setAttribute('aria-label', `${labelPrefix} ${i + 1}`);
+          dot.innerHTML = '<span class="slider-dot-fill"></span>';
+          dot.addEventListener('click', () => onSelect(i));
+          containerEl.appendChild(dot);
+        }
+      }
+      const dots = containerEl.children;
+      for (let i = 0; i < dots.length; i++) {
+        const isCurrent = i === activeIdx;
+        dots[i].setAttribute('aria-selected', String(isCurrent));
+        dots[i].classList.remove('is-active');
+        if (isCurrent) {
+          void dots[i].offsetWidth;
+          dots[i].classList.add('is-active');
+        }
+      }
+    };
+
+    const CORE_VALUES_SLIDES = [
+      {
+        title: 'Tin cậy',
+        desc: 'Đặt tính ổn định của hạ tầng và an toàn dữ liệu của đơn vị làm tiêu chuẩn xuyên suốt mọi dự án.',
+      },
+      {
+        title: 'Đồng bộ',
+        desc: 'Thiết kế giải pháp liên thông từ phần cứng, hệ thống thông tin nguồn đến lớp ứng dụng điều hành và AI.',
+      },
+      {
+        title: 'Thực tiễn',
+        desc: 'Tập trung vào bài toán vận hành cụ thể tại địa phương, dễ sử dụng cho cán bộ và nhân sự kỹ thuật.',
+      },
+    ];
+
+    const createParallaxBannerSlider = ({
+      sectionId,
+      bgId,
+      bodyId,
+      titleId,
+      descId,
+      dotsId,
+      prevId,
+      nextId,
+      slides,
+      routeName,
+      labelPrefix,
+    }) => {
+      const bandEl = document.getElementById(sectionId);
+      const bgEl = document.getElementById(bgId);
+      const bodyEl = document.getElementById(bodyId);
+      const titleEl = document.getElementById(titleId);
+      const descEl = document.getElementById(descId);
+      const dotsEl = document.getElementById(dotsId);
+      const prevBtn = document.getElementById(prevId);
+      const nextBtn = document.getElementById(nextId);
+      if (!bandEl || !bgEl || !bodyEl || !titleEl || !descEl || !slides.length) return;
+
+      let activeIdx = 0;
+      let targetIdx = 0;
+      let inView = false;
+      let parallaxRaf = 0;
+      let paused = false;
+      let dragging = false;
+      let autoTimer = 0;
+      let exitTimer = 0;
+
+      const syncAutoplay = () => {
+        window.clearTimeout(autoTimer);
+        autoTimer = 0;
+        const shouldRun =
+          activePage === routeName &&
+          inView &&
+          isTabVisible &&
+          !paused &&
+          !dragging &&
+          !reducedMotionQuery.matches;
+        dotsEl?.classList.toggle('is-paused', !shouldRun);
+        if (shouldRun) {
+          autoTimer = window.setTimeout(() => goToSlide(targetIdx + 1, 1), AUTOPLAY_MS);
+        }
+      };
+
+      const applySlideContent = (idx, dir) => {
+        activeIdx = idx;
+        titleEl.textContent = slides[activeIdx].title;
+        descEl.textContent = slides[activeIdx].desc;
+        bodyEl.style.transform = '';
+        bodyEl.classList.remove('is-exit-next', 'is-exit-prev', 'is-slide-next', 'is-slide-prev');
+        if (!reducedMotionQuery.matches) {
+          void bodyEl.offsetWidth;
+          bodyEl.classList.add(dir < 0 ? 'is-slide-prev' : 'is-slide-next');
+        }
+      };
+
+      const goToSlide = (nextIdx, dir = 1) => {
+        targetIdx = (nextIdx + slides.length) % slides.length;
+        window.clearTimeout(exitTimer);
+        exitTimer = 0;
+
+        renderSliderDots(dotsEl, slides.length, targetIdx, (dotIdx) => {
+          if (dotIdx !== targetIdx) goToSlide(dotIdx, dotIdx < targetIdx ? -1 : 1);
+        }, labelPrefix);
+        syncAutoplay();
+
+        if (reducedMotionQuery.matches) {
+          applySlideContent(targetIdx, dir);
+          return;
+        }
+
+        bodyEl.classList.remove('is-slide-next', 'is-slide-prev', 'is-exit-next', 'is-exit-prev');
+        void bodyEl.offsetWidth;
+        bodyEl.classList.add(dir < 0 ? 'is-exit-prev' : 'is-exit-next');
+        exitTimer = window.setTimeout(() => {
+          exitTimer = 0;
+          applySlideContent(targetIdx, dir);
+        }, 165);
+      };
+
+      const updateParallax = () => {
+        parallaxRaf = 0;
+        if (!inView || activePage !== routeName) return;
+        if (reducedMotionQuery.matches) {
+          bgEl.style.transform = '';
+          return;
+        }
+        const rect = bandEl.getBoundingClientRect();
+        const vh = window.innerHeight || 900;
+        const progress = clamp((vh - rect.top) / Math.max(1, vh + rect.height), 0, 1);
+        const yPct = lerp(-22, 22, progress);
+        bgEl.style.transform = `translate3d(0, ${yPct.toFixed(2)}%, 0)`;
+      };
+
+      const scheduleParallax = () => {
+        if (!inView || parallaxRaf || reducedMotionQuery.matches || activePage !== routeName) return;
+        parallaxRaf = requestAnimationFrame(updateParallax);
+      };
+
+      sliderMotionSyncs.push(() => {
+        if (activePage === routeName) scheduleParallax();
+        syncAutoplay();
+      });
+
+      renderSliderDots(dotsEl, slides.length, 0, (dotIdx) => {
+        if (dotIdx !== targetIdx) goToSlide(dotIdx, dotIdx < targetIdx ? -1 : 1);
+      }, labelPrefix);
+
+      prevBtn?.addEventListener('click', () => goToSlide(targetIdx - 1, -1));
+      nextBtn?.addEventListener('click', () => goToSlide(targetIdx + 1, 1));
+
+      bandEl.addEventListener('pointerenter', () => { paused = true; syncAutoplay(); });
+      bandEl.addEventListener('pointerleave', () => { paused = false; syncAutoplay(); });
+      bandEl.addEventListener('focusin', () => { paused = true; syncAutoplay(); });
+      bandEl.addEventListener('focusout', (e) => {
+        if (!bandEl.contains(e.relatedTarget)) {
+          paused = false;
+          syncAutoplay();
+        }
+      });
+      bandEl.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); goToSlide(targetIdx - 1, -1); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); goToSlide(targetIdx + 1, 1); }
+      });
+
+      attachHorizontalSwipe(bandEl, {
+        shouldIgnoreTarget: (t) => Boolean(t.closest?.('button, a')),
+        onDragStart: () => {
+          dragging = true;
+          syncAutoplay();
+        },
+        onDragMove: (dx) => {
+          if (!reducedMotionQuery.matches) {
+            bodyEl.style.transform = `translate3d(${(dx * 0.22).toFixed(1)}px, 0, 0)`;
+          }
+        },
+        onDragEnd: (dx, wasHorizontal) => {
+          dragging = false;
+          bodyEl.style.transform = '';
+          if (wasHorizontal && Math.abs(dx) >= SWIPE_THRESHOLD_PX) {
+            goToSlide(dx < 0 ? targetIdx + 1 : targetIdx - 1, dx < 0 ? 1 : -1);
+          } else {
+            syncAutoplay();
+          }
+        },
+      });
+
+      if (typeof IntersectionObserver === 'function') {
+        const obs = new IntersectionObserver((entries) => {
+          const entry = entries[0];
+          if (!entry) return;
+          inView = entry.isIntersecting;
+          if (inView) updateParallax();
+          syncAutoplay();
+        }, { threshold: 0, rootMargin: '120px 0px' });
+        obs.observe(bandEl);
+      }
+
+      window.addEventListener('scroll', scheduleParallax, { passive: true });
+      window.addEventListener('resize', scheduleParallax, { passive: true });
+    };
+
+    // Mount Parallax Banner + 3-Slide AnimatePresence Slider on BOTH Home (#band-vision) & About (#about-values)
+    createParallaxBannerSlider({
+      sectionId: 'band-vision',
+      bgId: 'band-vision-bg',
+      bodyId: 'vision-slide-body',
+      titleId: 'vision-slide-title',
+      descId: 'vision-slide-desc',
+      dotsId: 'vision-dots',
+      prevId: 'vision-prev',
+      nextId: 'vision-next',
+      slides: VISION_SLIDES,
+      routeName: 'home',
+      labelPrefix: 'Nội dung',
+    });
+
+    createParallaxBannerSlider({
+      sectionId: 'about-values',
+      bgId: 'values-banner-bg',
+      bodyId: 'values-slide-body',
+      titleId: 'values-slide-title',
+      descId: 'values-slide-desc',
+      dotsId: 'values-dots',
+      prevId: 'values-prev',
+      nextId: 'values-next',
+      slides: CORE_VALUES_SLIDES,
+      routeName: 'gioi-thieu',
+      labelPrefix: 'Giá trị cốt lõi',
+    });
+
+    // Band 4: Homepage News Carousel (Swipe + Drag + Keyboard + Smart Autoplay)
+    const homeNewsBandEl = document.getElementById('band-news');
+    const homeNewsViewport = document.getElementById('home-news-viewport');
     const homeNewsTrack = document.getElementById('home-news-track');
+    const homeNewsDotsEl = document.getElementById('home-news-dots');
     let homeNewsOffset = 0;
+    let lastNewsDotOffset = -1;
+    let lastNewsDotCount = -1;
+    let newsInView = false;
+    let newsPaused = false;
+    let newsDragging = false;
+    let newsAutoTimer = 0;
+    let newsSuppressClickUntil = 0;
+
+    const getNewsCarouselMetrics = () => {
+      const card = homeNewsTrack.querySelector('.gelex-news-card');
+      const step = card ? card.getBoundingClientRect().width + 20 : 0;
+      const visibleCount = window.innerWidth <= 680 ? 1 : (window.innerWidth <= 1024 ? 2 : 3);
+      const maxOffset = Math.max(0, NEWS_ARTICLES.length - visibleCount);
+      return { step, maxOffset };
+    };
+
+    const syncNewsAutoplay = () => {
+      window.clearTimeout(newsAutoTimer);
+      newsAutoTimer = 0;
+      const { maxOffset } = getNewsCarouselMetrics();
+      const shouldRun = isHomeRoute && newsInView && isTabVisible && !newsPaused && !newsDragging && maxOffset > 0 && !reducedMotionQuery.matches;
+      homeNewsDotsEl?.classList.toggle('is-paused', !shouldRun);
+      if (shouldRun) {
+        newsAutoTimer = window.setTimeout(() => goToHomeNewsSlide(homeNewsOffset + 1), AUTOPLAY_MS);
+      }
+    };
+    sliderMotionSyncs.push(syncNewsAutoplay);
+
+    const syncHomeNewsTransform = (resetDots = false) => {
+      const { step, maxOffset } = getNewsCarouselMetrics();
+      if (!step) return;
+      homeNewsOffset = clamp(homeNewsOffset, 0, maxOffset);
+      homeNewsTrack.style.transform = `translate3d(${-Math.round(homeNewsOffset * step)}px, 0, 0)`;
+
+      const dotCount = maxOffset + 1;
+      if (resetDots || dotCount !== lastNewsDotCount || homeNewsOffset !== lastNewsDotOffset) {
+        lastNewsDotCount = dotCount;
+        lastNewsDotOffset = homeNewsOffset;
+        renderSliderDots(homeNewsDotsEl, dotCount, homeNewsOffset, (targetIdx) => goToHomeNewsSlide(targetIdx), 'Trang tin');
+      }
+      syncNewsAutoplay();
+    };
+
+    const goToHomeNewsSlide = (nextIdx) => {
+      const { maxOffset } = getNewsCarouselMetrics();
+      if (maxOffset <= 0) {
+        homeNewsOffset = 0;
+      } else if (nextIdx < 0) {
+        homeNewsOffset = maxOffset;
+      } else if (nextIdx > maxOffset) {
+        homeNewsOffset = 0;
+      } else {
+        homeNewsOffset = nextIdx;
+      }
+      syncHomeNewsTransform(true);
+    };
+
     const renderHomeNewsCarousel = () => {
       homeNewsTrack.innerHTML = '';
-      NEWS_ARTICLES.forEach((item) => {
+      NEWS_ARTICLES.forEach((item, idx) => {
         const card = document.createElement('article');
         card.className = 'gelex-news-card';
+        card.dataset.aos = 'fade-up';
+        card.dataset.aosDelay = String(Math.min(6, idx + 1) * 100);
         card.innerHTML = `
           <div class="gelex-news-thumb">
             <img src="${item.img}" alt="${item.title}" loading="lazy" decoding="async" />
@@ -3149,33 +3914,81 @@
             </span>
           </div>
         `;
-        card.addEventListener('click', () => navigateTo(`tin-tuc/${item.id}`));
+        card.addEventListener('click', (e) => {
+          if (performance.now() < newsSuppressClickUntil) {
+            e.preventDefault();
+            return;
+          }
+          navigateTo(`tin-tuc/${item.id}`);
+        });
         homeNewsTrack.appendChild(card);
       });
+      observeAosTargets(homeNewsTrack);
     };
 
-    const syncHomeNewsTransform = () => {
-      const card = homeNewsTrack.querySelector('.gelex-news-card');
-      if (!card) return;
-      const step = card.getBoundingClientRect().width + 20;
-      const visibleCount = window.innerWidth <= 680 ? 1 : (window.innerWidth <= 1024 ? 2 : 3);
-      const maxOffset = Math.max(0, NEWS_ARTICLES.length - visibleCount);
-      homeNewsOffset = clamp(homeNewsOffset, 0, maxOffset);
-      homeNewsTrack.style.transform = `translate3d(${-Math.round(homeNewsOffset * step)}px, 0, 0)`;
-    };
+    document.getElementById('home-news-prev').addEventListener('click', () => goToHomeNewsSlide(homeNewsOffset - 1));
+    document.getElementById('home-news-next').addEventListener('click', () => goToHomeNewsSlide(homeNewsOffset + 1));
 
-    document.getElementById('home-news-prev').addEventListener('click', () => {
-      homeNewsOffset -= 1;
-      syncHomeNewsTransform();
-    });
-    document.getElementById('home-news-next').addEventListener('click', () => {
-      const visibleCount = window.innerWidth <= 680 ? 1 : (window.innerWidth <= 1024 ? 2 : 3);
-      const maxOffset = Math.max(0, NEWS_ARTICLES.length - visibleCount);
-      homeNewsOffset = homeNewsOffset >= maxOffset ? 0 : homeNewsOffset + 1;
-      syncHomeNewsTransform();
-    });
-    window.addEventListener('resize', syncHomeNewsTransform);
+    if (homeNewsBandEl && homeNewsViewport) {
+      homeNewsBandEl.addEventListener('pointerenter', () => { newsPaused = true; syncNewsAutoplay(); });
+      homeNewsBandEl.addEventListener('pointerleave', () => { newsPaused = false; syncNewsAutoplay(); });
+      homeNewsBandEl.addEventListener('focusin', () => { newsPaused = true; syncNewsAutoplay(); });
+      homeNewsBandEl.addEventListener('focusout', (e) => {
+        if (!homeNewsBandEl.contains(e.relatedTarget)) {
+          newsPaused = false;
+          syncNewsAutoplay();
+        }
+      });
+      homeNewsBandEl.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); goToHomeNewsSlide(homeNewsOffset - 1); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); goToHomeNewsSlide(homeNewsOffset + 1); }
+      });
+
+      let dragBasePx = 0;
+      let dragMaxOffset = 0;
+      attachHorizontalSwipe(homeNewsViewport, {
+        onDragStart: () => {
+          const { step, maxOffset } = getNewsCarouselMetrics();
+          dragBasePx = -Math.round(homeNewsOffset * step);
+          dragMaxOffset = maxOffset;
+          newsDragging = true;
+          homeNewsTrack.classList.add('is-dragging');
+          syncNewsAutoplay();
+        },
+        onDragMove: (dx) => {
+          const atStartEdge = homeNewsOffset <= 0 && dx > 0;
+          const atEndEdge = homeNewsOffset >= dragMaxOffset && dx < 0;
+          const dampedDx = (atStartEdge || atEndEdge) ? dx * 0.35 : dx;
+          homeNewsTrack.style.transform = `translate3d(${Math.round(dragBasePx + dampedDx)}px, 0, 0)`;
+        },
+        onDragEnd: (dx, wasHorizontal) => {
+          newsDragging = false;
+          homeNewsTrack.classList.remove('is-dragging');
+          if (wasHorizontal && Math.abs(dx) > 8) {
+            newsSuppressClickUntil = performance.now() + 260;
+          }
+          if (wasHorizontal && Math.abs(dx) >= SWIPE_THRESHOLD_PX) {
+            goToHomeNewsSlide(dx < 0 ? homeNewsOffset + 1 : homeNewsOffset - 1);
+          } else {
+            syncHomeNewsTransform(false);
+          }
+        },
+      });
+
+      if (typeof IntersectionObserver === 'function') {
+        const newsObserver = new IntersectionObserver((entries) => {
+          const entry = entries[0];
+          if (!entry) return;
+          newsInView = entry.isIntersecting;
+          syncNewsAutoplay();
+        }, { threshold: 0.1 });
+        newsObserver.observe(homeNewsBandEl);
+      }
+    }
+
+    window.addEventListener('resize', () => syncHomeNewsTransform(false));
     renderHomeNewsCarousel();
+    requestAnimationFrame(() => syncHomeNewsTransform(true));
 
     // News Archive Grid & Article Detail Page
     const newsArchiveGrid = document.getElementById('news-archive-grid');
@@ -3187,9 +4000,11 @@
         ? NEWS_ARTICLES
         : NEWS_ARTICLES.filter((a) => a.cat === activeNewsFilter);
       newsArchiveGrid.innerHTML = '';
-      list.forEach((item) => {
+      list.forEach((item, idx) => {
         const card = document.createElement('article');
         card.className = 'archive-card';
+        card.dataset.aos = 'fade-up';
+        card.dataset.aosDelay = String(Math.min(6, (idx % 3) + 1) * 100);
         card.innerHTML = `
           <div class="gelex-news-thumb">
             <img src="${item.img}" alt="${item.title}" loading="lazy" decoding="async" />
@@ -3208,6 +4023,7 @@
         card.addEventListener('click', () => navigateTo(`tin-tuc/${item.id}`));
         newsArchiveGrid.appendChild(card);
       });
+      observeAosTargets(newsArchiveGrid);
     };
 
     newsFilterTabs.forEach((tab) => {
@@ -3344,6 +4160,9 @@
         el.classList.toggle('active', el.dataset.pageView === activePage);
       });
 
+      const activeViewEl = pageViews.find((el) => el.dataset.pageView === activePage);
+      requestAnimationFrame(() => observeAosTargets(activeViewEl));
+
       navLinks.forEach((link) => {
         link.classList.toggle('is-active', link.dataset.pageLink === parsed.nav);
       });
@@ -3364,9 +4183,12 @@
       if (activePage === 'home') {
         requestAnimationFrame(() => {
           resizeHeroCanvas();
-          syncHomeNewsTransform();
+          syncHomeNewsTransform(false);
           robotHooks.syncVisibility(window.scrollY);
+          notifySliderMotionChange();
         });
+      } else {
+        notifySliderMotionChange();
       }
 
       if (opts.aboutTarget) {
@@ -3409,6 +4231,7 @@
 
     window.addEventListener('hashchange', () => applyRouteFromHash());
     applyRouteFromHash({ scroll: false });
+    observeAosTargets(document.querySelector('.site-footer'));
 
     // Contact Form Validation & Inline Confirmation (Unslopped, zero exclamation marks)
     const contactFormEl = document.getElementById('contact-form');
@@ -3563,7 +4386,7 @@
       rimLight.position.set(4, 2, -4);
       scene.add(rimLight);
 
-      const fillLight = new THREE.PointLight(0x18e299, 1.8, 6);
+      const fillLight = new THREE.PointLight(0x01b2fd, 1.8, 6);
       fillLight.position.set(-3.2, 1.2, 0.6);
       scene.add(fillLight);
 
@@ -3578,16 +4401,16 @@
         let grad;
         if (typeof ctx.createConicGradient === 'function') {
           grad = ctx.createConicGradient((200 * Math.PI) / 180, cx, cy);
-          grad.addColorStop(0.0, '#0c8c5e');
-          grad.addColorStop(0.25, '#1fa77a');
-          grad.addColorStop(0.50, '#18e299');
-          grad.addColorStop(0.75, '#58e97f');
-          grad.addColorStop(1.0, '#0c8c5e');
+          grad.addColorStop(0.0, '#0062CC');
+          grad.addColorStop(0.25, '#0192E6');
+          grad.addColorStop(0.50, '#01B2FD');
+          grad.addColorStop(0.75, '#5CD2FF');
+          grad.addColorStop(1.0, '#0062CC');
         } else {
           grad = ctx.createLinearGradient(0, 0, 256, 256);
-          grad.addColorStop(0, '#0c8c5e');
-          grad.addColorStop(0.5, '#18e299');
-          grad.addColorStop(1, '#58e97f');
+          grad.addColorStop(0, '#0062CC');
+          grad.addColorStop(0.5, '#01B2FD');
+          grad.addColorStop(1, '#5CD2FF');
         }
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, 256, 256);
@@ -3632,7 +4455,7 @@
           const ryPos = 126 + eyeDy;
 
           faceCtx.globalAlpha = alpha * 0.34;
-          faceCtx.fillStyle = '#18e299';
+          faceCtx.fillStyle = '#01B2FD';
           faceCtx.beginPath();
           faceCtx.ellipse(lx, ly, 18.5, ry + 3.5, 0, 0, Math.PI * 2);
           faceCtx.ellipse(rxPos, ryPos, 18.5, ry + 3.5, 0, 0, Math.PI * 2);
@@ -3650,7 +4473,7 @@
           const sy = eyeDy * 0.45;
 
           faceCtx.globalAlpha = alpha * 0.34;
-          faceCtx.strokeStyle = '#18e299';
+          faceCtx.strokeStyle = '#01B2FD';
           faceCtx.lineWidth = 18;
           faceCtx.beginPath();
           faceCtx.arc(97 + sx, 138 + sy, 18, Math.PI * 1.15, Math.PI * 1.85);
@@ -3838,7 +4661,7 @@
       chestSlab.position.set(0, 0.56, 0.04);
       robot.add(chestSlab);
 
-      const ledColors = [0x18e299, 0x0c8c5e, 0x58e97f];
+      const ledColors = [0x01b2fd, 0x0062cc, 0x5cd2ff];
       const ledGeo = new THREE.SphereGeometry(0.036, 12, 10);
       ledColors.forEach((hex, idx) => {
         const ledMat = new THREE.MeshStandardMaterial({ color: hex, emissive: hex, emissiveIntensity: 1.5, roughness: 0.25 });
