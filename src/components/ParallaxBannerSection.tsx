@@ -107,7 +107,7 @@ export function ParallaxBannerSection({
           stepTo(index + 1, 1);
         }
       }}
-      className="relative flex min-h-[clamp(380px,46vh,460px)] select-none items-center justify-center overflow-hidden bg-[#0b1626] text-white outline-none"
+      className="relative flex min-h-[clamp(380px,44vh,420px)] select-none items-center justify-center overflow-hidden bg-[#0b1626] text-white outline-none"
     >
       <motion.img
         src={imageSrc}
@@ -134,7 +134,7 @@ export function ParallaxBannerSection({
         </button>
       )}
 
-      <div className="relative z-[2] max-w-[980px] px-6 text-center drop-shadow-[0_2px_18px_rgba(8,18,32,0.38)] sm:px-20">
+      <div className="relative z-[2] max-w-[1116px] px-6 text-center drop-shadow-[0_2px_18px_rgba(8,18,32,0.38)] sm:px-20">
         {eyebrow && (
           <p className="mb-3.5 text-[13px] font-medium uppercase tracking-[0.08em] text-white/75">
             {eyebrow}
@@ -150,10 +150,10 @@ export function ParallaxBannerSection({
             animate="center"
             exit={prefersReduced ? undefined : 'exit'}
           >
-            <h2 className="mb-4 text-[clamp(30px,3.4vw,48px)] font-normal leading-[1.22] tracking-[-0.4px] text-white">
+            <h2 className="mb-5 text-[clamp(24px,2.2vw,30px)] font-normal leading-[1.2] tracking-[-0.25px] text-white">
               {activeSlide?.title}
             </h2>
-            <p className="text-[15px] font-normal leading-[1.65] text-white/95">
+            <p className="text-[14px] font-normal leading-[24px] text-white/95">
               {activeSlide?.desc}
             </p>
           </motion.div>

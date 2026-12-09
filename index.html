@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Roboto+Slab:wght@600;700&family=Roboto:wght@500;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Roboto+Slab:wght@600;700&family=Roboto:wght@500;700&display=swap"
     rel="stylesheet"
   />
   <script type="importmap">
@@ -34,9 +34,9 @@
     :root {
       color-scheme: light;
 
-      /* Hero Canvas variables: --a (SI cyan nodes & edges), --b (SI royal blue pointer accent) */
-      --a: #01B2FD;
-      --b: #0046A6;
+      /* Hero Canvas variables: --a (aqua-cyan matching video), --b (bright ice-aqua pointer & click wave) */
+      --a: #38e4f5;
+      --b: #b6fbff;
 
       /* SI Brand Harmonized Light Palette (design-taste-frontend, 90-95% cool neutral + SI dual-blue) */
       --bg-main: #ffffff;
@@ -525,7 +525,26 @@
       align-items: center;
       padding: calc(var(--header-h) + 40px) 32px 64px;
       overflow: hidden;
-      background: var(--bg-main);
+      background: #06131f;
+    }
+
+    .hero-dashboard::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(6, 19, 31, 0.56) 0%, rgba(6, 19, 31, 0.22) 40%, rgba(6, 19, 31, 0) 68%);
+    }
+
+    .hero-bg-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      pointer-events: none;
     }
 
     #hero-network-canvas {
@@ -533,14 +552,14 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 0;
+      z-index: 1;
       pointer-events: none;
       display: block;
     }
 
     .hero-inner {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       max-width: 1380px;
       width: 100%;
       margin: 0 auto;
@@ -549,33 +568,36 @@
     .hero-copy-box {
       max-width: 660px;
       padding: 28px 32px;
-      background: radial-gradient(ellipse at 32% 48%, var(--hero-scrim) 0%, transparent 92%);
+      background: transparent;
     }
 
     .hero-kicker {
-      font-size: 14px;
+      font-size: clamp(18px, 1.6vw, 23px);
       font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 12px;
+      line-height: 1.3;
+      letter-spacing: 0.005em;
+      color: var(--text-on-dark);
+      text-shadow: 0 1px 12px rgba(6, 19, 31, 0.55);
+      margin-bottom: 16px;
     }
 
     .hero-h1 {
       font-family: var(--font-hero);
-      font-size: clamp(34px, 4.3vw, 52px);
+      font-size: clamp(30px, 3vw, 40px);
       font-weight: 700;
-      line-height: 1.18;
+      line-height: 1.2;
       letter-spacing: -0.25px;
-      color: var(--text-main);
-      margin-bottom: 20px;
+      color: #ffffff;
+      margin-bottom: 18px;
     }
 
     .hero-h1-sub {
       display: block;
       margin-top: 8px;
-      font-size: clamp(24px, 3vw, 36px);
+      font-size: clamp(22px, 2.2vw, 30px);
       font-weight: 500;
       line-height: 1.25;
-      color: var(--text-secondary);
+      color: rgba(255, 255, 255, 0.90);
     }
 
     .hero-keyword-slot {
@@ -606,10 +628,10 @@
     }
 
     .hero-desc {
-      font-size: 16px;
-      line-height: 26px;
-      color: var(--text-secondary);
-      max-width: 560px;
+      font-size: 14.5px;
+      line-height: 24px;
+      color: rgba(235, 245, 255, 0.86);
+      max-width: 540px;
       margin-bottom: 28px;
     }
 
@@ -618,6 +640,18 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 12px;
+    }
+
+    .hero-actions .btn-outline-gelex {
+      background: rgba(6, 19, 31, 0.42);
+      border-color: rgba(255, 255, 255, 0.48);
+      color: #ffffff;
+    }
+
+    .hero-actions .btn-outline-gelex:hover {
+      background: rgba(1, 178, 253, 0.14);
+      border-color: var(--brand-cyan);
+      color: var(--brand-cyan);
     }
 
     /* ============================================================
@@ -664,17 +698,17 @@
     .section-title {
       font-family: var(--font-sans);
       font-size: 24px;
-      font-weight: 700;
+      font-weight: 500;
       line-height: 28.8px;
       letter-spacing: -0.25px;
       text-align: center;
       color: var(--text-main);
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     /* Band 2: Gelex Full-Bleed 4x2 Checkerboard */
     .band-checker {
-      padding-top: 48px;
+      padding-top: 46px;
       background: var(--bg-main);
       overflow-x: clip;
     }
@@ -693,33 +727,37 @@
     }
 
     .checker-text {
-      padding: 32px;
+      padding: 50px 30px;
       background: var(--bg-main);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 20px;
       transition: background-color 0.32s var(--ease-out), color 0.28s var(--ease-out), opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
     }
 
     .checker-text h3 {
       font-size: 20px;
-      font-weight: 700;
+      font-weight: 500;
       line-height: 26px;
+      letter-spacing: -0.25px;
       color: var(--text-main);
-      margin-bottom: 16px;
+      margin-bottom: 20px;
       transition: color 0.28s var(--ease-out);
     }
 
     .checker-text p {
       font-size: 14px;
-      line-height: 20px;
+      line-height: 18.2px;
+      letter-spacing: -0.25px;
+      text-align: justify;
       color: var(--text-secondary);
       transition: color 0.28s var(--ease-out);
     }
 
     .checker-icon {
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       color: var(--brand-cyan);
       transition: color 0.28s var(--ease-out), transform 0.32s var(--ease-out);
     }
@@ -755,42 +793,48 @@
     /* Band 3: Gelex Executive Snapshot (Giới thiệu nhanh) */
     .band-snapshot {
       background: var(--bg-surface);
-      padding: 48px 24px;
+      margin-top: 46px;
+      padding: 46px 15px;
       overflow-x: clip;
     }
 
     .snapshot-wrap {
-      max-width: 1080px;
+      max-width: 1110px;
       margin: 0 auto;
+      padding: 0 15px;
     }
 
     .snapshot-cols {
       display: grid;
-      grid-template-columns: 0.9fr 1.1fr 1.15fr;
-      gap: 40px;
+      grid-template-columns: 185px 1fr 1fr;
+      gap: 64px;
       align-items: start;
-      margin-top: 24px;
+      margin-top: 56px;
     }
 
     .kpi-figure {
       font-family: var(--font-kpi);
-      font-size: 46px;
+      font-size: 50px;
       font-weight: 600;
-      line-height: 1.05;
+      line-height: 50px;
+      letter-spacing: -0.25px;
       color: var(--brand-cyan);
       font-variant-numeric: tabular-nums;
     }
 
     .kpi-sub {
       font-size: 14px;
-      color: var(--text-muted);
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--text-main);
       margin-top: 8px;
     }
 
     .kpi-foot {
       font-size: 14px;
+      line-height: 24px;
       color: var(--text-secondary);
-      margin-top: 48px;
+      margin-top: 32px;
     }
 
     .spec-list {
@@ -802,13 +846,15 @@
       justify-content: space-between;
       align-items: baseline;
       gap: 16px;
-      padding: 12px 0;
+      padding: 0 0 10px;
+      margin-bottom: 10px;
       border-bottom: 1px solid var(--border-hairline);
       font-size: 14px;
+      line-height: 24px;
     }
 
     .spec-row b {
-      font-weight: 500;
+      font-weight: 600;
       color: var(--text-main);
     }
 
@@ -822,10 +868,12 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 0;
+      padding: 0 0 10px;
+      margin-bottom: 10px;
       border-bottom: 1px solid var(--border-hairline);
       font-size: 14px;
       font-weight: 600;
+      line-height: 24px;
       transition: color 0.22s var(--ease-out), padding-left 0.22s var(--ease-out);
     }
 
@@ -836,7 +884,7 @@
 
     /* Band 4: Gelex Edge-to-Edge 3-Column News Carousel */
     .band-news {
-      padding: 48px 0 56px;
+      padding: 46px 0 46px;
       background: var(--bg-main);
       overflow-x: clip;
     }
@@ -895,7 +943,7 @@
     }
 
     .gelex-news-body {
-      padding: 28px 30px;
+      padding: 40px 30px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -905,15 +953,17 @@
     .gelex-news-body h3 {
       font-size: 16px;
       font-weight: 600;
-      line-height: 22px;
+      line-height: 20.8px;
+      letter-spacing: -0.25px;
       color: var(--text-main);
-      margin-bottom: 36px;
+      margin-bottom: 45px;
       transition: color 0.25s var(--ease-out);
     }
 
     .gelex-news-body p {
       font-size: 14px;
       line-height: 24px;
+      text-align: justify;
       color: var(--text-secondary);
       margin-bottom: 20px;
       display: -webkit-box;
@@ -1031,7 +1081,7 @@
     /* Band 5: Gelex Full-Bleed Vision Banner Carousel (Parallax + Pure White Centered Typography) */
     .band-vision {
       position: relative;
-      min-height: clamp(380px, 46vh, 460px);
+      min-height: clamp(380px, 44vh, 420px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1066,15 +1116,18 @@
       height: 190%;
       object-fit: cover;
       opacity: 0.64;
-      will-change: transform;
       transform: translate3d(0, 0%, 0);
       pointer-events: none;
+    }
+
+    .band-vision.is-in-view .band-vision-bg {
+      will-change: transform;
     }
 
     .vision-inner {
       position: relative;
       z-index: 2;
-      max-width: 980px;
+      max-width: 1116px;
       padding: 0 88px;
       text-align: center;
       text-shadow: 0 2px 18px rgba(8, 18, 32, 0.38);
@@ -1091,18 +1144,18 @@
 
     .vision-inner h2 {
       font-family: var(--font-sans);
-      font-size: clamp(30px, 3.4vw, 48px);
+      font-size: clamp(24px, 2.2vw, 30px);
       font-weight: 400;
-      line-height: 1.22;
-      letter-spacing: -0.4px;
+      line-height: 1.2;
+      letter-spacing: -0.25px;
       color: #ffffff;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     .vision-text {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 400;
-      line-height: 1.65;
+      line-height: 24px;
       color: rgba(255, 255, 255, 0.94);
     }
 
@@ -1228,9 +1281,11 @@
     }
 
     .inner-hero h1 {
-      font-size: clamp(28px, 3vw, 36px);
-      font-weight: 600;
-      line-height: 1.25;
+      font-family: var(--font-hero);
+      font-size: clamp(28px, 2.6vw, 35px);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.25px;
       color: #ffffff;
       max-width: 620px;
     }
@@ -1285,9 +1340,9 @@
 
     /* About Page (Gelex /gioi-thieu) */
     .about-split {
-      max-width: 1280px;
+      max-width: 1110px;
       margin: 0 auto;
-      padding: 64px 32px;
+      padding: 46px 15px;
       display: grid;
       grid-template-columns: 1fr 2.8fr;
       gap: 48px;
@@ -1297,8 +1352,10 @@
 
     .about-split h2 {
       font-size: 24px;
-      font-weight: 700;
-      margin-bottom: 16px;
+      font-weight: 500;
+      line-height: 28.8px;
+      letter-spacing: -0.25px;
+      margin-bottom: 20px;
     }
 
     .milestone-grid {
@@ -1476,9 +1533,10 @@
     }
 
     .zigzag-text h3 {
-      font-size: 22px;
-      font-weight: 700;
-      line-height: 1.35;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 26px;
+      letter-spacing: -0.25px;
       color: var(--text-main);
       margin-bottom: 20px;
     }
@@ -1486,6 +1544,7 @@
     .zigzag-text p {
       font-size: 14px;
       line-height: 24px;
+      text-align: justify;
       color: var(--text-secondary);
       max-width: 480px;
       margin-bottom: 24px;
@@ -1603,11 +1662,33 @@
       margin-bottom: 24px;
     }
 
+    .article-hero-figure {
+      margin: 0 0 28px;
+    }
+
     .article-hero-img {
       width: 100%;
       max-height: 460px;
       object-fit: cover;
-      margin-bottom: 28px;
+      display: block;
+    }
+
+    .article-img-source {
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-top: 8px;
+    }
+
+    .article-img-source a {
+      color: var(--brand-text);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .article-img-source a:hover {
+      color: var(--brand-fill-hover);
     }
 
     .article-body {
@@ -1715,104 +1796,496 @@
     }
 
     /* ============================================================
-       8. GELEX EXECUTIVE DARK FOOTER (ASYMMETRIC 2-COLUMN)
+       8. SI WAVE FOOTER (SVG 2-LAYER WAVE + 4-COL + GLASS CONTACT + SHEEN WORDMARK)
        ============================================================ */
-    .site-footer {
-      background: var(--bg-footer);
-      color: #ffffff;
-      padding: 56px 32px 44px;
+    .si-wave-footer {
+      --host-bg: #ffffff;
+      --bg: #0f213a;
+      --accent: #01B2FD;
+      --accent-2: #5cd2ff;
+      --on-accent: #06182c;
+      --text: #f4f8fc;
+      --muted: #a6bdd6;
+      --line: rgba(255, 255, 255, 0.11);
+
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      color: var(--text);
+      background: var(--host-bg);
       overflow-x: clip;
     }
 
-    .footer-inner {
+    .si-wave-footer--on-gray {
+      --host-bg: #f4f8fc;
+    }
+
+    body[data-page="home"] .si-wave-footer {
+      --host-bg: #081220;
+    }
+
+    .si-wave-footer :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .si-wf__wave {
+      position: relative;
+      height: clamp(56px, 8vw, 110px);
+      overflow: hidden;
+      pointer-events: none;
+      background: var(--host-bg);
+      line-height: 0;
+    }
+
+    .si-wf__wave-back {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 200%;
+      height: 100%;
+      opacity: 0.35;
+      animation: siWaveDrift 28s linear infinite;
+      animation-play-state: paused;
+      will-change: transform;
+    }
+
+    .si-wf__wave-front {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    @keyframes siWaveDrift {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .si-wf__surface {
+      margin-top: -2px;
+      background-color: var(--bg);
+      background-image: radial-gradient(60% 50% at 88% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%);
+    }
+
+    .si-wf__container {
       max-width: 1200px;
       margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.5fr 1fr;
-      gap: 48px;
-      align-items: end;
+      padding: 0 24px;
     }
 
-    .footer-brand-row {
+    /* Scroll reveal initial & active states */
+    .si-wf__reveal {
+      opacity: 0;
+      transform: translate3d(0, 16px, 0);
+      transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1), transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .si-wave-footer.is-revealed .si-wf__reveal {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .si-wf__col--1 { transition-delay: 0.07s; }
+    .si-wf__col--2 { transition-delay: 0.13s; }
+    .si-wf__col--3 { transition-delay: 0.19s; }
+    .si-wf__col--4 { transition-delay: 0.25s; }
+    .si-wf__bottom.si-wf__reveal { transition-delay: 0.3s; }
+    .si-wf__wordmark-wrap.si-wf__reveal { transition-delay: 0.34s; }
+
+    /* A. Top CTA Strip */
+    .si-wf__cta {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 14px;
-      margin-bottom: 18px;
+      justify-content: space-between;
+      gap: 24px 32px;
+      border-bottom: 1px solid var(--line);
+      padding: 40px 0 44px;
     }
 
-    .footer-brand-row img {
-      height: 56px;
-      width: auto;
-    }
-
-    .footer-legal-title {
-      font-size: 15px;
-      font-weight: 600;
-      text-transform: uppercase;
-      color: #ffffff;
-    }
-
-    .footer-meta-list {
+    .si-wf__cta-copy {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      font-size: 14px;
-      color: rgba(255, 255, 255, 0.78);
     }
 
-    .footer-meta-list strong {
-      color: #ffffff;
+    .si-wf__cta-title {
+      font-size: clamp(1.3rem, 2.4vw, 1.75rem);
       font-weight: 600;
-      margin-right: 6px;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      max-width: 26ch;
+      color: var(--text);
     }
 
-    .footer-quick-links {
+    .si-wf__cta-desc {
+      font-size: 0.94rem;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 52ch;
+    }
+
+    .si-wf__cta-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
-      margin-top: 20px;
-      font-size: 13.5px;
-      color: rgba(255, 255, 255, 0.72);
+      align-items: center;
+      gap: 12px;
     }
 
-    .footer-quick-links a:hover {
-      color: var(--brand-mint);
+    .si-wf__pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 999px;
+      min-height: 48px;
+      padding: 0 22px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: transform 0.22s ease, filter 0.22s ease, border-color 0.22s ease, color 0.22s ease, background-color 0.22s ease;
     }
 
-    .footer-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 20px;
+    .si-wf__pill--primary {
+      background: var(--accent);
+      color: var(--on-accent);
     }
 
-    .footer-circles {
+    .si-wf__pill--primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .si-wf__pill--ghost {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: var(--text);
+      background: transparent;
+    }
+
+    .si-wf__pill--ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .si-wf__pill svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    /* B. Main 4-Column Grid */
+    .si-wf__grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1.2fr 1.4fr;
+      gap: 48px;
+      padding: 56px 0 48px;
+      align-items: start;
+    }
+
+    .si-wf__brand-lockup {
       display: flex;
       align-items: center;
       gap: 14px;
+      margin-bottom: 16px;
     }
 
-    .footer-circle-btn {
-      width: 40px;
-      height: 40px;
+    .si-wf__logo-badge {
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: #ffffff;
       display: grid;
       place-items: center;
-      font-size: 11px;
+      padding: 6px;
+      flex-shrink: 0;
+    }
+
+    .si-wf__logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .si-wf__brand-name {
+      font-size: 0.98rem;
       font-weight: 600;
-      color: #ffffff;
-      transition: border-color 0.18s var(--ease-out), background-color 0.18s var(--ease-out);
+      line-height: 1.35;
+      color: var(--text);
     }
 
-    .footer-circle-btn:hover {
-      border-color: var(--brand-mint);
-      background: rgba(1, 178, 253, 0.16);
+    .si-wf__brand-desc {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: 36ch;
+      margin-bottom: 16px;
     }
 
-    .footer-copyright {
-      font-size: 13px;
-      color: rgba(255, 255, 255, 0.6);
+    .si-wf__tax-info {
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .si-wf__tax-info strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .si-wf__col-heading {
+      position: relative;
+      font-size: 0.96rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--text);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .si-wf__col-heading::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 32px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .si-wf__nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .si-wf__nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      transition: color 0.2s ease, padding-left 0.22s ease;
+    }
+
+    .si-wf__nav-link::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 0;
+      height: 1.5px;
+      background: var(--accent);
+      transform: translateY(-50%);
+      transition: width 0.22s ease;
+    }
+
+    .si-wf__nav-link:hover {
+      color: var(--text);
+      padding-left: 18px;
+    }
+
+    .si-wf__nav-link:hover::before {
+      width: 12px;
+    }
+
+    /* Col 4: Translucent Glass-Styled Contact Card (No expensive GPU backdrop readback) */
+    .si-wf__contact-card {
+      font-style: normal;
+      border-radius: 20px;
+      padding: 24px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.022) 100%);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .si-wf__contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .si-wf__contact-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .si-wf__contact-icon svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .si-wf__contact-label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .si-wf__contact-val {
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--text);
+      transition: color 0.18s ease;
+    }
+
+    a.si-wf__contact-val:hover {
+      color: var(--accent);
+    }
+
+    /* C. Bottom Copyright Bar */
+    .si-wf__bottom {
+      border-top: 1px solid var(--line);
+      padding: 22px 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+    }
+
+    .si-wf__credits {
+      color: var(--muted);
+    }
+
+    .si-wf__credits a:hover {
+      color: var(--accent);
+    }
+
+    /* D. Large Animated Shimmer Wordmark (half-cropped bottom) */
+    .si-wf__wordmark-wrap {
+      overflow: hidden;
+      height: 0.64em;
+      font-size: clamp(1.65rem, 6.4vw, 6.2rem);
+      line-height: 1;
+      text-align: center;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .si-wf__wordmark {
+      display: inline-block;
+      padding-top: 0.08em;
+      font-size: inherit;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      background-image: linear-gradient(
+        90deg,
+        var(--text) 0%,
+        var(--accent) 28%,
+        var(--accent-2) 52%,
+        var(--text) 78%,
+        var(--accent) 100%
+      );
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0) 96%);
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0) 96%);
+      animation: siWordmarkSheen 7s linear infinite;
+      animation-play-state: paused;
+    }
+
+    body.is-footer-visible .si-wf__wave-back,
+    body.is-footer-visible .si-wf__wordmark {
+      animation-play-state: running;
+    }
+
+    @keyframes siWordmarkSheen {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    /* Hide floating contacts cleanly when footer is visible (keep #back-to-top visible) */
+    .floating-contact {
+      transition: opacity 0.24s ease, transform 0.24s ease, visibility 0.24s ease;
+    }
+
+    body.is-footer-visible .floating-contact {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(10px);
+    }
+
+    @media (min-width: 1025px) and (max-width: 1600px) {
+      .si-wf__bottom {
+        padding-right: 176px;
+      }
+    }
+
+    @media (min-width: 601px) and (max-width: 1360px) {
+      .si-wf__container {
+        padding-right: 88px;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .si-wf__grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .si-wf__cta {
+        padding: 32px 0;
+      }
+
+      .si-wf__cta-actions {
+        width: 100%;
+      }
+
+      .si-wf__pill {
+        flex: 1 1 100%;
+      }
+
+      .si-wf__grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 40px 0 36px;
+      }
+
+      .si-wf__bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding-right: 168px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .si-wf__wave-back,
+      .si-wf__wordmark {
+        animation: none;
+      }
+
+      .si-wf__reveal,
+      .si-wf__pill,
+      .si-wf__nav-link,
+      .si-wf__nav-link::before,
+      .si-wf__contact-val {
+        transition: none;
+        transform: none;
+        opacity: 1;
+      }
     }
 
     /* ============================================================
@@ -2061,17 +2534,20 @@
       .vision-mission-split,
       .core-values-cols,
       .archive-grid,
-      .gelex-form-grid,
-      .footer-inner {
+      .gelex-form-grid {
         grid-template-columns: 1fr;
+      }
+
+      .checker-text {
+        padding: 32px 20px;
+      }
+
+      .snapshot-cols {
+        margin-top: 28px;
       }
 
       .gelex-news-card {
         flex: 0 0 calc(100% - 8px);
-      }
-
-      .footer-right {
-        align-items: flex-start;
       }
 
       .floating-contact {
@@ -2221,8 +2697,21 @@
          PAGE 1: TRANG CHỦ (#/) — GELEX TEMPLATE + MINTLIFY HERO CANVAS
          ============================================================ -->
     <div class="page-view active" data-page-view="home">
-      <!-- Band 1: Hero / Dashboard (NO Robot, Slogan + Mintlify Running Lines + Node Network) -->
+      <!-- Band 1: Hero / Dashboard (Video Background + Interactive Node Network) -->
       <section class="hero-dashboard" id="hero-dashboard" aria-label="Trang chủ SI">
+        <video
+          class="hero-bg-video"
+          id="hero-bg-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          poster="./src/assets/images/video_darhboard_poster.webp"
+          aria-hidden="true"
+        >
+          <source src="./src/assets/images/video_darhboard.mp4" type="video/mp4" />
+        </video>
         <canvas id="hero-network-canvas" aria-hidden="true"></canvas>
 
         <div class="hero-inner">
@@ -2670,7 +3159,10 @@
         <h1 class="article-h1" id="detail-title"></h1>
         <div class="article-date" id="detail-date"></div>
         <p class="article-sapo" id="detail-sapo"></p>
-        <img src="./src/assets/images/pillar-ai.webp" alt="" class="article-hero-img" id="detail-img" />
+        <figure class="article-hero-figure">
+          <img src="./src/assets/images/hoinghi.avif" alt="" class="article-hero-img" id="detail-img" />
+          <figcaption class="article-img-source" id="detail-img-source" hidden></figcaption>
+        </figure>
         <div class="article-body" id="detail-body"></div>
 
         <div class="related-wrap">
@@ -2786,40 +3278,166 @@
   </main>
 
   <!-- ============================================================
-       GELEX EXECUTIVE FOOTER
+       SI WAVE FOOTER (2-LAYER SVG WAVE + 4-COL + GLASS CONTACT + SHIMMER WORDMARK)
        ============================================================ -->
-  <footer class="site-footer" role="contentinfo">
-    <div class="footer-inner">
-      <div data-aos="fade-left" data-aos-delay="100">
-        <div class="footer-brand-row">
-          <img src="./src/assets/Logo.webp" alt="SI" height="56" />
-          <h2 class="footer-legal-title">Công ty Cổ phần Hệ thống Thông tin SI</h2>
+  <footer class="si-wave-footer" id="si-wave-footer" role="contentinfo">
+    <div class="si-wf__wave" aria-hidden="true">
+      <svg class="si-wf__wave-back" viewBox="0 0 2880 100" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="siWaveBackGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#01B2FD" />
+            <stop offset="50%" stop-color="#5cd2ff" />
+            <stop offset="100%" stop-color="#01B2FD" />
+          </linearGradient>
+        </defs>
+        <path
+          fill="url(#siWaveBackGrad)"
+          d="M0,56 C240,14 480,94 720,56 C960,18 1200,92 1440,56 C1680,14 1920,94 2160,56 C2400,18 2640,92 2880,56 L2880,100 L0,100 Z"
+        />
+      </svg>
+
+      <svg class="si-wf__wave-front" viewBox="0 0 1440 100" preserveAspectRatio="none">
+        <path
+          fill="var(--bg)"
+          d="M0,62 C320,16 620,98 960,52 C1160,24 1320,38 1440,58 L1440,100 L0,100 Z"
+        />
+        <path
+          fill="none"
+          stroke="var(--accent)"
+          stroke-width="2"
+          opacity="0.85"
+          vector-effect="non-scaling-stroke"
+          d="M0,62 C320,16 620,98 960,52 C1160,24 1320,38 1440,58"
+        />
+      </svg>
+    </div>
+
+    <div class="si-wf__surface">
+      <div class="si-wf__container">
+        <!-- A. Top CTA Strip -->
+        <div class="si-wf__cta si-wf__reveal">
+          <div class="si-wf__cta-copy">
+            <h2 class="si-wf__cta-title">Kết nối hệ thống, sẵn sàng chuyển đổi số cùng SI</h2>
+            <p class="si-wf__cta-desc">
+              Tư vấn máy tính, quản lý cơ sở hạ tầng CNTT, hệ thống thông tin nguồn, truyền thanh thông minh và trợ lý ảo AI tại tỉnh Gia Lai.
+            </p>
+          </div>
+
+          <div class="si-wf__cta-actions">
+            <a href="#/lien-he" class="si-wf__pill si-wf__pill--primary" data-page-link="lien-he">
+              <span>Đăng ký tư vấn</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+            <a href="tel:0347775677" class="si-wf__pill si-wf__pill--ghost">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>0347 775 677</span>
+            </a>
+            <a href="https://zalo.me/0347775677" target="_blank" rel="noopener noreferrer" class="si-wf__pill si-wf__pill--ghost">
+              <span>Zalo SI</span>
+            </a>
+          </div>
         </div>
 
-        <div class="footer-meta-list">
-          <div><strong>Mã số thuế:</strong>4101699487</div>
-          <div><strong>Địa chỉ:</strong>44 Phan Bá Vành, Phường Quy Nhơn Đông, Tỉnh Gia Lai, Việt Nam</div>
-          <div><strong>Điện thoại:</strong><a href="tel:0347775677">0347 775 677</a></div>
+        <!-- B. Main 4-Column Grid -->
+        <div class="si-wf__grid">
+          <div class="si-wf__col--1 si-wf__reveal">
+            <div class="si-wf__brand-lockup">
+              <div class="si-wf__logo-badge">
+                <img src="./src/assets/Logo.webp" alt="Logo Công ty Cổ phần Hệ thống Thông tin SI" width="32" height="32" />
+              </div>
+              <h3 class="si-wf__brand-name">Công ty Cổ phần Hệ thống Thông tin SI</h3>
+            </div>
+            <p class="si-wf__brand-desc">
+              Đơn vị tư vấn máy tính, quản lý cơ sở hạ tầng CNTT, triển khai hệ thống thông tin nguồn, truyền thanh thông minh và trợ lý ảo AI.
+            </p>
+            <div class="si-wf__tax-info">
+              <strong>Mã số thuế:</strong> 4101699487<br />
+              <strong>Ngành nghề:</strong> Tư vấn máy tính &amp; quản lý hạ tầng (6220)
+            </div>
+          </div>
+
+          <nav class="si-wf__col--2 si-wf__reveal" aria-label="Điều hướng">
+            <h3 class="si-wf__col-heading">Điều hướng</h3>
+            <ul class="si-wf__nav-list">
+              <li><a href="#/" class="si-wf__nav-link" data-page-link="home">Trang chủ</a></li>
+              <li><a href="#/gioi-thieu" class="si-wf__nav-link" data-page-link="gioi-thieu">Giới thiệu</a></li>
+              <li><a href="#/dich-vu" class="si-wf__nav-link" data-page-link="dich-vu">Dịch vụ</a></li>
+              <li><a href="#/tin-tuc" class="si-wf__nav-link" data-page-link="tin-tuc">Tin tức</a></li>
+              <li><a href="#/lien-he" class="si-wf__nav-link" data-page-link="lien-he">Liên hệ</a></li>
+            </ul>
+          </nav>
+
+          <nav class="si-wf__col--3 si-wf__reveal" aria-label="Giải pháp và pháp lý">
+            <h3 class="si-wf__col-heading">Giải pháp</h3>
+            <ul class="si-wf__nav-list">
+              <li><a href="#/dich-vu" class="si-wf__nav-link" data-page-link="dich-vu">Tư vấn hạ tầng máy tính</a></li>
+              <li><a href="#/dich-vu" class="si-wf__nav-link" data-page-link="dich-vu">Hệ thống thông tin nguồn</a></li>
+              <li><a href="#/dich-vu" class="si-wf__nav-link" data-page-link="dich-vu">Truyền thanh thông minh AI</a></li>
+              <li><a href="#/dich-vu" class="si-wf__nav-link" data-page-link="dich-vu">Trợ lý ảo tỉnh Gia Lai</a></li>
+              <li><a href="#/chinh-sach-bao-mat" class="si-wf__nav-link" data-page-link="chinh-sach-bao-mat">Chính sách bảo mật</a></li>
+            </ul>
+          </nav>
+
+          <div class="si-wf__col--4 si-wf__reveal">
+            <address class="si-wf__contact-card">
+              <div class="si-wf__contact-row">
+                <span class="si-wf__contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="si-wf__contact-label">Địa chỉ trụ sở</span>
+                  <span class="si-wf__contact-val">44 Phan Bá Vành, Phường Quy Nhơn Đông, Tỉnh Gia Lai, Việt Nam</span>
+                </div>
+              </div>
+
+              <div class="si-wf__contact-row">
+                <span class="si-wf__contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="si-wf__contact-label">Hotline / Zalo / WhatsApp</span>
+                  <a href="tel:0347775677" class="si-wf__contact-val">0347 775 677</a>
+                </div>
+              </div>
+
+              <div class="si-wf__contact-row">
+                <span class="si-wf__contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="20" height="16" x="2" y="4" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="si-wf__contact-label">Tiếp nhận tư vấn dự án</span>
+                  <a href="#/lien-he" class="si-wf__contact-val" data-page-link="lien-he">Gửi biểu mẫu liên hệ trực tuyến</a>
+                </div>
+              </div>
+            </address>
+          </div>
         </div>
 
-        <nav class="footer-quick-links" aria-label="Liên kết nhanh">
-          <a href="#/" data-page-link="home">Trang chủ</a>
-          <a href="#/gioi-thieu" data-page-link="gioi-thieu">Giới thiệu</a>
-          <a href="#/dich-vu" data-page-link="dich-vu">Dịch vụ</a>
-          <a href="#/tin-tuc" data-page-link="tin-tuc">Tin tức</a>
-          <a href="#/lien-he" data-page-link="lien-he">Liên hệ</a>
-          <a href="#/chinh-sach-bao-mat" data-page-link="chinh-sach-bao-mat">Chính sách bảo mật</a>
-        </nav>
-      </div>
-
-      <div class="footer-right" data-aos="fade-left" data-aos-delay="200">
-        <div class="footer-circles">
-          <a href="tel:0347775677" class="footer-circle-btn" aria-label="Gọi 0347775677">Gọi</a>
-          <a href="https://zalo.me/0347775677" target="_blank" rel="noopener noreferrer" class="footer-circle-btn" aria-label="Zalo 0347775677">Zalo</a>
-          <a href="https://wa.me/84347775677" target="_blank" rel="noopener noreferrer" class="footer-circle-btn" aria-label="WhatsApp 0347775677">WA</a>
+        <!-- C. Bottom Copyright Bar -->
+        <div class="si-wf__bottom si-wf__reveal">
+          <div>© 2026 Công ty Cổ phần Hệ thống Thông tin SI.</div>
+          <div class="si-wf__credits">
+            Kết nối hệ thống, kết nối giá trị | <a href="#/chinh-sach-bao-mat" data-page-link="chinh-sach-bao-mat">Chính sách bảo mật</a> | <a href="https://wa.me/84347775677" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          </div>
         </div>
 
-        <div class="footer-copyright">© 2026 Công ty Cổ phần Hệ thống Thông tin SI. Bảo lưu mọi quyền.</div>
+        <!-- D. Large Animated Half-Cropped Shimmer Wordmark -->
+        <div class="si-wf__wordmark-wrap si-wf__reveal" aria-hidden="true">
+          <div class="si-wf__wordmark">SUPER INTELLIGENCE</div>
+        </div>
       </div>
     </div>
   </footer>
@@ -2873,29 +3491,27 @@
        CẤU HÌNH HERO CANVAS (MẠNG LƯỚI NÚT + ĐƯỜNG KẺ CHẠY MINTLIFY)
        ============================================================ */
     const HERO_NET_CONFIG = {
-      // 1. Mạng lưới nút kết nối
-      desktopNodes: 76,        // Số lượng nút trên màn hình rộng (>= 700px)
-      mobileNodes: 34,         // Số lượng nút khi chiều rộng < 700px
-      mobileBreakpoint: 700,   // Ngưỡng chiều rộng chuyển sang chế độ mobile (px)
-      minRadius: 1.0,          // Bán kính chấm tròn nhỏ nhất (px)
-      maxRadius: 2.6,          // Bán kính chấm tròn lớn nhất (px)
-      maxSpeed: 0.22,          // Tốc độ di chuyển tối đa mỗi trục (±0.22 px/frame)
-      linkDistance: 120,       // Khoảng cách tối đa để nối 2 nút (px)
-      maxLinkAlpha: 0.5,       // Độ trong suốt tối đa của đường nối nút
-      pointerRadius: 180,      // Bán kính nối dây tới con trỏ chuột/chạm (px)
-      maxPointerAlpha: 0.72,   // Độ mờ tối đa của đường nối tới con trỏ
+      // Mạng lưới nút kết nối (hiển thị trên nền video Hero)
+      desktopNodes: 58,          // Số lượng nút trên màn hình rộng (>= 700px)
+      mobileNodes: 28,           // Số lượng nút khi chiều rộng < 700px
+      mobileBreakpoint: 700,     // Ngưỡng chiều rộng chuyển sang chế độ mobile (px)
+      minRadius: 1.2,            // Bán kính chấm tròn nhỏ nhất (px)
+      maxRadius: 2.4,            // Bán kính chấm tròn lớn nhất (px)
+      maxSpeed: 0.22,            // Tốc độ di chuyển tối đa mỗi trục (±0.22 px/frame)
+      linkDistance: 130,         // Khoảng cách tối đa để nối 2 nút (px)
+      maxLinkAlpha: 0.42,        // Độ trong suốt tối đa của đường nối nút
+      pointerRadius: 195,        // Bán kính nối dây tới con trỏ chuột/chạm (px)
+      maxPointerAlpha: 0.68,     // Độ mờ tối đa của đường nối tới con trỏ
+      packetCount: 8,            // Số xung dữ liệu chạy dọc theo các đường nối (desktop)
 
-      // 2. Đường kẻ chạy chéo kiểu Mintlify
-      ribbonStrands: 17,       // Số sợi đường cong song song tạo dải ruy-băng
-      ribbonSamples: 30,       // Độ mịn chia đoạn theo chiều dài sợi
-      ribbonRevealMs: 1500,    // Thời gian vẽ mở đầu từ trái dưới lên phải trên (ms)
-      ribbonSpeed: 0.42,       // Tốc độ uốn lượn tự nhiên của dải sợi
-      pulseCount: 4,           // Số xung sáng chạy dọc theo các sợi cùng lúc
-      pulseLength: 0.085,      // Chiều dài tương đối của mỗi vệt sáng
+      // Hiệu ứng sóng xung kích khi click/chạm chuột
+      clickPulseRadius: 175,     // Bán kính lan rộng sóng xung kích (px)
+      clickPulseDurationMs: 580, // Thời gian tan biến sóng xung kích (ms)
+      clickPushStrength: 1.9,    // Lực đẩy các nút lân cận khi click
 
-      // 3. Hiệu năng & tiêu đề luân phiên
-      maxDpr: 2,               // Giới hạn devicePixelRatio tối đa
-      keywordIntervalMs: 2600, // Chu kỳ đổi 4 từ khóa trên tiêu đề Hero (ms)
+      // Hiệu năng & tiêu đề luân phiên
+      maxDpr: 1.5,               // Giới hạn devicePixelRatio tối đa
+      keywordIntervalMs: 2600,   // Chu kỳ đổi 4 từ khóa trên tiêu đề Hero (ms)
     };
 
     /* ============================================================
@@ -2905,6 +3521,13 @@
     const lerp = (a, b, t) => a + (b - a) * t;
     const easeOutCubic = (t) => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
     const dampAlpha = (rate60, dt) => 1 - Math.pow(1 - rate60, clamp(dt, 0, 0.25) * 60);
+    const debounce = (fn, ms = 120) => {
+      let timer = 0;
+      return (...args) => {
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => fn(...args), ms);
+      };
+    };
 
     const parseCssColorToRgb = (raw) => {
       const value = (raw || '').trim();
@@ -2931,9 +3554,10 @@
     };
 
     /* ============================================================
-       2. HERO CANVAS: MINTLIFY RUNNING LINES + INTERACTIVE NODE NETWORK
+       2. HERO CANVAS: INTERACTIVE NODE NETWORK + POINTER CONNECTION
        ============================================================ */
     const heroSection = document.getElementById('hero-dashboard');
+    const heroBgVideo = document.getElementById('hero-bg-video');
     const heroCanvas = document.getElementById('hero-network-canvas');
     const heroCtx = heroCanvas.getContext('2d');
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -2945,7 +3569,6 @@
     let heroDocTop = 0;
     let heroNodes = [];
     let heroRafId = 0;
-    let ribbonStartMs = performance.now();
     const pointerState = { x: 0, y: 0, active: false };
 
     let isHomeRoute = true;
@@ -2959,35 +3582,27 @@
     const ptrBuckets = Array.from({ length: PTR_BUCKET_COUNT }, () => []);
     const ptrBucketCounts = new Int32Array(PTR_BUCKET_COUNT);
 
-    let strandGradients = [];
     let linkBucketStyles = [];
     let ptrBucketStyles = [];
     let nodeFillStyle = '';
-
-    const RIBBON_SAMPLES = HERO_NET_CONFIG.ribbonSamples;
-    const ribbonT = new Float32Array(RIBBON_SAMPLES + 1);
-    const ribbonSinPi = new Float32Array(RIBBON_SAMPLES + 1);
-    const ribbonPow88 = new Float32Array(RIBBON_SAMPLES + 1);
-    const ribbonSinPi115 = new Float32Array(RIBBON_SAMPLES + 1);
-    const ribbonPi215 = new Float32Array(RIBBON_SAMPLES + 1);
-    const ribbonPi11 = new Float32Array(RIBBON_SAMPLES + 1);
-    for (let k = 0; k <= RIBBON_SAMPLES; k++) {
-      const t = k / RIBBON_SAMPLES;
-      ribbonT[k] = t;
-      ribbonSinPi[k] = Math.sin(t * Math.PI);
-      ribbonPow88[k] = Math.pow(t, 0.88);
-      ribbonSinPi115[k] = Math.sin(t * Math.PI * 1.15);
-      ribbonPi215[k] = t * Math.PI * 2.15;
-      ribbonPi11[k] = t * Math.PI * 1.1;
-    }
-
-    const _ribbonPt = { x: 0, y: 0 };
-    const _pulseA = { x: 0, y: 0 };
-    const _pulseB = { x: 0, y: 0 };
+    let nodeGlowStyle = '';
+    let accentCoreStyle = '';
+    let ptrGlowStyle = '';
+    let facetFillStyle = '';
+    const activePairs = [];
+    const nearPtrIndices = [];
+    const dataPackets = [];
+    const clickPulses = [];
+    const clickBeams = [];
+    const clickSparks = [];
 
     const rebuildHeroRenderCaches = () => {
-      const { primary, accent, isDark } = paletteState;
-      nodeFillStyle = `rgba(${primary.r}, ${primary.g}, ${primary.b}, 0.85)`;
+      const { primary, accent } = paletteState;
+      nodeGlowStyle = `rgba(${primary.r}, ${primary.g}, ${primary.b}, 0.14)`;
+      nodeFillStyle = `rgba(${primary.r}, ${primary.g}, ${primary.b}, 0.78)`;
+      accentCoreStyle = '#ffffff';
+      ptrGlowStyle = `rgba(${primary.r}, ${primary.g}, ${primary.b}, 0.11)`;
+      facetFillStyle = `rgba(${primary.r}, ${primary.g}, ${primary.b}, 0.035)`;
 
       linkBucketStyles = new Array(LINK_BUCKET_COUNT);
       for (let b = 0; b < LINK_BUCKET_COUNT; b++) {
@@ -2999,28 +3614,6 @@
       for (let b = 0; b < PTR_BUCKET_COUNT; b++) {
         const a = (((b + 0.5) / PTR_BUCKET_COUNT) * HERO_NET_CONFIG.maxPointerAlpha).toFixed(3);
         ptrBucketStyles[b] = `rgba(${accent.r}, ${accent.g}, ${accent.b}, ${a})`;
-      }
-
-      const strands = HERO_NET_CONFIG.ribbonStrands;
-      strandGradients = new Array(strands);
-      if (heroW > 0 && heroH > 0) {
-        const gx0 = -0.04 * heroW;
-        const gy0 = 0.96 * heroH;
-        const gx1 = 0.94 * heroW;
-        const gy1 = -0.04 * heroH;
-        const peakAlpha = isDark ? 0.42 : 0.34;
-        for (let s = 0; s < strands; s++) {
-          const frac = strands > 1 ? s / (strands - 1) : 0;
-          const r = Math.round(lerp(0, 92, frac));
-          const g = Math.round(lerp(70, 210, frac));
-          const b = Math.round(lerp(166, 255, frac));
-          const grad = heroCtx.createLinearGradient(gx0, gy0, gx1, gy1);
-          grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0)`);
-          grad.addColorStop(0.18, `rgba(${r}, ${g}, ${b}, ${peakAlpha})`);
-          grad.addColorStop(0.82, `rgba(${r}, ${g}, ${b}, ${peakAlpha})`);
-          grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
-          strandGradients[s] = grad;
-        }
       }
     };
 
@@ -3035,116 +3628,81 @@
       vx: randomSpeed(),
       vy: randomSpeed(),
       r: lerp(HERO_NET_CONFIG.minRadius, HERO_NET_CONFIG.maxRadius, Math.random()),
+      energy: 0,
     });
 
+    const triggerHeroClickEffect = (clientX, clientY) => {
+      if (reducedMotionQuery.matches || heroW <= 0 || heroH <= 0) return;
+      const x = clientX - (heroDocLeft - window.scrollX);
+      const y = clientY - (heroDocTop - window.scrollY);
+      if (x < 0 || x > heroW || y < 0 || y > heroH) return;
+
+      const now = performance.now();
+      clickPulses.push({ x, y, startMs: now });
+      if (clickPulses.length > 6) clickPulses.shift();
+
+      const radius = HERO_NET_CONFIG.clickPulseRadius;
+      const radiusSq = radius * radius;
+      const pushStr = HERO_NET_CONFIG.clickPushStrength;
+      const hitList = [];
+      for (let i = 0; i < heroNodes.length; i++) {
+        const n = heroNodes[i];
+        const dx = n.x - x;
+        const dy = n.y - y;
+        const dSq = dx * dx + dy * dy;
+        if (dSq > 0.25 && dSq < radiusSq) {
+          const d = Math.sqrt(dSq);
+          const falloff = 1 - d / radius;
+          n.vx += (dx / d) * pushStr * falloff;
+          n.vy += (dy / d) * pushStr * falloff;
+          n.energy = Math.max(n.energy || 0, falloff);
+          hitList.push({ node: n, dSq });
+        }
+      }
+
+      hitList.sort((a, b) => a.dSq - b.dSq);
+      const flashCount = Math.min(4, hitList.length);
+      for (let k = 0; k < flashCount; k++) {
+        clickBeams.push({ x, y, node: hitList[k].node, startMs: now, lifeMs: 300 });
+      }
+      if (clickBeams.length > 32) clickBeams.splice(0, clickBeams.length - 32);
+
+      for (let s = 0; s < 6; s++) {
+        const angle = (s / 6) * Math.PI * 2 + (Math.random() - 0.5) * 0.35;
+        const speed = 1.3 + Math.random() * 1.6;
+        clickSparks.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          startMs: now,
+          lifeMs: 400,
+          r: 1.1 + Math.random() * 0.9,
+        });
+      }
+      if (clickSparks.length > 48) clickSparks.splice(0, clickSparks.length - 48);
+    };
+
     const syncNodeCount = (w, h) => {
-      const target = w < HERO_NET_CONFIG.mobileBreakpoint
-        ? HERO_NET_CONFIG.mobileNodes
-        : HERO_NET_CONFIG.desktopNodes;
+      const isMobile = w < HERO_NET_CONFIG.mobileBreakpoint;
+      const target = isMobile ? HERO_NET_CONFIG.mobileNodes : HERO_NET_CONFIG.desktopNodes;
       heroCanvas.dataset.nodeCount = String(target);
 
       if (heroNodes.length > target) heroNodes.length = target;
       while (heroNodes.length < target) heroNodes.push(createHeroNode(w, h));
       for (let i = 0; i < heroNodes.length; i++) {
-        heroNodes[i].x = clamp(heroNodes[i].x, 0, w);
-        heroNodes[i].y = clamp(heroNodes[i].y, 0, h);
+        if (heroNodes[i].x > w) heroNodes[i].x = Math.random() * w;
+        if (heroNodes[i].y > h) heroNodes[i].y = Math.random() * h;
+      }
+
+      const pktTarget = isMobile ? 4 : HERO_NET_CONFIG.packetCount;
+      if (dataPackets.length > pktTarget) dataPackets.length = pktTarget;
+      while (dataPackets.length < pktTarget) {
+        dataPackets.push({ i: -1, j: -1, t: Math.random(), speed: 0.008 + Math.random() * 0.012 });
       }
     };
 
-    // Sample point along Mintlify-style braided diagonal curve (mutates out to avoid GC)
-    const sampleRibbonPoint = (strandIdx, totalStrands, t, elapsedSec, w, h, out) => {
-      const norm = totalStrands > 1 ? strandIdx / (totalStrands - 1) : 0.5;
-      const spread = (norm - 0.5) * 2;
-      const baseX = lerp(-0.04 * w, 0.94 * w, t) + Math.sin(t * Math.PI) * (0.08 * w);
-      const baseY = lerp(0.96 * h, -0.04 * h, Math.pow(t, 0.88)) + Math.sin(t * Math.PI * 1.15) * (0.06 * h);
-      const envelope = Math.sin(t * Math.PI * 2.15 + elapsedSec * 0.45 + norm * 0.7) * 0.65
-        + Math.cos(t * Math.PI * 1.1 - elapsedSec * 0.25) * 0.35;
-      const offset = spread * Math.min(w, h) * 0.16 * envelope;
-      out.x = baseX + offset * 0.48;
-      out.y = baseY + offset * 0.88;
-    };
-
-    const sampleRibbonPointTable = (strandIdx, totalStrands, k, elapsedSec, w, h, out) => {
-      const norm = totalStrands > 1 ? strandIdx / (totalStrands - 1) : 0.5;
-      const spread = (norm - 0.5) * 2;
-      const t = ribbonT[k];
-      const baseX = lerp(-0.04 * w, 0.94 * w, t) + ribbonSinPi[k] * (0.08 * w);
-      const baseY = lerp(0.96 * h, -0.04 * h, ribbonPow88[k]) + ribbonSinPi115[k] * (0.06 * h);
-      const envelope = Math.sin(ribbonPi215[k] + elapsedSec * 0.45 + norm * 0.7) * 0.65
-        + Math.cos(ribbonPi11[k] - elapsedSec * 0.25) * 0.35;
-      const offset = spread * Math.min(w, h) * 0.16 * envelope;
-      out.x = baseX + offset * 0.48;
-      out.y = baseY + offset * 0.88;
-    };
-
-    const drawMintlifyRibbon = (ctx, elapsedSec, revealProgress) => {
-      const strands = HERO_NET_CONFIG.ribbonStrands;
-      const samples = RIBBON_SAMPLES;
-      const isDark = paletteState.isDark;
-      const maxT = clamp(revealProgress, 0.02, 1);
-      const fullReveal = maxT >= 1;
-
-      ctx.save();
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      ctx.lineWidth = 1.15;
-
-      for (let s = 0; s < strands; s++) {
-        ctx.strokeStyle = strandGradients[s];
-        ctx.beginPath();
-        for (let k = 0; k <= samples; k++) {
-          if (fullReveal) {
-            sampleRibbonPointTable(s, strands, k, elapsedSec, heroW, heroH, _ribbonPt);
-          } else {
-            sampleRibbonPoint(s, strands, (k / samples) * maxT, elapsedSec, heroW, heroH, _ribbonPt);
-          }
-          if (k === 0) ctx.moveTo(_ribbonPt.x, _ribbonPt.y);
-          else ctx.lineTo(_ribbonPt.x, _ribbonPt.y);
-        }
-        ctx.stroke();
-      }
-
-      // Sparse traveling luminous pulses along selected strands
-      if (revealProgress >= 0.65) {
-        const pulses = HERO_NET_CONFIG.pulseCount;
-        const len = HERO_NET_CONFIG.pulseLength;
-        ctx.lineWidth = 2.0;
-        for (let p = 0; p < pulses; p++) {
-          const strandIdx = Math.floor(((p * 4 + 2) % strands));
-          const speed = 0.14 + (p % 3) * 0.035;
-          const headT = ((elapsedSec * speed + p * 0.27) % 1.25) - 0.12;
-          const tailT = clamp(headT - len, 0, 1);
-          const clampedHead = clamp(headT, 0, 1);
-          if (clampedHead - tailT < 0.01) continue;
-
-          sampleRibbonPoint(strandIdx, strands, tailT, elapsedSec, heroW, heroH, _pulseA);
-          sampleRibbonPoint(strandIdx, strands, clampedHead, elapsedSec, heroW, heroH, _pulseB);
-
-          const isRoyal = p % 2 === 1;
-          const pulseColor = isRoyal ? '0, 86, 184' : '1, 178, 253';
-
-          const pGrad = ctx.createLinearGradient(_pulseA.x, _pulseA.y, _pulseB.x, _pulseB.y);
-          pGrad.addColorStop(0, `rgba(${pulseColor}, 0)`);
-          pGrad.addColorStop(0.65, `rgba(${pulseColor}, 0.72)`);
-          pGrad.addColorStop(1, isDark ? 'rgba(255, 255, 255, 0.95)' : `rgba(${pulseColor}, 0.95)`);
-
-          ctx.strokeStyle = pGrad;
-          ctx.beginPath();
-          const segSteps = 10;
-          for (let k = 0; k <= segSteps; k++) {
-            const t = lerp(tailT, clampedHead, k / segSteps);
-            sampleRibbonPoint(strandIdx, strands, t, elapsedSec, heroW, heroH, _ribbonPt);
-            if (k === 0) ctx.moveTo(_ribbonPt.x, _ribbonPt.y);
-            else ctx.lineTo(_ribbonPt.x, _ribbonPt.y);
-          }
-          ctx.stroke();
-        }
-      }
-
-      ctx.restore();
-    };
-
-    const drawHeroFrame = (nowMs, advanceMotion) => {
+    const drawHeroFrame = (nowMs, advanceMotion, stepScale = 1) => {
       if (heroW <= 0 || heroH <= 0) return;
 
       const linkDist = HERO_NET_CONFIG.linkDistance;
@@ -3154,20 +3712,32 @@
 
       heroCtx.clearRect(0, 0, heroW, heroH);
 
-      // Layer 1: Mintlify diagonal animated running lines
-      const elapsedSec = advanceMotion ? ((nowMs - ribbonStartMs) / 1000) * HERO_NET_CONFIG.ribbonSpeed : 0;
-      const revealProgress = advanceMotion
-        ? Math.min((nowMs - ribbonStartMs) / HERO_NET_CONFIG.ribbonRevealMs, 1)
-        : 1;
-      drawMintlifyRibbon(heroCtx, elapsedSec, revealProgress);
-
-      // Layer 2: Interactive node network (batched by alpha bucket + single fill path)
+      // Interactive node network + magnetic pull + batched glow + live facets + data packets
       const count = heroNodes.length;
+      const maxCruising = HERO_NET_CONFIG.maxSpeed;
+      const damping = Math.pow(0.96, stepScale);
+      const px = pointerState.x;
+      const py = pointerState.y;
       if (advanceMotion) {
         for (let i = 0; i < count; i++) {
           const n = heroNodes[i];
-          n.x += n.vx;
-          n.y += n.vy;
+          if (Math.abs(n.vx) > maxCruising) n.vx *= damping;
+          if (Math.abs(n.vy) > maxCruising) n.vy *= damping;
+          if (n.energy > 0) n.energy = Math.max(0, n.energy - 0.025 * stepScale);
+
+          if (pointerState.active) {
+            const mdx = px - n.x;
+            const mdy = py - n.y;
+            const mdSq = mdx * mdx + mdy * mdy;
+            if (mdSq > 3600 && mdSq < 52900) {
+              const md = Math.sqrt(mdSq);
+              n.x += (mdx / md) * 0.018 * stepScale;
+              n.y += (mdy / md) * 0.018 * stepScale;
+            }
+          }
+
+          n.x += n.vx * stepScale;
+          n.y += n.vy * stepScale;
 
           if (n.x <= 0) { n.x = 0; n.vx = Math.abs(n.vx); }
           else if (n.x >= heroW) { n.x = heroW; n.vx = -Math.abs(n.vx); }
@@ -3178,6 +3748,7 @@
       }
 
       linkBucketCounts.fill(0);
+      activePairs.length = 0;
       for (let i = 0; i < count; i++) {
         const a = heroNodes[i];
         for (let j = i + 1; j < count; j++) {
@@ -3186,6 +3757,7 @@
           const dy = a.y - b.y;
           const dSq = dx * dx + dy * dy;
           if (dSq < linkDistSq) {
+            activePairs.push(i, j);
             const bIdx = Math.min(LINK_BUCKET_COUNT - 1, Math.floor((1 - Math.sqrt(dSq) / linkDist) * LINK_BUCKET_COUNT));
             const arr = linkBuckets[bIdx];
             const pos = linkBucketCounts[bIdx];
@@ -3198,7 +3770,7 @@
         }
       }
 
-      heroCtx.lineWidth = 1;
+      heroCtx.lineWidth = 1.0;
       for (let b = 0; b < LINK_BUCKET_COUNT; b++) {
         const len = linkBucketCounts[b];
         if (!len) continue;
@@ -3212,16 +3784,70 @@
         heroCtx.stroke();
       }
 
+      // Traveling data packets along active wire pairs
+      const pairCount = activePairs.length >> 1;
+      if (pairCount > 0 && !reducedMotionQuery.matches) {
+        const { primary } = paletteState;
+        const pktHaloPositions = [];
+        const pktCorePositions = [];
+        for (let p = 0; p < dataPackets.length; p++) {
+          const pkt = dataPackets[p];
+          let valid = pkt.i >= 0 && pkt.i < count && pkt.j >= 0 && pkt.j < count;
+          if (valid) {
+            const na = heroNodes[pkt.i];
+            const nb = heroNodes[pkt.j];
+            const pdx = na.x - nb.x;
+            const pdy = na.y - nb.y;
+            if (pdx * pdx + pdy * pdy > linkDistSq) valid = false;
+          }
+          if (advanceMotion) pkt.t += pkt.speed * stepScale;
+          if (!valid || pkt.t >= 1) {
+            const pick = (Math.random() * pairCount) | 0;
+            pkt.i = activePairs[pick * 2];
+            pkt.j = activePairs[pick * 2 + 1];
+            pkt.t = Math.random() * 0.15;
+          }
+          const a = heroNodes[pkt.i];
+          const b = heroNodes[pkt.j];
+          const x = lerp(a.x, b.x, pkt.t);
+          const y = lerp(a.y, b.y, pkt.t);
+          pktHaloPositions.push(x, y);
+          pktCorePositions.push(x, y);
+        }
+
+        heroCtx.fillStyle = `rgba(${primary.r}, ${primary.g}, ${primary.b}, 0.18)`;
+        heroCtx.beginPath();
+        for (let k = 0; k < pktHaloPositions.length; k += 2) {
+          const hx = pktHaloPositions[k];
+          const hy = pktHaloPositions[k + 1];
+          heroCtx.moveTo(hx + 3.8, hy);
+          heroCtx.arc(hx, hy, 3.8, 0, Math.PI * 2);
+        }
+        heroCtx.fill();
+
+        heroCtx.fillStyle = '#b6fbff';
+        heroCtx.beginPath();
+        for (let k = 0; k < pktCorePositions.length; k += 2) {
+          const cx = pktCorePositions[k];
+          const cy = pktCorePositions[k + 1];
+          heroCtx.moveTo(cx + 1.6, cy);
+          heroCtx.arc(cx, cy, 1.6, 0, Math.PI * 2);
+        }
+        heroCtx.fill();
+      }
+
       if (pointerState.active) {
         ptrBucketCounts.fill(0);
-        const px = pointerState.x;
-        const py = pointerState.y;
+        nearPtrIndices.length = 0;
+        const closestPtr = [];
         for (let i = 0; i < count; i++) {
           const n = heroNodes[i];
           const dx = n.x - px;
           const dy = n.y - py;
           const dSq = dx * dx + dy * dy;
           if (dSq < ptrRadSq) {
+            nearPtrIndices.push(i);
+            closestPtr.push({ node: n, dSq });
             const bIdx = Math.min(PTR_BUCKET_COUNT - 1, Math.floor((1 - Math.sqrt(dSq) / ptrRad) * PTR_BUCKET_COUNT));
             const arr = ptrBuckets[bIdx];
             const pos = ptrBucketCounts[bIdx];
@@ -3233,7 +3859,44 @@
           }
         }
 
-        heroCtx.lineWidth = 1.25;
+        // Subtle translucent triangular mesh facets around cursor
+        if (nearPtrIndices.length > 1) {
+          heroCtx.fillStyle = facetFillStyle;
+          heroCtx.beginPath();
+          for (let aIdx = 0; aIdx < nearPtrIndices.length; aIdx++) {
+            const na = heroNodes[nearPtrIndices[aIdx]];
+            for (let bIdx = aIdx + 1; bIdx < nearPtrIndices.length; bIdx++) {
+              const nb = heroNodes[nearPtrIndices[bIdx]];
+              const fdx = na.x - nb.x;
+              const fdy = na.y - nb.y;
+              if (fdx * fdx + fdy * fdy < linkDistSq) {
+                heroCtx.moveTo(px, py);
+                heroCtx.lineTo(na.x, na.y);
+                heroCtx.lineTo(nb.x, nb.y);
+                heroCtx.closePath();
+              }
+            }
+          }
+          heroCtx.fill();
+        }
+
+        // Glow under-stroke on pointer beams
+        heroCtx.lineWidth = 2.4;
+        heroCtx.strokeStyle = ptrGlowStyle;
+        heroCtx.beginPath();
+        for (let b = 0; b < PTR_BUCKET_COUNT; b++) {
+          const len = ptrBucketCounts[b];
+          if (!len) continue;
+          const arr = ptrBuckets[b];
+          for (let k = 0; k < len; k += 4) {
+            heroCtx.moveTo(arr[k], arr[k + 1]);
+            heroCtx.lineTo(arr[k + 2], arr[k + 3]);
+          }
+        }
+        heroCtx.stroke();
+
+        // Crisp core pointer beams
+        heroCtx.lineWidth = 1.35;
         for (let b = 0; b < PTR_BUCKET_COUNT; b++) {
           const len = ptrBucketCounts[b];
           if (!len) continue;
@@ -3246,7 +3909,57 @@
           }
           heroCtx.stroke();
         }
+
+        // Incoming data pulses gliding along closest 3 pointer beams
+        if (closestPtr.length && !reducedMotionQuery.matches) {
+          closestPtr.sort((a, b) => a.dSq - b.dSq);
+          const beamLimit = Math.min(3, closestPtr.length);
+          heroCtx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+          heroCtx.beginPath();
+          for (let k = 0; k < beamLimit; k++) {
+            const cn = closestPtr[k].node;
+            const pt = (nowMs * 0.0018 + k * 0.17) % 1;
+            const bx = lerp(cn.x, px, pt);
+            const by = lerp(cn.y, py, pt);
+            heroCtx.moveTo(bx + 1.7, by);
+            heroCtx.arc(bx, by, 1.7, 0, Math.PI * 2);
+          }
+          heroCtx.fill();
+        }
+
+        // Rotating dashed cursor reticle + soft halo + bright center core
+        const { primary, accent } = paletteState;
+        heroCtx.save();
+        heroCtx.translate(px, py);
+        if (!reducedMotionQuery.matches) heroCtx.rotate(nowMs * 0.0014);
+        heroCtx.strokeStyle = `rgba(${accent.r}, ${accent.g}, ${accent.b}, 0.42)`;
+        heroCtx.lineWidth = 1.0;
+        heroCtx.setLineDash([5, 5]);
+        heroCtx.beginPath();
+        heroCtx.arc(0, 0, 14, 0, Math.PI * 2);
+        heroCtx.stroke();
+        heroCtx.restore();
+
+        heroCtx.fillStyle = `rgba(${primary.r}, ${primary.g}, ${primary.b}, 0.14)`;
+        heroCtx.beginPath();
+        heroCtx.arc(px, py, 9, 0, Math.PI * 2);
+        heroCtx.fill();
+
+        heroCtx.fillStyle = '#ffffff';
+        heroCtx.beginPath();
+        heroCtx.arc(px, py, 2.5, 0, Math.PI * 2);
+        heroCtx.fill();
       }
+
+      heroCtx.fillStyle = nodeGlowStyle;
+      heroCtx.beginPath();
+      for (let i = 0; i < count; i++) {
+        const n = heroNodes[i];
+        const haloR = n.r * 2.0;
+        heroCtx.moveTo(n.x + haloR, n.y);
+        heroCtx.arc(n.x, n.y, haloR, 0, Math.PI * 2);
+      }
+      heroCtx.fill();
 
       heroCtx.fillStyle = nodeFillStyle;
       heroCtx.beginPath();
@@ -3256,6 +3969,106 @@
         heroCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
       }
       heroCtx.fill();
+
+      heroCtx.fillStyle = accentCoreStyle;
+      heroCtx.beginPath();
+      let hasEnergized = false;
+      for (let i = 0; i < count; i++) {
+        const n = heroNodes[i];
+        if (n.energy > 0.05) {
+          hasEnergized = true;
+          const er = n.r * (1 + n.energy * 0.75);
+          heroCtx.moveTo(n.x + er, n.y);
+          heroCtx.arc(n.x, n.y, er, 0, Math.PI * 2);
+        }
+      }
+      if (hasEnergized) heroCtx.fill();
+
+      if (clickBeams.length) {
+        const { accent } = paletteState;
+        for (let i = clickBeams.length - 1; i >= 0; i--) {
+          const cb = clickBeams[i];
+          const life = (nowMs - cb.startMs) / cb.lifeMs;
+          if (life >= 1) {
+            clickBeams.splice(i, 1);
+            continue;
+          }
+          const alpha = (1 - easeOutCubic(life)) * 0.58;
+          heroCtx.strokeStyle = `rgba(${accent.r}, ${accent.g}, ${accent.b}, ${alpha.toFixed(3)})`;
+          heroCtx.lineWidth = 1.5 * (1 - life * 0.6);
+          heroCtx.beginPath();
+          heroCtx.moveTo(cb.x, cb.y);
+          heroCtx.lineTo(cb.node.x, cb.node.y);
+          heroCtx.stroke();
+        }
+      }
+
+      if (clickPulses.length) {
+        const { primary, accent } = paletteState;
+        const dur = HERO_NET_CONFIG.clickPulseDurationMs;
+        const maxR = HERO_NET_CONFIG.clickPulseRadius;
+        for (let i = clickPulses.length - 1; i >= 0; i--) {
+          const p = clickPulses[i];
+          const progress = (nowMs - p.startMs) / dur;
+          if (progress >= 1) {
+            clickPulses.splice(i, 1);
+            continue;
+          }
+          const eased = easeOutCubic(progress);
+          const rOuter = lerp(12, maxR, eased);
+          const fade = 1 - eased;
+
+          heroCtx.strokeStyle = `rgba(${primary.r}, ${primary.g}, ${primary.b}, ${(fade * 0.14).toFixed(3)})`;
+          heroCtx.lineWidth = 3.5 * (1 - eased * 0.5);
+          heroCtx.beginPath();
+          heroCtx.arc(p.x, p.y, rOuter, 0, Math.PI * 2);
+          heroCtx.stroke();
+
+          heroCtx.strokeStyle = `rgba(${accent.r}, ${accent.g}, ${accent.b}, ${(fade * 0.62).toFixed(3)})`;
+          heroCtx.lineWidth = 1.6 * (1 - eased * 0.55);
+          heroCtx.beginPath();
+          heroCtx.arc(p.x, p.y, rOuter, 0, Math.PI * 2);
+          heroCtx.stroke();
+
+          if (rOuter > 18) {
+            heroCtx.strokeStyle = `rgba(${primary.r}, ${primary.g}, ${primary.b}, ${(fade * 0.34).toFixed(3)})`;
+            heroCtx.lineWidth = 1.1;
+            heroCtx.beginPath();
+            heroCtx.arc(p.x, p.y, rOuter * 0.62, 0, Math.PI * 2);
+            heroCtx.stroke();
+          }
+        }
+      }
+
+      if (clickSparks.length) {
+        const { accent } = paletteState;
+        for (let i = clickSparks.length - 1; i >= 0; i--) {
+          const sp = clickSparks[i];
+          const life = (nowMs - sp.startMs) / sp.lifeMs;
+          if (life >= 1) {
+            clickSparks.splice(i, 1);
+            continue;
+          }
+          if (advanceMotion) {
+            sp.x += sp.vx * stepScale;
+            sp.y += sp.vy * stepScale;
+            sp.vx *= damping;
+            sp.vy *= damping;
+          }
+          const alpha = (1 - life) * 0.60;
+          heroCtx.strokeStyle = `rgba(${accent.r}, ${accent.g}, ${accent.b}, ${alpha.toFixed(3)})`;
+          heroCtx.lineWidth = sp.r * (1 - life * 0.4);
+          heroCtx.beginPath();
+          heroCtx.moveTo(sp.x - sp.vx * 3, sp.y - sp.vy * 3);
+          heroCtx.lineTo(sp.x, sp.y);
+          heroCtx.stroke();
+
+          heroCtx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
+          heroCtx.beginPath();
+          heroCtx.arc(sp.x, sp.y, sp.r * 0.85 * (1 - life * 0.4), 0, Math.PI * 2);
+          heroCtx.fill();
+        }
+      }
     };
 
     const resizeHeroCanvas = () => {
@@ -3278,13 +4091,22 @@
       }
     };
 
+    let lastHeroDrawMs = 0;
+
     const stepHeroLoop = (now) => {
       if (!isHomeRoute || !isHeroInViewport || !isTabVisible || reducedMotionQuery.matches) {
         heroRafId = 0;
+        lastHeroDrawMs = 0;
         heroCanvas.dataset.loopState = reducedMotionQuery.matches ? 'static' : 'paused';
         return;
       }
-      drawHeroFrame(now, true);
+      if (lastHeroDrawMs && now - lastHeroDrawMs < 15.5) {
+        heroRafId = requestAnimationFrame(stepHeroLoop);
+        return;
+      }
+      const stepScale = lastHeroDrawMs ? clamp((now - lastHeroDrawMs) / 16.667, 0.5, 2.2) : 1;
+      lastHeroDrawMs = now;
+      drawHeroFrame(now, true, stepScale);
       heroRafId = requestAnimationFrame(stepHeroLoop);
     };
 
@@ -3292,7 +4114,9 @@
       if (reducedMotionQuery.matches) {
         cancelAnimationFrame(heroRafId);
         heroRafId = 0;
+        lastHeroDrawMs = 0;
         heroCanvas.dataset.loopState = 'static';
+        if (heroBgVideo) heroBgVideo.pause();
         if (isHomeRoute && heroW > 0) drawHeroFrame(performance.now(), false);
         return;
       }
@@ -3300,13 +4124,17 @@
       const shouldRun = isHomeRoute && isHeroInViewport && isTabVisible;
       if (shouldRun) {
         heroCanvas.dataset.loopState = 'running';
+        if (heroBgVideo) heroBgVideo.play().catch(() => {});
         if (!heroRafId) {
+          lastHeroDrawMs = 0;
           heroRafId = requestAnimationFrame(stepHeroLoop);
         }
       } else {
         cancelAnimationFrame(heroRafId);
         heroRafId = 0;
+        lastHeroDrawMs = 0;
         heroCanvas.dataset.loopState = 'paused';
+        if (heroBgVideo) heroBgVideo.pause();
       }
     };
 
@@ -3326,6 +4154,10 @@
       if (reducedMotionQuery.matches) drawHeroFrame(performance.now(), false);
     };
 
+    heroSection.addEventListener('pointerdown', (e) => {
+      updatePointerFromClient(e.clientX, e.clientY);
+      triggerHeroClickEffect(e.clientX, e.clientY);
+    }, { passive: true });
     heroSection.addEventListener('pointermove', (e) => updatePointerFromClient(e.clientX, e.clientY), { passive: true });
     heroSection.addEventListener('pointerleave', clearPointer);
     heroSection.addEventListener('pointercancel', clearPointer);
@@ -3360,7 +4192,7 @@
       notifySliderMotionChange();
     });
 
-    window.addEventListener('resize', resizeHeroCanvas);
+    window.addEventListener('resize', debounce(resizeHeroCanvas, 120));
     reducedMotionQuery.addEventListener('change', () => {
       syncHeroLoopState();
       notifySliderMotionChange();
@@ -3400,7 +4232,9 @@
         cat: 'ai',
         catLabel: 'Trợ lý ảo & AI',
         date: '15/03/2026',
-        img: './src/assets/images/pillar-ai.webp',
+        img: './src/assets/images/hoinghi.avif',
+        sourceLabel: 'Báo Gia Lai',
+        sourceUrl: 'https://baogialai.com.vn/hon-120-hoc-vien-duoc-tap-huan-su-dung-nen-tang-tro-ly-ao-post333727.html',
         title: 'Triển khai trợ lý ảo AI hỗ trợ nghiệp vụ cho các cơ quan, đơn vị tỉnh Gia Lai',
         summary: 'Giải pháp trợ lý ảo AI giúp cán bộ tra cứu nhanh văn bản hành chính, tổng hợp báo cáo và chuẩn hóa quy trình phục vụ người dân.',
         paragraphs: [
@@ -3790,6 +4624,7 @@
           const entry = entries[0];
           if (!entry) return;
           inView = entry.isIntersecting;
+          bandEl.classList.toggle('is-in-view', inView);
           if (inView) updateParallax();
           syncAutoplay();
         }, { threshold: 0, rootMargin: '120px 0px' });
@@ -3797,7 +4632,7 @@
       }
 
       window.addEventListener('scroll', scheduleParallax, { passive: true });
-      window.addEventListener('resize', scheduleParallax, { passive: true });
+      window.addEventListener('resize', debounce(scheduleParallax, 120), { passive: true });
     };
 
     // Mount Parallax Banner + 3-Slide AnimatePresence Slider on BOTH Home (#band-vision) & About (#about-values)
@@ -3986,7 +4821,7 @@
       }
     }
 
-    window.addEventListener('resize', () => syncHomeNewsTransform(false));
+    window.addEventListener('resize', debounce(() => syncHomeNewsTransform(false), 120));
     renderHomeNewsCarousel();
     requestAnimationFrame(() => syncHomeNewsTransform(true));
 
@@ -4039,6 +4874,7 @@
     const detailDateEl = document.getElementById('detail-date');
     const detailSapoEl = document.getElementById('detail-sapo');
     const detailImgEl = document.getElementById('detail-img');
+    const detailImgSourceEl = document.getElementById('detail-img-source');
     const detailBodyEl = document.getElementById('detail-body');
     const relatedListEl = document.getElementById('related-news-list');
 
@@ -4049,6 +4885,15 @@
       detailSapoEl.textContent = item.summary;
       detailImgEl.src = item.img;
       detailImgEl.alt = item.title;
+      if (detailImgSourceEl) {
+        if (item.sourceUrl) {
+          detailImgSourceEl.hidden = false;
+          detailImgSourceEl.innerHTML = `Nguồn ảnh: <a href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer">${item.sourceLabel || item.sourceUrl} ↗</a>`;
+        } else {
+          detailImgSourceEl.hidden = true;
+          detailImgSourceEl.textContent = '';
+        }
+      }
       detailBodyEl.innerHTML = item.paragraphs.map((p) => `<p>${p}</p>`).join('');
 
       const related = NEWS_ARTICLES.filter((a) => a.id !== item.id).slice(0, 3);
@@ -4106,7 +4951,16 @@
       }
       robotHooks.syncVisibility(y);
     };
-    window.addEventListener('scroll', syncHeaderScrollState, { passive: true });
+    let headerScrollRaf = 0;
+    const scheduleHeaderScroll = () => {
+      if (!headerScrollRaf) {
+        headerScrollRaf = requestAnimationFrame(() => {
+          headerScrollRaf = 0;
+          syncHeaderScrollState();
+        });
+      }
+    };
+    window.addEventListener('scroll', scheduleHeaderScroll, { passive: true });
 
     backToTopBtn.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -4135,7 +4989,7 @@
       }
       if (clean === 'lien-he') return { view: 'lien-he', nav: 'lien-he', darkBanner: true, solidHeader: false };
       if (clean === 'chinh-sach-bao-mat') return { view: 'chinh-sach-bao-mat', nav: '', darkBanner: false, solidHeader: true };
-      return { view: 'home', nav: 'home', darkBanner: false, solidHeader: false };
+      return { view: 'home', nav: 'home', darkBanner: true, solidHeader: false };
     };
 
     function navigateTo(routePath, opts = {}) {
@@ -4231,7 +5085,24 @@
 
     window.addEventListener('hashchange', () => applyRouteFromHash());
     applyRouteFromHash({ scroll: false });
-    observeAosTargets(document.querySelector('.site-footer'));
+
+    const waveFooterEl = document.getElementById('si-wave-footer');
+    if (waveFooterEl) {
+      if ('IntersectionObserver' in window) {
+        const footerObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) waveFooterEl.classList.add('is-revealed');
+              document.body.classList.toggle('is-footer-visible', entry.isIntersecting);
+            });
+          },
+          { threshold: 0.08 }
+        );
+        footerObserver.observe(waveFooterEl);
+      } else {
+        waveFooterEl.classList.add('is-revealed');
+      }
+    }
 
     // Contact Form Validation & Inline Confirmation (Unslopped, zero exclamation marks)
     const contactFormEl = document.getElementById('contact-form');
@@ -4319,28 +5190,75 @@
       el.addEventListener('pointerleave', () => { isHoveringSmileCta = false; syncRobotSmile(); });
     });
 
-    import * as THREE from 'three';
-    import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-
     const robotCanvas = document.getElementById('robot-canvas');
-    const isSoftwareGl = (() => {
-      try {
-        const probe = document.createElement('canvas').getContext('webgl2');
-        if (!probe) return true;
-        const ext = probe.getExtension('WEBGL_debug_renderer_info');
-        const param = ext ? ext.UNMASKED_RENDERER_WEBGL : probe.RENDERER;
-        const gpu = String(probe.getParameter(param) || '');
-        probe.getExtension('WEBGL_lose_context')?.loseContext();
-        return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
-      } catch {
-        return true;
-      }
-    })();
+    robotCanvas.dataset.loopState = 'paused';
+    document.body.dataset.robotReveal = '0.00';
 
-    let renderer;
-    try {
-      renderer = new THREE.WebGLRenderer({
+    const computeRobotShouldShow = (scrollY = window.scrollY) => {
+      if (activePage === 'home') {
+        const threshold = Math.max(120, (heroH || window.innerHeight * 0.88) - window.innerHeight * 0.42);
+        return scrollY >= threshold;
+      }
+      return scrollY > 220;
+    };
+
+    let threeModulesPromise = null;
+    const loadThreeModules = () => {
+      if (!threeModulesPromise) {
+        threeModulesPromise = Promise.all([
+          import('three'),
+          import('three/addons/geometries/RoundedBoxGeometry.js'),
+          import('three/addons/environments/RoomEnvironment.js'),
+        ]);
+      }
+      return threeModulesPromise;
+    };
+
+    let robotInitPromise = null;
+    const ensureRobotInitialized = () => {
+      if (!robotInitPromise) {
+        robotInitPromise = initRobotWebGL().catch(() => {
+          document.body.dataset.webgl = 'fallback';
+        });
+      }
+      return robotInitPromise;
+    };
+
+    robotHooks.syncVisibility = (scrollY = window.scrollY) => {
+      if (computeRobotShouldShow(scrollY) && isTabVisible) {
+        ensureRobotInitialized();
+      }
+    };
+
+    const scheduleIdleThreePrefetch = () => {
+      if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(() => loadThreeModules(), { timeout: 2000 });
+      } else {
+        window.setTimeout(() => loadThreeModules(), 1500);
+      }
+    };
+    scheduleIdleThreePrefetch();
+
+    async function initRobotWebGL() {
+      const [THREE, { RoundedBoxGeometry }, { RoomEnvironment }] = await loadThreeModules();
+
+      const isSoftwareGl = (() => {
+        try {
+          const probe = document.createElement('canvas').getContext('webgl2');
+          if (!probe) return true;
+          const ext = probe.getExtension('WEBGL_debug_renderer_info');
+          const param = ext ? ext.UNMASKED_RENDERER_WEBGL : probe.RENDERER;
+          const gpu = String(probe.getParameter(param) || '');
+          probe.getExtension('WEBGL_lose_context')?.loseContext();
+          return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
+        } catch {
+          return true;
+        }
+      })();
+
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({
         canvas: robotCanvas,
         antialias: !isSoftwareGl,
         alpha: true,
@@ -4738,15 +5656,6 @@
         robot.add(foot);
       });
 
-      // Robot visible ONLY after scrolling down past Hero / banner (pure math, zero layout reads)
-      const computeRobotShouldShow = (scrollY = window.scrollY) => {
-        if (activePage === 'home') {
-          const threshold = Math.max(120, (heroH || window.innerHeight * 0.88) - window.innerHeight * 0.42);
-          return scrollY >= threshold;
-        }
-        return scrollY > 220;
-      };
-
       let robotShouldShow = computeRobotShouldShow(window.scrollY);
       let robotReveal = robotShouldShow ? 1 : 0;
       let targetPtrX = 0;
@@ -4765,6 +5674,7 @@
       let lastOpacityStr = '0.00';
       let lastInteractive = false;
       let lastRevealState = '0.0';
+      let lastRenderMs = 0;
 
       robotHooks.onAcknowledge = () => { nodElapsed = 0; };
       robotHooks.setCtaSmile = (smiling) => { ctaSmiling = Boolean(smiling); };
@@ -4827,11 +5737,24 @@
         }
 
         const now = performance.now();
+        const targetReveal = robotShouldShow ? 1 : 0;
+        const isActiveTransition =
+          waveBlend > 0.02 ||
+          nodElapsed >= 0 ||
+          Math.abs(targetReveal - robotReveal) > 0.02 ||
+          faceAlpha < 1 ||
+          blinkElapsed >= 0;
+        const minFrameMs = isActiveTransition ? 16 : 33;
+
+        if (!isSoftwareGl && lastRenderMs && now - lastRenderMs < minFrameMs) {
+          scheduleNextFrame();
+          return;
+        }
+
         const dt = clamp((now - lastTime) / 1000, 0.001, 0.1);
         lastTime = now;
+        lastRenderMs = now;
         elapsed += dt;
-
-        const targetReveal = robotShouldShow ? 1 : 0;
         if (targetReveal === 0 && isRobotGreetHovered) {
           setRobotGreetingOpen(false);
         }
@@ -4975,10 +5898,10 @@
           }
         }
 
-        if (faceDirty) drawFace(blinkScaleY, eyeDx, eyeDy);
-        renderer.render(scene, camera);
+      if (faceDirty) drawFace(blinkScaleY, eyeDx, eyeDy);
+      renderer.render(scene, camera);
 
-        scheduleNextFrame();
+      scheduleNextFrame();
       };
 
       robotHooks.syncVisibility = (scrollY = window.scrollY) => {
@@ -4996,12 +5919,13 @@
         if (!robotLoopRunning && (robotShouldShow || robotReveal >= 0.02)) {
           robotLoopRunning = true;
           lastTime = performance.now();
+          lastRenderMs = 0;
           robotCanvas.dataset.loopState = 'running';
           frameHandle = requestAnimationFrame(tick);
         }
       };
 
-      window.addEventListener('resize', () => {
+      window.addEventListener('resize', debounce(() => {
         const vp = getRobotViewport();
         const dpr = getRobotDpr();
         if (vp.w !== currentVp.w || vp.h !== currentVp.h || dpr !== currentDpr) {
@@ -5013,7 +5937,7 @@
           renderer.setSize(vp.w, vp.h, false);
         }
         robotHooks.syncVisibility(window.scrollY);
-      });
+      }, 120));
 
       robotCanvas.dataset.loopState = 'paused';
       document.body.dataset.robotReveal = '0.00';
@@ -5024,6 +5948,7 @@
         clearTimeout(frameHandle);
         renderer.dispose();
       });
+    }
     }
   </script>
 </body>
