@@ -34,9 +34,9 @@
     :root {
       color-scheme: light;
 
-      /* Hero Canvas variables: --a (aqua-cyan matching video), --b (bright ice-aqua pointer & click wave) */
-      --a: #38e4f5;
-      --b: #b6fbff;
+      /* Hero Canvas variables: --a (SI cyan nodes & edges), --b (SI royal blue pointer accent) */
+      --a: #01B2FD;
+      --b: #0046A6;
 
       /* SI Brand Harmonized Light Palette (design-taste-frontend, 90-95% cool neutral + SI dual-blue) */
       --bg-main: #ffffff;
@@ -73,6 +73,7 @@
 
       --header-h: 84px;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
       --motion-dur-hero: 620ms;
       --motion-dur-carousel: 540ms;
       --motion-dur-hover: 420ms;
@@ -523,28 +524,9 @@
       min-height: 100dvh;
       display: flex;
       align-items: center;
-      padding: calc(var(--header-h) + 40px) 32px 64px;
+      padding: calc(var(--header-h) + 32px) 32px 64px;
       overflow: hidden;
-      background: #06131f;
-    }
-
-    .hero-dashboard::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background: linear-gradient(90deg, rgba(6, 19, 31, 0.56) 0%, rgba(6, 19, 31, 0.22) 40%, rgba(6, 19, 31, 0) 68%);
-    }
-
-    .hero-bg-video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 0;
-      pointer-events: none;
+      background: var(--bg-main);
     }
 
     #hero-network-canvas {
@@ -552,106 +534,100 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 1;
+      z-index: 0;
       pointer-events: none;
       display: block;
     }
 
     .hero-inner {
       position: relative;
-      z-index: 2;
+      z-index: 1;
       max-width: 1380px;
       width: 100%;
       margin: 0 auto;
     }
 
     .hero-copy-box {
-      max-width: 660px;
-      padding: 28px 32px;
-      background: transparent;
+      max-width: 720px;
+      padding: 28px 32px 28px 0;
+      background: radial-gradient(ellipse at 26% 50%, rgba(255, 255, 255, 0.90) 0%, rgba(255, 255, 255, 0.45) 58%, transparent 88%);
     }
 
     .hero-kicker {
-      font-size: clamp(18px, 1.6vw, 23px);
+      font-size: clamp(15px, 1.2vw, 18px);
       font-weight: 700;
-      line-height: 1.3;
-      letter-spacing: 0.005em;
-      color: var(--text-on-dark);
-      text-shadow: 0 1px 12px rgba(6, 19, 31, 0.55);
-      margin-bottom: 16px;
+      line-height: 1.35;
+      letter-spacing: 0.01em;
+      color: var(--text-main);
+      margin-bottom: 18px;
     }
 
     .hero-h1 {
       font-family: var(--font-hero);
-      font-size: clamp(30px, 3vw, 40px);
+      font-size: clamp(40px, 5.2vw, 68px);
       font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: -0.25px;
-      color: #ffffff;
-      margin-bottom: 18px;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      color: var(--text-main);
+      margin-bottom: 0;
     }
 
-    .hero-h1-sub {
+    .hero-line {
       display: block;
-      margin-top: 8px;
-      font-size: clamp(22px, 2.2vw, 30px);
-      font-weight: 500;
-      line-height: 1.25;
-      color: rgba(255, 255, 255, 0.90);
+      overflow: hidden;
+      padding: 0.05em 0.08em 0.14em;
+      margin: -0.05em -0.08em -0.14em;
     }
 
-    .hero-keyword-slot {
-      display: inline-grid;
-      vertical-align: bottom;
+    .hero-line-inner {
+      display: block;
+    }
+
+    .hero-accent-word {
       color: var(--brand-cyan);
-      min-width: 9ch;
+      display: inline-block;
+      animation: hero-in-em 1.65s var(--ease-out-expo) 1.05s both;
+      animation-play-state: paused;
     }
 
-    .hero-keyword {
-      grid-area: 1 / 1;
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out);
-      white-space: nowrap;
-      pointer-events: none;
+    /* Fail-safe opening choreography (slow, clear reveal gated on fonts-ready) */
+    .hero-appear {
+      animation-duration: 1.45s;
+      animation-fill-mode: both;
+      animation-timing-function: var(--ease-out-expo);
+      animation-delay: var(--d, 0.18s);
+      animation-play-state: paused;
     }
 
-    .hero-keyword.is-active {
+    html.fonts-ready .hero-appear,
+    html.fonts-ready .hero-accent-word {
+      animation-play-state: running;
+    }
+
+    .hero-appear--soft { animation-name: hero-in-soft; }
+    .hero-appear--mask { animation-name: hero-in-mask; }
+
+    .hero-appear.is-in,
+    .hero-accent-word.is-in {
+      animation: none;
       opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
+      transform: none;
+      filter: none;
     }
 
-    .hero-keyword.is-leaving {
-      opacity: 0;
-      transform: translateY(-8px);
+    @keyframes hero-in-soft {
+      from { opacity: 0; transform: translate3d(0, 28px, 0); filter: blur(6px); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
     }
 
-    .hero-desc {
-      font-size: 14.5px;
-      line-height: 24px;
-      color: rgba(235, 245, 255, 0.86);
-      max-width: 540px;
-      margin-bottom: 28px;
+    @keyframes hero-in-mask {
+      from { opacity: 0; transform: translate3d(0, 118%, 0); filter: blur(10px); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
     }
 
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .hero-actions .btn-outline-gelex {
-      background: rgba(6, 19, 31, 0.42);
-      border-color: rgba(255, 255, 255, 0.48);
-      color: #ffffff;
-    }
-
-    .hero-actions .btn-outline-gelex:hover {
-      background: rgba(1, 178, 253, 0.14);
-      border-color: var(--brand-cyan);
-      color: var(--brand-cyan);
+    @keyframes hero-in-em {
+      from { opacity: 0.25; filter: blur(9px); }
+      to   { opacity: 1; filter: blur(0); }
     }
 
     /* ============================================================
@@ -2597,7 +2573,8 @@
         --motion-dur-reveal: 0ms;
       }
       html { scroll-behavior: auto; }
-      .hero-keyword,
+      .hero-appear,
+      .hero-accent-word,
       .page-view,
       .vision-slide-body.is-slide-next,
       .vision-slide-body.is-slide-prev,
@@ -2697,50 +2674,19 @@
          PAGE 1: TRANG CHỦ (#/) — GELEX TEMPLATE + MINTLIFY HERO CANVAS
          ============================================================ -->
     <div class="page-view active" data-page-view="home">
-      <!-- Band 1: Hero / Dashboard (Video Background + Interactive Node Network) -->
+      <!-- Band 1: Hero / Dashboard (NO Robot, Slogan + Mintlify Running Lines + Node Network) -->
       <section class="hero-dashboard" id="hero-dashboard" aria-label="Trang chủ SI">
-        <video
-          class="hero-bg-video"
-          id="hero-bg-video"
-          autoplay
-          muted
-          loop
-          playsinline
-          preload="auto"
-          poster="./src/assets/images/video_darhboard_poster.webp"
-          aria-hidden="true"
-        >
-          <source src="./src/assets/images/video_darhboard.mp4" type="video/mp4" />
-        </video>
         <canvas id="hero-network-canvas" aria-hidden="true"></canvas>
 
         <div class="hero-inner">
           <div class="hero-copy-box">
-            <p class="hero-kicker">Công ty Cổ phần Hệ thống Thông tin SI</p>
-            <h1 class="hero-h1">
-              Kết nối hệ thống, kết nối giá trị.
-              <span class="hero-h1-sub">
-                Phát triển nền tảng
-                <span class="hero-keyword-slot" aria-live="polite">
-                  <span class="hero-keyword is-active">chuyển đổi số</span>
-                  <span class="hero-keyword">trí tuệ nhân tạo</span>
-                  <span class="hero-keyword">thông tin nguồn</span>
-                  <span class="hero-keyword">truyền thanh AI</span>
-                </span>
-              </span>
-            </h1>
-            <p class="hero-desc">
-              Tư vấn máy tính, quản lý cơ sở hạ tầng CNTT, ứng dụng trí tuệ nhân tạo, chuyển đổi số và triển khai hệ thống thông tin nguồn cho các cơ quan, đơn vị tại tỉnh Gia Lai.
+            <p class="hero-kicker hero-appear hero-appear--soft" style="--d:0.18s;animation-duration:1.25s">
+              Công ty Cổ phần Hệ thống Thông tin SI
             </p>
-            <div class="hero-actions">
-              <a href="#/lien-he" class="btn-roll" data-page-link="lien-he" data-smile-cta>
-                <span class="btn-roll-mask">
-                  <span class="btn-roll-text">Liên hệ tư vấn</span>
-                  <span class="btn-roll-clone" aria-hidden="true">Liên hệ tư vấn</span>
-                </span>
-              </a>
-              <a href="#/dich-vu" class="btn-outline-gelex" data-page-link="dich-vu">Khám phá giải pháp</a>
-            </div>
+            <h1 class="hero-h1">
+              <span class="hero-line"><span class="hero-line-inner hero-appear hero-appear--mask" style="--d:0.42s;animation-duration:1.45s">Kết nối hệ thống,</span></span>
+              <span class="hero-line"><span class="hero-line-inner hero-appear hero-appear--mask" style="--d:0.72s;animation-duration:1.50s">kết nối <span class="hero-accent-word">giá trị.</span></span></span>
+            </h1>
           </div>
         </div>
       </section>
@@ -3491,27 +3437,29 @@
        CẤU HÌNH HERO CANVAS (MẠNG LƯỚI NÚT + ĐƯỜNG KẺ CHẠY MINTLIFY)
        ============================================================ */
     const HERO_NET_CONFIG = {
-      // Mạng lưới nút kết nối (hiển thị trên nền video Hero)
-      desktopNodes: 58,          // Số lượng nút trên màn hình rộng (>= 700px)
-      mobileNodes: 28,           // Số lượng nút khi chiều rộng < 700px
-      mobileBreakpoint: 700,     // Ngưỡng chiều rộng chuyển sang chế độ mobile (px)
-      minRadius: 1.2,            // Bán kính chấm tròn nhỏ nhất (px)
-      maxRadius: 2.4,            // Bán kính chấm tròn lớn nhất (px)
-      maxSpeed: 0.22,            // Tốc độ di chuyển tối đa mỗi trục (±0.22 px/frame)
-      linkDistance: 130,         // Khoảng cách tối đa để nối 2 nút (px)
-      maxLinkAlpha: 0.42,        // Độ trong suốt tối đa của đường nối nút
-      pointerRadius: 195,        // Bán kính nối dây tới con trỏ chuột/chạm (px)
-      maxPointerAlpha: 0.68,     // Độ mờ tối đa của đường nối tới con trỏ
-      packetCount: 8,            // Số xung dữ liệu chạy dọc theo các đường nối (desktop)
+      // 1. Mạng lưới nút kết nối đồng bộ theo dòng chảy
+      desktopNodes: 56,        // Số lượng nút trên màn hình rộng (>= 700px)
+      mobileNodes: 26,         // Số lượng nút khi chiều rộng < 700px
+      streamNodeRatio: 0.48,   // Tỷ lệ nút trôi bám dọc theo dải dòng chảy
+      mobileBreakpoint: 700,   // Ngưỡng chiều rộng chuyển sang chế độ mobile (px)
+      minRadius: 1.4,          // Bán kính chấm tròn nhỏ nhất (px)
+      maxRadius: 2.8,          // Bán kính chấm tròn lớn nhất (px)
+      maxSpeed: 0.14,          // Tốc độ di chuyển tối đa mỗi trục (±0.14 px/frame)
+      linkDistance: 135,       // Khoảng cách tối đa để nối 2 nút (px)
+      maxLinkAlpha: 0.46,      // Độ trong suốt tối đa của đường nối nút
+      pointerRadius: 190,      // Bán kính nối dây tới con trỏ chuột/chạm (px)
+      maxPointerAlpha: 0.72,   // Độ mờ tối đa của đường nối tới con trỏ
 
-      // Hiệu ứng sóng xung kích khi click/chạm chuột
-      clickPulseRadius: 175,     // Bán kính lan rộng sóng xung kích (px)
-      clickPulseDurationMs: 580, // Thời gian tan biến sóng xung kích (ms)
-      clickPushStrength: 1.9,    // Lực đẩy các nút lân cận khi click
+      // 2. Dòng chảy dải sợi điêu khắc bao quanh vùng chữ Hero
+      ribbonStrands: 21,       // Số sợi đường cong song song tạo dải dòng chảy
+      ribbonSamples: 36,       // Độ mịn chia đoạn theo chiều dài sợi
+      ribbonRevealMs: 2600,    // Thời gian vẽ mở đầu chậm, rõ đồng nhịp với animation chữ (ms)
+      ribbonSpeed: 0.24,       // Tốc độ uốn lượn chậm rãi, tự nhiên của dải sợi
+      pulseCount: 5,           // Số xung sáng chạy dọc theo các sợi cùng lúc
+      pulseLength: 0.11,       // Chiều dài tương đối của mỗi vệt sáng
 
-      // Hiệu năng & tiêu đề luân phiên
-      maxDpr: 1.5,               // Giới hạn devicePixelRatio tối đa
-      keywordIntervalMs: 2600,   // Chu kỳ đổi 4 từ khóa trên tiêu đề Hero (ms)
+      // 3. Hiệu năng
+      maxDpr: 1.5,             // Giới hạn devicePixelRatio tối đa
     };
 
     /* ============================================================
@@ -3554,10 +3502,9 @@
     };
 
     /* ============================================================
-       2. HERO CANVAS: INTERACTIVE NODE NETWORK + POINTER CONNECTION
+       2. HERO CANVAS: MINTLIFY RUNNING LINES + INTERACTIVE NODE NETWORK
        ============================================================ */
     const heroSection = document.getElementById('hero-dashboard');
-    const heroBgVideo = document.getElementById('hero-bg-video');
     const heroCanvas = document.getElementById('hero-network-canvas');
     const heroCtx = heroCanvas.getContext('2d');
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -3569,6 +3516,7 @@
     let heroDocTop = 0;
     let heroNodes = [];
     let heroRafId = 0;
+    let ribbonStartMs = performance.now();
     const pointerState = { x: 0, y: 0, active: false };
 
     let isHomeRoute = true;
@@ -3582,27 +3530,40 @@
     const ptrBuckets = Array.from({ length: PTR_BUCKET_COUNT }, () => []);
     const ptrBucketCounts = new Int32Array(PTR_BUCKET_COUNT);
 
+    let strandGradients = [];
+    let strandWidths = [];
     let linkBucketStyles = [];
     let ptrBucketStyles = [];
     let nodeFillStyle = '';
-    let nodeGlowStyle = '';
-    let accentCoreStyle = '';
-    let ptrGlowStyle = '';
-    let facetFillStyle = '';
-    const activePairs = [];
-    const nearPtrIndices = [];
-    const dataPackets = [];
-    const clickPulses = [];
-    const clickBeams = [];
-    const clickSparks = [];
+    let nodeStreamFillStyle = '';
+    let nodeHaloStyle = '';
+
+    const RIBBON_SAMPLES = HERO_NET_CONFIG.ribbonSamples;
+    const ribbonT = new Float32Array(RIBBON_SAMPLES + 1);
+    const ribbonSinPi = new Float32Array(RIBBON_SAMPLES + 1);
+    const ribbonPow82 = new Float32Array(RIBBON_SAMPLES + 1);
+    const ribbonSinPi125 = new Float32Array(RIBBON_SAMPLES + 1);
+    const ribbonPi205 = new Float32Array(RIBBON_SAMPLES + 1);
+    const ribbonPi105 = new Float32Array(RIBBON_SAMPLES + 1);
+    for (let k = 0; k <= RIBBON_SAMPLES; k++) {
+      const t = k / RIBBON_SAMPLES;
+      ribbonT[k] = t;
+      ribbonSinPi[k] = Math.sin(t * Math.PI);
+      ribbonPow82[k] = Math.pow(t, 0.82);
+      ribbonSinPi125[k] = Math.sin(t * Math.PI * 1.25);
+      ribbonPi205[k] = t * Math.PI * 2.05;
+      ribbonPi105[k] = t * Math.PI * 1.05;
+    }
+
+    const _ribbonPt = { x: 0, y: 0 };
+    const _pulseA = { x: 0, y: 0 };
+    const _pulseB = { x: 0, y: 0 };
 
     const rebuildHeroRenderCaches = () => {
       const { primary, accent } = paletteState;
-      nodeGlowStyle = `rgba(${primary.r}, ${primary.g}, ${primary.b}, 0.14)`;
-      nodeFillStyle = `rgba(${primary.r}, ${primary.g}, ${primary.b}, 0.78)`;
-      accentCoreStyle = '#ffffff';
-      ptrGlowStyle = `rgba(${primary.r}, ${primary.g}, ${primary.b}, 0.11)`;
-      facetFillStyle = `rgba(${primary.r}, ${primary.g}, ${primary.b}, 0.035)`;
+      nodeStreamFillStyle = `rgba(${primary.r}, ${primary.g}, ${primary.b}, 0.94)`;
+      nodeFillStyle = `rgba(${accent.r}, ${accent.g}, ${accent.b}, 0.68)`;
+      nodeHaloStyle = `rgba(${primary.r}, ${primary.g}, ${primary.b}, 0.16)`;
 
       linkBucketStyles = new Array(LINK_BUCKET_COUNT);
       for (let b = 0; b < LINK_BUCKET_COUNT; b++) {
@@ -3615,6 +3576,33 @@
         const a = (((b + 0.5) / PTR_BUCKET_COUNT) * HERO_NET_CONFIG.maxPointerAlpha).toFixed(3);
         ptrBucketStyles[b] = `rgba(${accent.r}, ${accent.g}, ${accent.b}, ${a})`;
       }
+
+      const strands = HERO_NET_CONFIG.ribbonStrands;
+      strandGradients = new Array(strands);
+      strandWidths = new Float32Array(strands);
+      if (heroW > 0 && heroH > 0) {
+        const gx0 = -0.06 * heroW;
+        const gy0 = 0.96 * heroH;
+        const gx1 = 1.02 * heroW;
+        const gy1 = -0.04 * heroH;
+        for (let s = 0; s < strands; s++) {
+          const frac = strands > 1 ? s / (strands - 1) : 0.5;
+          const centerWeight = 1 - Math.abs(frac - 0.5) * 2;
+          const peakAlpha = lerp(0.24, 0.58, Math.pow(centerWeight, 0.85));
+          strandWidths[s] = lerp(1.0, 1.75, centerWeight);
+
+          const r = Math.round(lerp(0, 72, frac));
+          const g = Math.round(lerp(70, 214, frac));
+          const b = Math.round(lerp(166, 255, frac));
+          const grad = heroCtx.createLinearGradient(gx0, gy0, gx1, gy1);
+          grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0)`);
+          grad.addColorStop(0.14, `rgba(${r}, ${g}, ${b}, ${(peakAlpha * 0.55).toFixed(3)})`);
+          grad.addColorStop(0.48, `rgba(${r}, ${g}, ${b}, ${peakAlpha.toFixed(3)})`);
+          grad.addColorStop(0.84, `rgba(${r}, ${g}, ${b}, ${(peakAlpha * 0.92).toFixed(3)})`);
+          grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+          strandGradients[s] = grad;
+        }
+      }
     };
 
     const randomSpeed = () => {
@@ -3622,84 +3610,158 @@
       return Math.abs(s) < 0.04 ? (s < 0 ? -0.05 : 0.05) : s;
     };
 
-    const createHeroNode = (w, h) => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      vx: randomSpeed(),
-      vy: randomSpeed(),
-      r: lerp(HERO_NET_CONFIG.minRadius, HERO_NET_CONFIG.maxRadius, Math.random()),
-      energy: 0,
-    });
-
-    const triggerHeroClickEffect = (clientX, clientY) => {
-      if (reducedMotionQuery.matches || heroW <= 0 || heroH <= 0) return;
-      const x = clientX - (heroDocLeft - window.scrollX);
-      const y = clientY - (heroDocTop - window.scrollY);
-      if (x < 0 || x > heroW || y < 0 || y > heroH) return;
-
-      const now = performance.now();
-      clickPulses.push({ x, y, startMs: now });
-      if (clickPulses.length > 6) clickPulses.shift();
-
-      const radius = HERO_NET_CONFIG.clickPulseRadius;
-      const radiusSq = radius * radius;
-      const pushStr = HERO_NET_CONFIG.clickPushStrength;
-      const hitList = [];
-      for (let i = 0; i < heroNodes.length; i++) {
-        const n = heroNodes[i];
-        const dx = n.x - x;
-        const dy = n.y - y;
-        const dSq = dx * dx + dy * dy;
-        if (dSq > 0.25 && dSq < radiusSq) {
-          const d = Math.sqrt(dSq);
-          const falloff = 1 - d / radius;
-          n.vx += (dx / d) * pushStr * falloff;
-          n.vy += (dy / d) * pushStr * falloff;
-          n.energy = Math.max(n.energy || 0, falloff);
-          hitList.push({ node: n, dSq });
-        }
+    const createHeroNode = (w, h, onStream) => {
+      if (onStream) {
+        const strandIdx = Math.floor(Math.random() * HERO_NET_CONFIG.ribbonStrands);
+        const t = Math.random();
+        return {
+          onStream: true,
+          strandIdx,
+          t,
+          tSpeed: 0.00018 + Math.random() * 0.00026,
+          jitterX: (Math.random() - 0.5) * 44,
+          jitterY: (Math.random() - 0.5) * 44,
+          x: w * 0.5,
+          y: h * 0.5,
+          vx: 0,
+          vy: 0,
+          r: lerp(HERO_NET_CONFIG.minRadius + 0.3, HERO_NET_CONFIG.maxRadius, Math.random()),
+        };
       }
-
-      hitList.sort((a, b) => a.dSq - b.dSq);
-      const flashCount = Math.min(4, hitList.length);
-      for (let k = 0; k < flashCount; k++) {
-        clickBeams.push({ x, y, node: hitList[k].node, startMs: now, lifeMs: 300 });
-      }
-      if (clickBeams.length > 32) clickBeams.splice(0, clickBeams.length - 32);
-
-      for (let s = 0; s < 6; s++) {
-        const angle = (s / 6) * Math.PI * 2 + (Math.random() - 0.5) * 0.35;
-        const speed = 1.3 + Math.random() * 1.6;
-        clickSparks.push({
-          x,
-          y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          startMs: now,
-          lifeMs: 400,
-          r: 1.1 + Math.random() * 0.9,
-        });
-      }
-      if (clickSparks.length > 48) clickSparks.splice(0, clickSparks.length - 48);
+      return {
+        onStream: false,
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: randomSpeed(),
+        vy: randomSpeed(),
+        r: lerp(HERO_NET_CONFIG.minRadius, HERO_NET_CONFIG.maxRadius - 0.3, Math.random()),
+      };
     };
 
     const syncNodeCount = (w, h) => {
-      const isMobile = w < HERO_NET_CONFIG.mobileBreakpoint;
-      const target = isMobile ? HERO_NET_CONFIG.mobileNodes : HERO_NET_CONFIG.desktopNodes;
+      const target = w < HERO_NET_CONFIG.mobileBreakpoint
+        ? HERO_NET_CONFIG.mobileNodes
+        : HERO_NET_CONFIG.desktopNodes;
       heroCanvas.dataset.nodeCount = String(target);
+      const streamTarget = Math.round(target * HERO_NET_CONFIG.streamNodeRatio);
 
       if (heroNodes.length > target) heroNodes.length = target;
-      while (heroNodes.length < target) heroNodes.push(createHeroNode(w, h));
+      while (heroNodes.length < target) {
+        heroNodes.push(createHeroNode(w, h, heroNodes.length < streamTarget));
+      }
       for (let i = 0; i < heroNodes.length; i++) {
-        if (heroNodes[i].x > w) heroNodes[i].x = Math.random() * w;
-        if (heroNodes[i].y > h) heroNodes[i].y = Math.random() * h;
+        if (!heroNodes[i].onStream) {
+          heroNodes[i].x = clamp(heroNodes[i].x, 0, w);
+          heroNodes[i].y = clamp(heroNodes[i].y, 0, h);
+        }
+      }
+    };
+
+    // Sculpted diagonal stream curve that cradles the left hero copy and arches through the open right half
+    const sampleRibbonPoint = (strandIdx, totalStrands, t, elapsedSec, w, h, out) => {
+      const norm = totalStrands > 1 ? strandIdx / (totalStrands - 1) : 0.5;
+      const spread = (norm - 0.5) * 2;
+      const baseX = lerp(-0.06 * w, 1.04 * w, t) + Math.sin(t * Math.PI) * (0.14 * w);
+      const baseY = lerp(0.95 * h, -0.05 * h, Math.pow(t, 0.82)) + Math.sin(t * Math.PI * 1.25) * (0.095 * h);
+      const envelope = Math.sin(t * Math.PI * 2.05 + elapsedSec * 0.45 + norm * 0.75) * 0.62
+        + Math.cos(t * Math.PI * 1.05 - elapsedSec * 0.24) * 0.38;
+      const offset = spread * Math.min(w, h) * 0.175 * envelope;
+      out.x = baseX + offset * 0.46;
+      out.y = baseY + offset * 0.89;
+    };
+
+    const sampleRibbonPointTable = (strandIdx, totalStrands, k, elapsedSec, w, h, out) => {
+      const norm = totalStrands > 1 ? strandIdx / (totalStrands - 1) : 0.5;
+      const spread = (norm - 0.5) * 2;
+      const t = ribbonT[k];
+      const baseX = lerp(-0.06 * w, 1.04 * w, t) + ribbonSinPi[k] * (0.14 * w);
+      const baseY = lerp(0.95 * h, -0.05 * h, ribbonPow82[k]) + ribbonSinPi125[k] * (0.095 * h);
+      const envelope = Math.sin(ribbonPi205[k] + elapsedSec * 0.45 + norm * 0.75) * 0.62
+        + Math.cos(ribbonPi105[k] - elapsedSec * 0.24) * 0.38;
+      const offset = spread * Math.min(w, h) * 0.175 * envelope;
+      out.x = baseX + offset * 0.46;
+      out.y = baseY + offset * 0.89;
+    };
+
+    const drawMintlifyRibbon = (ctx, elapsedSec, revealProgress) => {
+      const strands = HERO_NET_CONFIG.ribbonStrands;
+      const samples = RIBBON_SAMPLES;
+      const maxT = clamp(revealProgress, 0.02, 1);
+      const fullReveal = maxT >= 1;
+
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      for (let s = 0; s < strands; s++) {
+        ctx.strokeStyle = strandGradients[s];
+        ctx.lineWidth = strandWidths[s];
+        ctx.beginPath();
+        for (let k = 0; k <= samples; k++) {
+          if (fullReveal) {
+            sampleRibbonPointTable(s, strands, k, elapsedSec, heroW, heroH, _ribbonPt);
+          } else {
+            sampleRibbonPoint(s, strands, (k / samples) * maxT, elapsedSec, heroW, heroH, _ribbonPt);
+          }
+          if (k === 0) ctx.moveTo(_ribbonPt.x, _ribbonPt.y);
+          else ctx.lineTo(_ribbonPt.x, _ribbonPt.y);
+        }
+        ctx.stroke();
       }
 
-      const pktTarget = isMobile ? 4 : HERO_NET_CONFIG.packetCount;
-      if (dataPackets.length > pktTarget) dataPackets.length = pktTarget;
-      while (dataPackets.length < pktTarget) {
-        dataPackets.push({ i: -1, j: -1, t: Math.random(), speed: 0.008 + Math.random() * 0.012 });
+      // Luminous traveling flow pulses with soft under-glow and bright leading tip
+      if (revealProgress >= 0.55) {
+        const pulses = HERO_NET_CONFIG.pulseCount;
+        const len = HERO_NET_CONFIG.pulseLength;
+        for (let p = 0; p < pulses; p++) {
+          const strandIdx = Math.floor(((p * 4 + 3) % strands));
+          const speed = 0.085 + (p % 3) * 0.022;
+          const headT = ((elapsedSec * speed + p * 0.23) % 1.24) - 0.12;
+          const tailT = clamp(headT - len, 0, 1);
+          const clampedHead = clamp(headT, 0, 1);
+          if (clampedHead - tailT < 0.012) continue;
+
+          sampleRibbonPoint(strandIdx, strands, tailT, elapsedSec, heroW, heroH, _pulseA);
+          sampleRibbonPoint(strandIdx, strands, clampedHead, elapsedSec, heroW, heroH, _pulseB);
+
+          const isRoyal = p % 2 === 1;
+          const pulseColor = isRoyal ? '0, 70, 166' : '1, 178, 253';
+
+          const glowGrad = ctx.createLinearGradient(_pulseA.x, _pulseA.y, _pulseB.x, _pulseB.y);
+          glowGrad.addColorStop(0, `rgba(${pulseColor}, 0)`);
+          glowGrad.addColorStop(0.7, `rgba(${pulseColor}, 0.22)`);
+          glowGrad.addColorStop(1, `rgba(${pulseColor}, 0.34)`);
+
+          const coreGrad = ctx.createLinearGradient(_pulseA.x, _pulseA.y, _pulseB.x, _pulseB.y);
+          coreGrad.addColorStop(0, `rgba(${pulseColor}, 0)`);
+          coreGrad.addColorStop(0.62, `rgba(${pulseColor}, 0.78)`);
+          coreGrad.addColorStop(1, `rgba(${pulseColor}, 1)`);
+
+          ctx.beginPath();
+          const segSteps = 12;
+          for (let k = 0; k <= segSteps; k++) {
+            const t = lerp(tailT, clampedHead, k / segSteps);
+            sampleRibbonPoint(strandIdx, strands, t, elapsedSec, heroW, heroH, _ribbonPt);
+            if (k === 0) ctx.moveTo(_ribbonPt.x, _ribbonPt.y);
+            else ctx.lineTo(_ribbonPt.x, _ribbonPt.y);
+          }
+
+          ctx.strokeStyle = glowGrad;
+          ctx.lineWidth = 5.5;
+          ctx.stroke();
+
+          ctx.strokeStyle = coreGrad;
+          ctx.lineWidth = 2.4;
+          ctx.stroke();
+
+          ctx.fillStyle = `rgba(${pulseColor}, 0.95)`;
+          ctx.beginPath();
+          ctx.arc(_pulseB.x, _pulseB.y, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
+
+      ctx.restore();
     };
 
     const drawHeroFrame = (nowMs, advanceMotion, stepScale = 1) => {
@@ -3712,30 +3774,27 @@
 
       heroCtx.clearRect(0, 0, heroW, heroH);
 
-      // Interactive node network + magnetic pull + batched glow + live facets + data packets
+      // Layer 1: Sculpted SI dual-blue diagonal stream
+      const elapsedSec = advanceMotion ? ((nowMs - ribbonStartMs) / 1000) * HERO_NET_CONFIG.ribbonSpeed : 0;
+      const revealProgress = advanceMotion
+        ? easeOutCubic(Math.min((nowMs - ribbonStartMs) / HERO_NET_CONFIG.ribbonRevealMs, 1))
+        : 1;
+      drawMintlifyRibbon(heroCtx, elapsedSec, revealProgress);
+
+      // Layer 2: Unified node network (stream-coupled nodes + ambient nodes)
       const count = heroNodes.length;
-      const maxCruising = HERO_NET_CONFIG.maxSpeed;
-      const damping = Math.pow(0.96, stepScale);
-      const px = pointerState.x;
-      const py = pointerState.y;
-      if (advanceMotion) {
-        for (let i = 0; i < count; i++) {
-          const n = heroNodes[i];
-          if (Math.abs(n.vx) > maxCruising) n.vx *= damping;
-          if (Math.abs(n.vy) > maxCruising) n.vy *= damping;
-          if (n.energy > 0) n.energy = Math.max(0, n.energy - 0.025 * stepScale);
-
-          if (pointerState.active) {
-            const mdx = px - n.x;
-            const mdy = py - n.y;
-            const mdSq = mdx * mdx + mdy * mdy;
-            if (mdSq > 3600 && mdSq < 52900) {
-              const md = Math.sqrt(mdSq);
-              n.x += (mdx / md) * 0.018 * stepScale;
-              n.y += (mdy / md) * 0.018 * stepScale;
-            }
+      const strands = HERO_NET_CONFIG.ribbonStrands;
+      for (let i = 0; i < count; i++) {
+        const n = heroNodes[i];
+        if (n.onStream) {
+          if (advanceMotion) {
+            n.t += n.tSpeed * stepScale;
+            if (n.t > 1) n.t -= 1;
           }
-
+          sampleRibbonPoint(n.strandIdx, strands, n.t, elapsedSec, heroW, heroH, _ribbonPt);
+          n.x = _ribbonPt.x + n.jitterX;
+          n.y = _ribbonPt.y + n.jitterY;
+        } else if (advanceMotion) {
           n.x += n.vx * stepScale;
           n.y += n.vy * stepScale;
 
@@ -3748,7 +3807,6 @@
       }
 
       linkBucketCounts.fill(0);
-      activePairs.length = 0;
       for (let i = 0; i < count; i++) {
         const a = heroNodes[i];
         for (let j = i + 1; j < count; j++) {
@@ -3757,7 +3815,6 @@
           const dy = a.y - b.y;
           const dSq = dx * dx + dy * dy;
           if (dSq < linkDistSq) {
-            activePairs.push(i, j);
             const bIdx = Math.min(LINK_BUCKET_COUNT - 1, Math.floor((1 - Math.sqrt(dSq) / linkDist) * LINK_BUCKET_COUNT));
             const arr = linkBuckets[bIdx];
             const pos = linkBucketCounts[bIdx];
@@ -3770,7 +3827,11 @@
         }
       }
 
-      heroCtx.lineWidth = 1.0;
+      const netFade = advanceMotion ? clamp((revealProgress - 0.10) / 0.90, 0, 1) : 1;
+      heroCtx.save();
+      heroCtx.globalAlpha = netFade;
+
+      heroCtx.lineWidth = 1.05;
       for (let b = 0; b < LINK_BUCKET_COUNT; b++) {
         const len = linkBucketCounts[b];
         if (!len) continue;
@@ -3784,70 +3845,16 @@
         heroCtx.stroke();
       }
 
-      // Traveling data packets along active wire pairs
-      const pairCount = activePairs.length >> 1;
-      if (pairCount > 0 && !reducedMotionQuery.matches) {
-        const { primary } = paletteState;
-        const pktHaloPositions = [];
-        const pktCorePositions = [];
-        for (let p = 0; p < dataPackets.length; p++) {
-          const pkt = dataPackets[p];
-          let valid = pkt.i >= 0 && pkt.i < count && pkt.j >= 0 && pkt.j < count;
-          if (valid) {
-            const na = heroNodes[pkt.i];
-            const nb = heroNodes[pkt.j];
-            const pdx = na.x - nb.x;
-            const pdy = na.y - nb.y;
-            if (pdx * pdx + pdy * pdy > linkDistSq) valid = false;
-          }
-          if (advanceMotion) pkt.t += pkt.speed * stepScale;
-          if (!valid || pkt.t >= 1) {
-            const pick = (Math.random() * pairCount) | 0;
-            pkt.i = activePairs[pick * 2];
-            pkt.j = activePairs[pick * 2 + 1];
-            pkt.t = Math.random() * 0.15;
-          }
-          const a = heroNodes[pkt.i];
-          const b = heroNodes[pkt.j];
-          const x = lerp(a.x, b.x, pkt.t);
-          const y = lerp(a.y, b.y, pkt.t);
-          pktHaloPositions.push(x, y);
-          pktCorePositions.push(x, y);
-        }
-
-        heroCtx.fillStyle = `rgba(${primary.r}, ${primary.g}, ${primary.b}, 0.18)`;
-        heroCtx.beginPath();
-        for (let k = 0; k < pktHaloPositions.length; k += 2) {
-          const hx = pktHaloPositions[k];
-          const hy = pktHaloPositions[k + 1];
-          heroCtx.moveTo(hx + 3.8, hy);
-          heroCtx.arc(hx, hy, 3.8, 0, Math.PI * 2);
-        }
-        heroCtx.fill();
-
-        heroCtx.fillStyle = '#b6fbff';
-        heroCtx.beginPath();
-        for (let k = 0; k < pktCorePositions.length; k += 2) {
-          const cx = pktCorePositions[k];
-          const cy = pktCorePositions[k + 1];
-          heroCtx.moveTo(cx + 1.6, cy);
-          heroCtx.arc(cx, cy, 1.6, 0, Math.PI * 2);
-        }
-        heroCtx.fill();
-      }
-
       if (pointerState.active) {
         ptrBucketCounts.fill(0);
-        nearPtrIndices.length = 0;
-        const closestPtr = [];
+        const px = pointerState.x;
+        const py = pointerState.y;
         for (let i = 0; i < count; i++) {
           const n = heroNodes[i];
           const dx = n.x - px;
           const dy = n.y - py;
           const dSq = dx * dx + dy * dy;
           if (dSq < ptrRadSq) {
-            nearPtrIndices.push(i);
-            closestPtr.push({ node: n, dSq });
             const bIdx = Math.min(PTR_BUCKET_COUNT - 1, Math.floor((1 - Math.sqrt(dSq) / ptrRad) * PTR_BUCKET_COUNT));
             const arr = ptrBuckets[bIdx];
             const pos = ptrBucketCounts[bIdx];
@@ -3859,43 +3866,6 @@
           }
         }
 
-        // Subtle translucent triangular mesh facets around cursor
-        if (nearPtrIndices.length > 1) {
-          heroCtx.fillStyle = facetFillStyle;
-          heroCtx.beginPath();
-          for (let aIdx = 0; aIdx < nearPtrIndices.length; aIdx++) {
-            const na = heroNodes[nearPtrIndices[aIdx]];
-            for (let bIdx = aIdx + 1; bIdx < nearPtrIndices.length; bIdx++) {
-              const nb = heroNodes[nearPtrIndices[bIdx]];
-              const fdx = na.x - nb.x;
-              const fdy = na.y - nb.y;
-              if (fdx * fdx + fdy * fdy < linkDistSq) {
-                heroCtx.moveTo(px, py);
-                heroCtx.lineTo(na.x, na.y);
-                heroCtx.lineTo(nb.x, nb.y);
-                heroCtx.closePath();
-              }
-            }
-          }
-          heroCtx.fill();
-        }
-
-        // Glow under-stroke on pointer beams
-        heroCtx.lineWidth = 2.4;
-        heroCtx.strokeStyle = ptrGlowStyle;
-        heroCtx.beginPath();
-        for (let b = 0; b < PTR_BUCKET_COUNT; b++) {
-          const len = ptrBucketCounts[b];
-          if (!len) continue;
-          const arr = ptrBuckets[b];
-          for (let k = 0; k < len; k += 4) {
-            heroCtx.moveTo(arr[k], arr[k + 1]);
-            heroCtx.lineTo(arr[k + 2], arr[k + 3]);
-          }
-        }
-        heroCtx.stroke();
-
-        // Crisp core pointer beams
         heroCtx.lineWidth = 1.35;
         for (let b = 0; b < PTR_BUCKET_COUNT; b++) {
           const len = ptrBucketCounts[b];
@@ -3910,165 +3880,48 @@
           heroCtx.stroke();
         }
 
-        // Incoming data pulses gliding along closest 3 pointer beams
-        if (closestPtr.length && !reducedMotionQuery.matches) {
-          closestPtr.sort((a, b) => a.dSq - b.dSq);
-          const beamLimit = Math.min(3, closestPtr.length);
-          heroCtx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-          heroCtx.beginPath();
-          for (let k = 0; k < beamLimit; k++) {
-            const cn = closestPtr[k].node;
-            const pt = (nowMs * 0.0018 + k * 0.17) % 1;
-            const bx = lerp(cn.x, px, pt);
-            const by = lerp(cn.y, py, pt);
-            heroCtx.moveTo(bx + 1.7, by);
-            heroCtx.arc(bx, by, 1.7, 0, Math.PI * 2);
-          }
-          heroCtx.fill();
-        }
-
-        // Rotating dashed cursor reticle + soft halo + bright center core
-        const { primary, accent } = paletteState;
-        heroCtx.save();
-        heroCtx.translate(px, py);
-        if (!reducedMotionQuery.matches) heroCtx.rotate(nowMs * 0.0014);
-        heroCtx.strokeStyle = `rgba(${accent.r}, ${accent.g}, ${accent.b}, 0.42)`;
-        heroCtx.lineWidth = 1.0;
-        heroCtx.setLineDash([5, 5]);
+        // Delicate royal-blue reticle ring unified with stream spine
+        const { accent } = paletteState;
+        heroCtx.strokeStyle = `rgba(${accent.r}, ${accent.g}, ${accent.b}, 0.34)`;
+        heroCtx.lineWidth = 1.1;
         heroCtx.beginPath();
-        heroCtx.arc(0, 0, 14, 0, Math.PI * 2);
+        heroCtx.arc(px, py, 11, 0, Math.PI * 2);
         heroCtx.stroke();
-        heroCtx.restore();
-
-        heroCtx.fillStyle = `rgba(${primary.r}, ${primary.g}, ${primary.b}, 0.14)`;
-        heroCtx.beginPath();
-        heroCtx.arc(px, py, 9, 0, Math.PI * 2);
-        heroCtx.fill();
-
-        heroCtx.fillStyle = '#ffffff';
-        heroCtx.beginPath();
-        heroCtx.arc(px, py, 2.5, 0, Math.PI * 2);
-        heroCtx.fill();
       }
 
-      heroCtx.fillStyle = nodeGlowStyle;
+      // Soft node halos
+      heroCtx.fillStyle = nodeHaloStyle;
       heroCtx.beginPath();
       for (let i = 0; i < count; i++) {
         const n = heroNodes[i];
-        const haloR = n.r * 2.0;
-        heroCtx.moveTo(n.x + haloR, n.y);
-        heroCtx.arc(n.x, n.y, haloR, 0, Math.PI * 2);
+        const hr = n.r * 2.2;
+        heroCtx.moveTo(n.x + hr, n.y);
+        heroCtx.arc(n.x, n.y, hr, 0, Math.PI * 2);
       }
       heroCtx.fill();
 
-      heroCtx.fillStyle = nodeFillStyle;
+      // Stream-coupled cyan nodes
+      heroCtx.fillStyle = nodeStreamFillStyle;
       heroCtx.beginPath();
       for (let i = 0; i < count; i++) {
         const n = heroNodes[i];
+        if (!n.onStream) continue;
         heroCtx.moveTo(n.x + n.r, n.y);
         heroCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
       }
       heroCtx.fill();
 
-      heroCtx.fillStyle = accentCoreStyle;
+      // Ambient royal-blue nodes
+      heroCtx.fillStyle = nodeFillStyle;
       heroCtx.beginPath();
-      let hasEnergized = false;
       for (let i = 0; i < count; i++) {
         const n = heroNodes[i];
-        if (n.energy > 0.05) {
-          hasEnergized = true;
-          const er = n.r * (1 + n.energy * 0.75);
-          heroCtx.moveTo(n.x + er, n.y);
-          heroCtx.arc(n.x, n.y, er, 0, Math.PI * 2);
-        }
+        if (n.onStream) continue;
+        heroCtx.moveTo(n.x + n.r, n.y);
+        heroCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
       }
-      if (hasEnergized) heroCtx.fill();
-
-      if (clickBeams.length) {
-        const { accent } = paletteState;
-        for (let i = clickBeams.length - 1; i >= 0; i--) {
-          const cb = clickBeams[i];
-          const life = (nowMs - cb.startMs) / cb.lifeMs;
-          if (life >= 1) {
-            clickBeams.splice(i, 1);
-            continue;
-          }
-          const alpha = (1 - easeOutCubic(life)) * 0.58;
-          heroCtx.strokeStyle = `rgba(${accent.r}, ${accent.g}, ${accent.b}, ${alpha.toFixed(3)})`;
-          heroCtx.lineWidth = 1.5 * (1 - life * 0.6);
-          heroCtx.beginPath();
-          heroCtx.moveTo(cb.x, cb.y);
-          heroCtx.lineTo(cb.node.x, cb.node.y);
-          heroCtx.stroke();
-        }
-      }
-
-      if (clickPulses.length) {
-        const { primary, accent } = paletteState;
-        const dur = HERO_NET_CONFIG.clickPulseDurationMs;
-        const maxR = HERO_NET_CONFIG.clickPulseRadius;
-        for (let i = clickPulses.length - 1; i >= 0; i--) {
-          const p = clickPulses[i];
-          const progress = (nowMs - p.startMs) / dur;
-          if (progress >= 1) {
-            clickPulses.splice(i, 1);
-            continue;
-          }
-          const eased = easeOutCubic(progress);
-          const rOuter = lerp(12, maxR, eased);
-          const fade = 1 - eased;
-
-          heroCtx.strokeStyle = `rgba(${primary.r}, ${primary.g}, ${primary.b}, ${(fade * 0.14).toFixed(3)})`;
-          heroCtx.lineWidth = 3.5 * (1 - eased * 0.5);
-          heroCtx.beginPath();
-          heroCtx.arc(p.x, p.y, rOuter, 0, Math.PI * 2);
-          heroCtx.stroke();
-
-          heroCtx.strokeStyle = `rgba(${accent.r}, ${accent.g}, ${accent.b}, ${(fade * 0.62).toFixed(3)})`;
-          heroCtx.lineWidth = 1.6 * (1 - eased * 0.55);
-          heroCtx.beginPath();
-          heroCtx.arc(p.x, p.y, rOuter, 0, Math.PI * 2);
-          heroCtx.stroke();
-
-          if (rOuter > 18) {
-            heroCtx.strokeStyle = `rgba(${primary.r}, ${primary.g}, ${primary.b}, ${(fade * 0.34).toFixed(3)})`;
-            heroCtx.lineWidth = 1.1;
-            heroCtx.beginPath();
-            heroCtx.arc(p.x, p.y, rOuter * 0.62, 0, Math.PI * 2);
-            heroCtx.stroke();
-          }
-        }
-      }
-
-      if (clickSparks.length) {
-        const { accent } = paletteState;
-        for (let i = clickSparks.length - 1; i >= 0; i--) {
-          const sp = clickSparks[i];
-          const life = (nowMs - sp.startMs) / sp.lifeMs;
-          if (life >= 1) {
-            clickSparks.splice(i, 1);
-            continue;
-          }
-          if (advanceMotion) {
-            sp.x += sp.vx * stepScale;
-            sp.y += sp.vy * stepScale;
-            sp.vx *= damping;
-            sp.vy *= damping;
-          }
-          const alpha = (1 - life) * 0.60;
-          heroCtx.strokeStyle = `rgba(${accent.r}, ${accent.g}, ${accent.b}, ${alpha.toFixed(3)})`;
-          heroCtx.lineWidth = sp.r * (1 - life * 0.4);
-          heroCtx.beginPath();
-          heroCtx.moveTo(sp.x - sp.vx * 3, sp.y - sp.vy * 3);
-          heroCtx.lineTo(sp.x, sp.y);
-          heroCtx.stroke();
-
-          heroCtx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
-          heroCtx.beginPath();
-          heroCtx.arc(sp.x, sp.y, sp.r * 0.85 * (1 - life * 0.4), 0, Math.PI * 2);
-          heroCtx.fill();
-        }
-      }
+      heroCtx.fill();
+      heroCtx.restore();
     };
 
     const resizeHeroCanvas = () => {
@@ -4116,7 +3969,6 @@
         heroRafId = 0;
         lastHeroDrawMs = 0;
         heroCanvas.dataset.loopState = 'static';
-        if (heroBgVideo) heroBgVideo.pause();
         if (isHomeRoute && heroW > 0) drawHeroFrame(performance.now(), false);
         return;
       }
@@ -4124,7 +3976,6 @@
       const shouldRun = isHomeRoute && isHeroInViewport && isTabVisible;
       if (shouldRun) {
         heroCanvas.dataset.loopState = 'running';
-        if (heroBgVideo) heroBgVideo.play().catch(() => {});
         if (!heroRafId) {
           lastHeroDrawMs = 0;
           heroRafId = requestAnimationFrame(stepHeroLoop);
@@ -4134,7 +3985,6 @@
         heroRafId = 0;
         lastHeroDrawMs = 0;
         heroCanvas.dataset.loopState = 'paused';
-        if (heroBgVideo) heroBgVideo.pause();
       }
     };
 
@@ -4154,10 +4004,6 @@
       if (reducedMotionQuery.matches) drawHeroFrame(performance.now(), false);
     };
 
-    heroSection.addEventListener('pointerdown', (e) => {
-      updatePointerFromClient(e.clientX, e.clientY);
-      triggerHeroClickEffect(e.clientX, e.clientY);
-    }, { passive: true });
     heroSection.addEventListener('pointermove', (e) => updatePointerFromClient(e.clientX, e.clientY), { passive: true });
     heroSection.addEventListener('pointerleave', clearPointer);
     heroSection.addEventListener('pointercancel', clearPointer);
@@ -4202,26 +4048,35 @@
     syncHeroLoopState();
 
     /* ============================================================
-       3. HERO 4-KEYWORD ROTATOR
+       3. HERO OPENING CHOREOGRAPHY (FONTS-READY GATE + FAIL-SAFE RELEASE)
        ============================================================ */
-    const keywordEls = Array.from(document.querySelectorAll('.hero-keyword'));
-    if (keywordEls.length > 1 && !reducedMotionQuery.matches) {
-      let kwIdx = 0;
-      window.setInterval(() => {
-        if (!isHomeRoute || !isHeroInViewport || !isTabVisible) return;
-        const current = keywordEls[kwIdx];
-        const nextIdx = (kwIdx + 1) % keywordEls.length;
-        const next = keywordEls[nextIdx];
+    const heroAppearEls = Array.from(document.querySelectorAll('.hero-appear, .hero-accent-word'));
+    heroAppearEls.forEach((el) => {
+      el.addEventListener('animationend', (e) => {
+        if (e.target === el) el.classList.add('is-in');
+      });
+    });
 
-        current.classList.remove('is-active');
-        current.classList.add('is-leaving');
-        next.classList.remove('is-leaving');
-        next.classList.add('is-active');
+    let heroEntranceStarted = false;
+    const startHeroEntrance = () => {
+      if (heroEntranceStarted) return;
+      heroEntranceStarted = true;
+      ribbonStartMs = performance.now();
+      document.documentElement.classList.add('fonts-ready');
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        const anyActive = heroAppearEls.some((el) =>
+          (el.getAnimations ? el.getAnimations() : []).some((a) => a.playState === 'running' || a.playState === 'finished')
+        );
+        if (!anyActive) {
+          heroAppearEls.forEach((el) => el.classList.add('is-in'));
+        }
+      }));
+    };
 
-        window.setTimeout(() => current.classList.remove('is-leaving'), 450);
-        kwIdx = nextIdx;
-      }, HERO_NET_CONFIG.keywordIntervalMs);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(startHeroEntrance);
     }
+    window.setTimeout(startHeroEntrance, 1200);
 
     /* ============================================================
        4. MULTI-PAGE ROUTER (GELEX SEPARATE PAGES + SCROLL HEADER UX)
@@ -4989,7 +4844,7 @@
       }
       if (clean === 'lien-he') return { view: 'lien-he', nav: 'lien-he', darkBanner: true, solidHeader: false };
       if (clean === 'chinh-sach-bao-mat') return { view: 'chinh-sach-bao-mat', nav: '', darkBanner: false, solidHeader: true };
-      return { view: 'home', nav: 'home', darkBanner: true, solidHeader: false };
+      return { view: 'home', nav: 'home', darkBanner: false, solidHeader: false };
     };
 
     function navigateTo(routePath, opts = {}) {
