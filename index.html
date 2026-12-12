@@ -6,10 +6,10 @@
   <title>Công ty Cổ phần Hệ thống Thông tin SI — Kết nối hệ thống, kết nối giá trị.</title>
   <meta
     name="description"
-    content="Công ty Cổ phần Hệ thống Thông tin SI (MST: 4101699487) — Kết nối hệ thống, kết nối giá trị. Tư vấn hạ tầng máy tính, AI, chuyển đổi số, hệ thống thông tin nguồn, truyền thanh thông minh AI và trợ lý ảo AI tại tỉnh Gia Lai."
+    content="Công ty Cổ phần Hệ thống Thông tin SI (MST: 4101699487) — Kết nối hệ thống, kết nối giá trị. Tư vấn và phát triển phần mềm, AI, chuyển đổi số, hệ thống thông tin nguồn, truyền thanh thông minh AI và trợ lý ảo AI tại tỉnh Gia Lai."
   />
   <meta property="og:title" content="Công ty Cổ phần Hệ thống Thông tin SI" />
-  <meta property="og:description" content="Kết nối hệ thống, kết nối giá trị. Tư vấn hạ tầng máy tính, chuyển đổi số, AI và hệ thống thông tin nguồn." />
+  <meta property="og:description" content="Kết nối hệ thống, kết nối giá trị. Tư vấn và phát triển phần mềm, chuyển đổi số, AI và hệ thống thông tin nguồn." />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#ffffff" />
   <link rel="icon" type="image/webp" href="./src/assets/Logo.webp" />
@@ -106,7 +106,7 @@
       letter-spacing: -0.25px;
       background-color: var(--bg-main);
       color: var(--text-main);
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     a {
@@ -559,7 +559,17 @@
       line-height: 1.35;
       letter-spacing: 0.01em;
       color: var(--text-main);
-      margin-bottom: 18px;
+      margin-bottom: 12px;
+    }
+
+    .hero-flow-rule {
+      display: block;
+      width: 112px;
+      height: 1.5px;
+      margin-bottom: 20px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--brand-cyan) 0%, rgba(1, 178, 253, 0.24) 68%, transparent 100%);
+      transform-origin: left center;
     }
 
     .hero-h1 {
@@ -575,59 +585,70 @@
     .hero-line {
       display: block;
       overflow: hidden;
-      padding: 0.05em 0.08em 0.14em;
-      margin: -0.05em -0.08em -0.14em;
+      padding: 0.06em 0.12em 0.16em 0.04em;
+      margin: -0.06em -0.12em -0.16em -0.04em;
     }
 
-    .hero-line-inner {
-      display: block;
+    .hero-word {
+      display: inline-block;
+      margin-right: 0.20em;
+      will-change: transform, opacity, filter;
+    }
+
+    .hero-word:last-child {
+      margin-right: 0;
     }
 
     .hero-accent-word {
       color: var(--brand-cyan);
-      display: inline-block;
-      animation: hero-in-em 1.65s var(--ease-out-expo) 1.05s both;
-      animation-play-state: paused;
     }
 
-    /* Fail-safe opening choreography (slow, clear reveal gated on fonts-ready) */
+    /* Fail-safe diagonal flow choreography (glides along the stream's bottom-left -> top-right vector) */
     .hero-appear {
-      animation-duration: 1.45s;
+      animation-duration: 1.4s;
       animation-fill-mode: both;
       animation-timing-function: var(--ease-out-expo);
-      animation-delay: var(--d, 0.18s);
+      animation-delay: var(--d, 0.16s);
       animation-play-state: paused;
     }
 
-    html.fonts-ready .hero-appear,
-    html.fonts-ready .hero-accent-word {
+    html.fonts-ready .hero-appear {
       animation-play-state: running;
     }
 
-    .hero-appear--soft { animation-name: hero-in-soft; }
-    .hero-appear--mask { animation-name: hero-in-mask; }
+    .hero-appear--flow-soft   { animation-name: hero-in-flow-soft; }
+    .hero-appear--rule        { animation-name: hero-in-rule; }
+    .hero-appear--flow        { animation-name: hero-in-flow; }
+    .hero-appear--flow-accent { animation-name: hero-in-flow-accent; animation-duration: 1.6s; }
 
-    .hero-appear.is-in,
-    .hero-accent-word.is-in {
+    .hero-appear.is-in {
       animation: none;
       opacity: 1;
       transform: none;
       filter: none;
+      will-change: auto;
     }
 
-    @keyframes hero-in-soft {
-      from { opacity: 0; transform: translate3d(0, 28px, 0); filter: blur(6px); }
+    @keyframes hero-in-flow-soft {
+      from { opacity: 0; transform: translate3d(-28px, 18px, 0); filter: blur(6px); }
       to   { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
     }
 
-    @keyframes hero-in-mask {
-      from { opacity: 0; transform: translate3d(0, 118%, 0); filter: blur(10px); }
+    @keyframes hero-in-rule {
+      from { opacity: 0; transform: scaleX(0); }
+      35%  { opacity: 1; }
+      to   { opacity: 1; transform: scaleX(1); }
+    }
+
+    @keyframes hero-in-flow {
+      from { opacity: 0; transform: translate3d(-26px, 95%, 0); filter: blur(9px); }
       to   { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
     }
 
-    @keyframes hero-in-em {
-      from { opacity: 0.25; filter: blur(9px); }
-      to   { opacity: 1; filter: blur(0); }
+    @keyframes hero-in-flow-accent {
+      from { opacity: 0; transform: translate3d(-30px, 98%, 0); filter: blur(11px); }
+      60%  { opacity: 0.92; filter: blur(1.5px); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
     }
 
     /* ============================================================
@@ -682,95 +703,569 @@
       margin-bottom: 20px;
     }
 
-    /* Band 2: Gelex Full-Bleed 4x2 Checkerboard */
-    .band-checker {
-      padding-top: 46px;
-      background: var(--bg-main);
-      overflow-x: clip;
-    }
-
-    .checker-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      width: 100%;
-    }
-
-    .checker-text,
-    .checker-photo {
-      aspect-ratio: 1 / 1;
+    /* Band 2: Scroll-Driven Sticky 4-Domain Editorial Showcase (Unslopped, Full-Scale) */
+    .domains-showcase {
       position: relative;
-      overflow: hidden;
+      z-index: 2;
+      background: #f8f9fb;
+      border-top: 1px solid rgba(8, 18, 32, 0.07);
     }
 
-    .checker-text {
-      padding: 50px 30px;
-      background: var(--bg-main);
+    .domains-showcase-track {
+      position: relative;
+      height: 400vh;
+    }
+
+    .domains-showcase-stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 680px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
+      justify-content: flex-start;
+      padding: calc(var(--header-h) + 28px) clamp(32px, 5vw, 72px) 36px;
+      isolation: isolate;
+    }
+
+    .domains-showcase-inner {
+      max-width: 1520px;
+      width: 100%;
+      height: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(24px, 3.2vh, 44px);
+    }
+
+    .domains-showcase-header {
+      display: flex;
+      align-items: flex-end;
       justify-content: space-between;
-      gap: 20px;
-      transition: background-color 0.32s var(--ease-out), color 0.28s var(--ease-out), opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+      gap: 40px;
+      flex-shrink: 0;
+      will-change: transform, opacity;
     }
 
-    .checker-text h3 {
-      font-size: 20px;
+    .domains-showcase-eyebrow {
+      font-size: 13px;
       font-weight: 500;
-      line-height: 26px;
-      letter-spacing: -0.25px;
+      line-height: 1.4;
+      color: var(--brand-text);
+      margin-bottom: 8px;
+    }
+
+    .domains-showcase-heading {
+      font-family: var(--font-hero);
+      font-size: clamp(34px, 3.4vw, 54px);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
       color: var(--text-main);
-      margin-bottom: 20px;
-      transition: color 0.28s var(--ease-out);
+      transition: opacity 0.95s var(--ease-out-expo) 0.06s, transform 0.95s var(--ease-out-expo) 0.06s, filter 0.95s var(--ease-out-expo) 0.06s;
     }
 
-    .checker-text p {
-      font-size: 14px;
-      line-height: 18.2px;
-      letter-spacing: -0.25px;
-      text-align: justify;
+    .domains-showcase-progress {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 0 1 440px;
+      padding-bottom: 8px;
+      transition: opacity 0.90s var(--ease-out-expo) 0.18s, transform 0.90s var(--ease-out-expo) 0.18s;
+    }
+
+    /* Scroll-triggered entrance choreography (MotionSites blur-rise + stagger) */
+    .domains-showcase-stage:not(.is-entered) .domains-showcase-heading {
+      opacity: 0;
+      transform: translate3d(0, 32px, 0);
+      filter: blur(8px);
+    }
+
+    .domains-showcase-stage:not(.is-entered) .domains-showcase-progress {
+      opacity: 0;
+      transform: translate3d(28px, 0, 0);
+    }
+
+    .domains-showcase-stage:not(.is-entered) .domains-showcase-panel.is-active [data-stagger-item] {
+      opacity: 0;
+      transform: translate3d(0, 26px, 0);
+      filter: blur(5px);
+    }
+
+    .domains-showcase-stage:not(.is-entered) .domains-showcase-panel.is-active .domains-showcase-pill {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0) scale(0.96);
+    }
+
+    .domains-showcase-stage.is-entered:not(.is-settled) .domains-showcase-panel.is-active [data-stagger-item] {
+      transition: opacity 0.85s var(--ease-out-expo), transform 0.85s var(--ease-out-expo), filter 0.85s var(--ease-out-expo);
+    }
+
+    .domains-showcase-stage.is-entered:not(.is-settled) .domains-showcase-panel.is-active [data-stagger-item="1"] { transition-delay: 0.16s; }
+    .domains-showcase-stage.is-entered:not(.is-settled) .domains-showcase-panel.is-active [data-stagger-item="2"] { transition-delay: 0.26s; }
+    .domains-showcase-stage.is-entered:not(.is-settled) .domains-showcase-panel.is-active [data-stagger-item="3"] { transition-delay: 0.38s; }
+    .domains-showcase-stage.is-entered:not(.is-settled) .domains-showcase-panel.is-active [data-stagger-item="4"] { transition-delay: 0.48s; }
+    .domains-showcase-stage.is-entered:not(.is-settled) .domains-showcase-panel.is-active [data-stagger-item="5"] { transition-delay: 0.68s; }
+
+    .domains-showcase-stage.is-entered:not(.is-settled) .domains-showcase-panel.is-active .domains-showcase-pill {
+      transition: opacity 0.65s var(--ease-out-expo), transform 0.65s var(--ease-out-expo), border-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+    }
+    .domains-showcase-stage.is-entered:not(.is-settled) .domains-showcase-panel.is-active .domains-showcase-pill:nth-child(1) { transition-delay: 0.50s; }
+    .domains-showcase-stage.is-entered:not(.is-settled) .domains-showcase-panel.is-active .domains-showcase-pill:nth-child(2) { transition-delay: 0.55s; }
+    .domains-showcase-stage.is-entered:not(.is-settled) .domains-showcase-panel.is-active .domains-showcase-pill:nth-child(3) { transition-delay: 0.60s; }
+    .domains-showcase-stage.is-entered:not(.is-settled) .domains-showcase-panel.is-active .domains-showcase-pill:nth-child(4) { transition-delay: 0.65s; }
+
+    .domains-showcase-stage:not(.is-entered) .domains-showcase-visual-wrap {
+      opacity: 0;
+      transform: translate3d(0, 44px, 0) scale(0.94);
+    }
+
+    .domains-showcase-stage.is-entered:not(.is-settled) .domains-showcase-visual-wrap {
+      transition: opacity 1.05s var(--ease-out-expo) 0.16s, transform 1.05s var(--ease-out-expo) 0.16s;
+    }
+
+    .domains-showcase-stage:not(.is-entered) .domains-showcase-badge {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+    }
+
+    .domains-showcase-stage.is-entered .domains-showcase-badge {
+      transition: opacity 0.7s var(--ease-out-expo) 0.64s, transform 0.7s var(--ease-out-expo) 0.64s;
+    }
+
+    /* Mobile card inner choreography */
+    .domains-showcase-mcard-media img {
+      transform: scale(1.08);
+      transition: transform 1.05s var(--ease-out-expo);
+    }
+
+    .domains-showcase-mcard.is-visible .domains-showcase-mcard-media img {
+      transform: scale(1);
+    }
+
+    .domains-showcase-mcard-body > * {
+      opacity: 0;
+      transform: translate3d(0, 16px, 0);
+      transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+    }
+
+    .domains-showcase-mcard.is-visible .domains-showcase-mcard-body > * {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .domains-showcase-mcard.is-visible .domains-showcase-mcard-body > :nth-child(1) { transition-delay: 0.08s; }
+    .domains-showcase-mcard.is-visible .domains-showcase-mcard-body > :nth-child(2) { transition-delay: 0.16s; }
+    .domains-showcase-mcard.is-visible .domains-showcase-mcard-body > :nth-child(3) { transition-delay: 0.24s; }
+    .domains-showcase-mcard.is-visible .domains-showcase-mcard-body > :nth-child(4) { transition-delay: 0.32s; }
+
+    .domains-showcase-step {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 4px 6px;
+      border-radius: 6px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color 0.2s var(--ease-out);
+    }
+
+    .domains-showcase-step:hover {
+      color: var(--text-main);
+    }
+
+    .domains-showcase-step.is-passed {
       color: var(--text-secondary);
-      transition: color 0.28s var(--ease-out);
     }
 
-    .checker-icon {
-      width: 46px;
-      height: 46px;
-      color: var(--brand-cyan);
-      transition: color 0.28s var(--ease-out), transform 0.32s var(--ease-out);
+    .domains-showcase-step.is-active {
+      color: var(--text-main);
+      font-weight: 600;
     }
 
-    .checker-photo img {
+    .domains-showcase-step:focus-visible {
+      outline: 2px solid var(--brand-cyan);
+      outline-offset: 2px;
+    }
+
+    .domains-showcase-seg {
+      flex: 1;
+      min-width: 36px;
+      height: 1.5px;
+      background: rgba(8, 18, 32, 0.12);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .domains-showcase-seg-fill {
+      position: absolute;
+      inset: 0;
+      background: var(--text-main);
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+
+    .domains-showcase-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+      gap: clamp(40px, 5vw, 76px);
+      align-items: center;
+    }
+
+    /* Left Column: Editorial Content Panel */
+    .domains-showcase-editorial {
+      position: relative;
+      min-height: 400px;
+    }
+
+    .domains-showcase-panel {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translate3d(0, 18px, 0);
+      transition: opacity 0.28s var(--ease-out), transform 0.28s var(--ease-out), visibility 0s linear 0.28s;
+    }
+
+    .domains-showcase-panel.is-exiting {
+      opacity: 0;
+      visibility: hidden;
+      transform: translate3d(0, -14px, 0);
+      transition: opacity 0.28s var(--ease-out), transform 0.28s var(--ease-out), visibility 0s linear 0.28s;
+    }
+
+    .domains-showcase-panel.is-active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0);
+      transition: opacity 0.42s var(--ease-out), transform 0.48s var(--ease-out), visibility 0s linear 0s;
+    }
+
+    .domains-showcase-panel [data-stagger-item] {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+      transition: opacity 0.46s var(--ease-out), transform 0.52s var(--ease-out);
+    }
+
+    .domains-showcase-panel.is-active [data-stagger-item] {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .domains-showcase-panel.is-active [data-stagger-item="1"] { transition-delay: 0ms; }
+    .domains-showcase-panel.is-active [data-stagger-item="2"] { transition-delay: 45ms; }
+    .domains-showcase-panel.is-active [data-stagger-item="3"] { transition-delay: 90ms; }
+    .domains-showcase-panel.is-active [data-stagger-item="4"] { transition-delay: 135ms; }
+    .domains-showcase-panel.is-active [data-stagger-item="5"] { transition-delay: 180ms; }
+
+    .domains-showcase-panel.is-exiting [data-stagger-item] {
+      opacity: 0;
+      transform: translate3d(0, -12px, 0);
+      transition-duration: 0.24s;
+      transition-delay: 0ms;
+    }
+
+    .domains-showcase-index {
+      font-size: 13px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--brand-text);
+      margin-bottom: 12px;
+    }
+
+    .domains-showcase-title {
+      font-family: var(--font-hero);
+      font-size: clamp(32px, 3.1vw, 48px);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--text-main);
+      margin-bottom: 18px;
+    }
+
+    .domains-showcase-desc {
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      max-width: 48ch;
+      margin-bottom: 24px;
+    }
+
+    .domains-showcase-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .domains-showcase-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      background: #ffffff;
+      border: 1px solid rgba(8, 18, 32, 0.09);
+      transition: border-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+    }
+
+    .domains-showcase-pill:hover {
+      border-color: rgba(8, 18, 32, 0.24);
+      color: var(--text-main);
+    }
+
+    .domains-showcase-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-main);
+      background: #ffffff;
+      border: 1px solid rgba(8, 18, 32, 0.14);
+      transition: border-color 0.22s var(--ease-out), color 0.22s var(--ease-out), background-color 0.22s var(--ease-out);
+    }
+
+    .domains-showcase-cta:hover {
+      border-color: var(--brand-text);
+      color: var(--brand-text);
+      background: #ffffff;
+    }
+
+    .domains-showcase-cta-arrow {
+      display: inline-block;
+      transition: transform 0.24s var(--ease-out);
+    }
+
+    .domains-showcase-cta:hover .domains-showcase-cta-arrow {
+      transform: translate3d(2px, -2px, 0);
+    }
+
+    /* Right Column: Large Architectural Visual Showcase Card (Nested Radii: 20px outer / 10px pad / 12px inner) */
+    .domains-showcase-visual-wrap {
+      perspective: 1400px;
+      width: 100%;
+      will-change: transform, opacity;
+    }
+
+    .domains-showcase-ambient {
+      position: relative;
+      border-radius: 20px;
+      padding: 10px;
+      background: #eef1f5;
+      border: 1px solid rgba(8, 18, 32, 0.08);
+      box-shadow: 0 24px 56px -24px rgba(8, 18, 32, 0.16), 0 4px 14px -6px rgba(8, 18, 32, 0.06);
+      transition: background-color 0.55s var(--ease-out);
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .domains-showcase-ambient[data-tone="0"] { background: #edf1f6; }
+    .domains-showcase-ambient[data-tone="1"] { background: #ecf2f7; }
+    .domains-showcase-ambient[data-tone="2"] { background: #eef1f4; }
+    .domains-showcase-ambient[data-tone="3"] { background: #ecf2f5; }
+
+    .domains-showcase-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #f4f7fb;
+      isolation: isolate;
+    }
+
+    .domains-showcase-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      will-change: clip-path, transform;
+    }
+
+    .domains-showcase-layer img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform var(--motion-dur-hover) var(--ease-out);
+      display: block;
+      transform: scale(1);
+      will-change: transform, filter;
+      user-select: none;
+      -webkit-user-drag: none;
     }
 
-    .checker-text:hover {
-      background: var(--bg-navy-hover);
+    .domains-showcase-glare {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(480px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.18), transparent 65%);
+      transition: opacity 0.3s var(--ease-out);
     }
 
-    .checker-text:hover h3,
-    .checker-text:hover p,
-    .checker-text:hover a {
+    .domains-showcase-ambient.is-tilting .domains-showcase-glare {
+      opacity: 1;
+    }
+
+    .domains-showcase-badge {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      z-index: 8;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      background: rgba(8, 18, 32, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
     }
 
-    .checker-text:hover .checker-icon {
-      color: var(--brand-cyan);
-      transform: translateY(-4px) scale(1.06);
+    @supports (backdrop-filter: blur(12px)) {
+      .domains-showcase-badge {
+        background: rgba(8, 18, 32, 0.56);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
     }
 
-    .checker-text:hover + .checker-photo img,
-    .checker-photo:has(+ .checker-text:hover) img,
-    .checker-photo:hover img {
-      transform: scale(var(--motion-scale-hover));
+    .domains-showcase-badge-icon {
+      width: 16px;
+      height: 16px;
+      color: rgba(255, 255, 255, 0.82);
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .domains-showcase-badge-icon svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Mobile & Tablet (< 1024px): Vertical Editorial Cards */
+    .domains-showcase-mobile {
+      display: none;
+      padding: 48px 20px 44px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .domains-showcase-mobile-head {
+      margin-bottom: 24px;
+    }
+
+    .domains-showcase-mobile-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .domains-showcase-mcard {
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid rgba(8, 18, 32, 0.08);
+      box-shadow: 0 10px 28px -16px rgba(8, 18, 32, 0.12);
+      overflow: hidden;
+      opacity: 0;
+      transform: translate3d(0, 24px, 0);
+      transition: opacity 0.6s var(--ease-out), transform 0.68s var(--ease-out);
+    }
+
+    .domains-showcase-mcard.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .domains-showcase-mcard-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #0b1626;
+    }
+
+    .domains-showcase-mcard-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .domains-showcase-mcard-num {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(8, 18, 32, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .domains-showcase-mcard-body {
+      padding: 20px 20px 24px;
+    }
+
+    .domains-showcase-mcard-body h3 {
+      font-family: var(--font-hero);
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .domains-showcase-mcard-body p {
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 1023px) {
+      .domains-showcase-track {
+        display: none;
+      }
+
+      .domains-showcase-mobile {
+        display: block;
+      }
     }
 
     /* Band 3: Gelex Executive Snapshot (Giới thiệu nhanh) */
     .band-snapshot {
       background: var(--bg-surface);
-      margin-top: 46px;
-      padding: 46px 15px;
+      margin-top: 0;
+      padding: 56px 15px;
       overflow-x: clip;
     }
 
@@ -1081,7 +1576,7 @@
       inset: 0;
       z-index: 1;
       pointer-events: none;
-      background: linear-gradient(180deg, rgba(8, 18, 32, 0.28) 0%, rgba(8, 18, 32, 0.44) 50%, rgba(8, 18, 32, 0.34) 100%);
+      background: linear-gradient(180deg, rgba(8, 18, 32, 0.56) 0%, rgba(8, 18, 32, 0.76) 50%, rgba(8, 18, 32, 0.62) 100%);
     }
 
     .band-vision-bg {
@@ -1091,7 +1586,7 @@
       width: 100%;
       height: 190%;
       object-fit: cover;
-      opacity: 0.64;
+      opacity: 0.58;
       transform: translate3d(0, 0%, 0);
       pointer-events: none;
     }
@@ -1106,33 +1601,34 @@
       max-width: 1116px;
       padding: 0 88px;
       text-align: center;
-      text-shadow: 0 2px 18px rgba(8, 18, 32, 0.38);
+      text-shadow: 0 1px 2px rgba(8, 18, 32, 0.45);
     }
 
     .vision-kicker {
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.72);
-      margin-bottom: 14px;
+      letter-spacing: 0.01em;
+      color: #7dd8ff;
+      margin-bottom: 12px;
     }
 
     .vision-inner h2 {
       font-family: var(--font-sans);
-      font-size: clamp(24px, 2.2vw, 30px);
-      font-weight: 400;
-      line-height: 1.2;
-      letter-spacing: -0.25px;
-      color: #ffffff;
-      margin-bottom: 20px;
+      font-size: clamp(26px, 2.5vw, 34px);
+      font-weight: 600;
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+      margin-bottom: 16px;
     }
 
     .vision-text {
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 400;
-      line-height: 24px;
-      color: rgba(255, 255, 255, 0.94);
+      line-height: 1.65;
+      max-width: 68ch;
+      margin: 0 auto;
+      color: #e2e8f0;
     }
 
     .vision-slide-body {
@@ -2414,10 +2910,6 @@
        10. RESPONSIVE BREAKPOINTS
        ============================================================ */
     @media (max-width: 1024px) {
-      .checker-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
       .snapshot-cols {
         grid-template-columns: 1fr;
         gap: 28px;
@@ -2505,17 +2997,12 @@
         padding: 18px 16px;
       }
 
-      .checker-grid,
       .milestone-grid,
       .vision-mission-split,
       .core-values-cols,
       .archive-grid,
       .gelex-form-grid {
         grid-template-columns: 1fr;
-      }
-
-      .checker-text {
-        padding: 32px 20px;
       }
 
       .snapshot-cols {
@@ -2599,6 +3086,27 @@
         transform: none !important;
         transition: none !important;
       }
+      .domains-showcase-header,
+      .domains-showcase-heading,
+      .domains-showcase-progress,
+      .domains-showcase-visual-wrap,
+      .domains-showcase-ambient,
+      .domains-showcase-badge,
+      .domains-showcase-panel,
+      .domains-showcase-panel [data-stagger-item],
+      .domains-showcase-pill,
+      .domains-showcase-mcard,
+      .domains-showcase-mcard-media img,
+      .domains-showcase-mcard-body > * {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        transition: none !important;
+      }
+      .domains-showcase-panel:not(.is-active) {
+        opacity: 0 !important;
+        visibility: hidden !important;
+      }
     }
   </style>
 </head>
@@ -2680,87 +3188,257 @@
 
         <div class="hero-inner">
           <div class="hero-copy-box">
-            <p class="hero-kicker hero-appear hero-appear--soft" style="--d:0.18s;animation-duration:1.25s">
+            <p class="hero-kicker hero-appear hero-appear--flow-soft" style="--d:0.16s;animation-duration:1.30s">
               Công ty Cổ phần Hệ thống Thông tin SI
             </p>
+            <span class="hero-flow-rule hero-appear hero-appear--rule" style="--d:0.28s;animation-duration:1.55s" aria-hidden="true"></span>
             <h1 class="hero-h1">
-              <span class="hero-line"><span class="hero-line-inner hero-appear hero-appear--mask" style="--d:0.42s;animation-duration:1.45s">Kết nối hệ thống,</span></span>
-              <span class="hero-line"><span class="hero-line-inner hero-appear hero-appear--mask" style="--d:0.72s;animation-duration:1.50s">kết nối <span class="hero-accent-word">giá trị.</span></span></span>
+              <span class="hero-line">
+                <span class="hero-word hero-appear hero-appear--flow" style="--d:0.42s">Kết</span><span class="hero-word hero-appear hero-appear--flow" style="--d:0.52s">nối</span><span class="hero-word hero-appear hero-appear--flow" style="--d:0.62s">hệ</span><span class="hero-word hero-appear hero-appear--flow" style="--d:0.72s">thống,</span>
+              </span>
+              <span class="hero-line">
+                <span class="hero-word hero-appear hero-appear--flow" style="--d:0.84s">kết</span><span class="hero-word hero-appear hero-appear--flow" style="--d:0.94s">nối</span><span class="hero-word hero-accent-word hero-appear hero-appear--flow-accent" style="--d:1.06s">giá trị.</span>
+              </span>
             </h1>
           </div>
         </div>
       </section>
 
-      <!-- Band 2: Lĩnh vực hoạt động (Gelex 4x2 Full-Bleed Square Checkerboard) -->
-      <section class="band-checker" aria-labelledby="home-fields-heading">
-        <h2 class="section-title" id="home-fields-heading" data-aos="fade-up">Lĩnh vực hoạt động</h2>
-        <div class="checker-grid">
-          <article class="checker-text" data-aos="fade-left" data-aos-delay="100">
-            <div>
-              <h3>
+      <!-- Band 2: Lĩnh vực hoạt động (Scroll-Driven Sticky Editorial Showcase) -->
+      <section class="domains-showcase" id="domains-showcase" aria-labelledby="home-fields-heading">
+        <!-- Desktop Sticky Track (>= 1024px) -->
+        <div class="domains-showcase-track" id="domains-showcase-track">
+          <div class="domains-showcase-stage" id="domains-showcase-stage">
+            <div class="domains-showcase-inner">
+              <div class="domains-showcase-header" id="domains-showcase-header">
+                <div>
+                  <h2 class="domains-showcase-heading" id="home-fields-heading">Lĩnh vực hoạt động</h2>
+                </div>
+                <nav class="domains-showcase-progress" aria-label="Tiến trình 4 lĩnh vực hoạt động">
+                  <button type="button" class="domains-showcase-step is-active" data-domain-step="0" aria-current="step">01</button>
+                  <span class="domains-showcase-seg" aria-hidden="true"><span class="domains-showcase-seg-fill" data-domain-seg="0"></span></span>
+                  <button type="button" class="domains-showcase-step" data-domain-step="1">02</button>
+                  <span class="domains-showcase-seg" aria-hidden="true"><span class="domains-showcase-seg-fill" data-domain-seg="1"></span></span>
+                  <button type="button" class="domains-showcase-step" data-domain-step="2">03</button>
+                  <span class="domains-showcase-seg" aria-hidden="true"><span class="domains-showcase-seg-fill" data-domain-seg="2"></span></span>
+                  <button type="button" class="domains-showcase-step" data-domain-step="3">04</button>
+                </nav>
+              </div>
+
+              <div class="domains-showcase-grid">
+                <!-- Left Column: Editorial Panels -->
+                <div class="domains-showcase-editorial">
+                  <article class="domains-showcase-panel is-active" data-domain-panel="0">
+                    <div class="domains-showcase-index" data-stagger-item="1">01 / 04</div>
+                    <h3 class="domains-showcase-title" data-stagger-item="2">Chuyển đổi số</h3>
+                    <p class="domains-showcase-desc" data-stagger-item="3">
+                      Đưa quy trình xử lý giấy tờ lên hệ thống tập trung, đồng bộ dữ liệu giữa các phòng ban và bàn giao phần mềm sát thực tế vận hành.
+                    </p>
+                    <div class="domains-showcase-pills" data-stagger-item="4">
+                      <span class="domains-showcase-pill">Số hóa quy trình</span>
+                      <span class="domains-showcase-pill">Dữ liệu tập trung</span>
+                      <span class="domains-showcase-pill">Phần mềm điều hành</span>
+                      <span class="domains-showcase-pill">Triển khai thực tế</span>
+                    </div>
+                    <a href="#/dich-vu" class="domains-showcase-cta" data-page-link="dich-vu" data-stagger-item="5">
+                      <span>Xem giải pháp chuyển đổi số</span>
+                      <span class="domains-showcase-cta-arrow" aria-hidden="true">↗</span>
+                    </a>
+                  </article>
+
+                  <article class="domains-showcase-panel" data-domain-panel="1" aria-hidden="true">
+                    <div class="domains-showcase-index" data-stagger-item="1">02 / 04</div>
+                    <h3 class="domains-showcase-title" data-stagger-item="2">Tư vấn và phát triển phần mềm</h3>
+                    <p class="domains-showcase-desc" data-stagger-item="3">
+                      Khảo sát, tư vấn, thiết kế và lập trình các giải pháp phần mềm, ứng dụng di động, website và hệ thống quản trị tối ưu cho cơ quan, doanh nghiệp.
+                    </p>
+                    <div class="domains-showcase-pills" data-stagger-item="4">
+                      <span class="domains-showcase-pill">Phát triển phần mềm</span>
+                      <span class="domains-showcase-pill">Ứng dụng di động</span>
+                      <span class="domains-showcase-pill">Hệ thống quản trị</span>
+                      <span class="domains-showcase-pill">Kiểm thử &amp; bảo trì</span>
+                    </div>
+                    <a
+                      href="https://masothue.com/tra-cuu-ma-so-thue-theo-nganh-nghe/lap-trinh-may-vi-tinh-6201"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="domains-showcase-cta"
+                      data-stagger-item="5"
+                    >
+                      <span>Xem mã ngành 6201</span>
+                      <span class="domains-showcase-cta-arrow" aria-hidden="true">↗</span>
+                    </a>
+                  </article>
+
+                  <article class="domains-showcase-panel" data-domain-panel="2" aria-hidden="true">
+                    <div class="domains-showcase-index" data-stagger-item="1">03 / 04</div>
+                    <h3 class="domains-showcase-title" data-stagger-item="2">Trí tuệ nhân tạo (AI)</h3>
+                    <p class="domains-showcase-desc" data-stagger-item="3">
+                      Xây dựng trợ lý ảo tiếng Việt theo nghiệp vụ riêng, hỗ trợ tra cứu văn bản hành chính và tạo giọng đọc phát thanh tự động.
+                    </p>
+                    <div class="domains-showcase-pills" data-stagger-item="4">
+                      <span class="domains-showcase-pill">Trợ lý ảo tiếng Việt</span>
+                      <span class="domains-showcase-pill">Văn bản hành chính</span>
+                      <span class="domains-showcase-pill">Giọng đọc tự động</span>
+                      <span class="domains-showcase-pill">AI nghiệp vụ</span>
+                    </div>
+                    <a href="#/dich-vu" class="domains-showcase-cta" data-page-link="dich-vu" data-stagger-item="5">
+                      <span>Xem giải pháp AI</span>
+                      <span class="domains-showcase-cta-arrow" aria-hidden="true">↗</span>
+                    </a>
+                  </article>
+
+                  <article class="domains-showcase-panel" data-domain-panel="3" aria-hidden="true">
+                    <div class="domains-showcase-index" data-stagger-item="1">04 / 04</div>
+                    <h3 class="domains-showcase-title" data-stagger-item="2">Hệ thống thông tin nguồn</h3>
+                    <p class="domains-showcase-desc" data-stagger-item="3">
+                      Kết nối quản trị nội dung xuyên suốt từ cấp tỉnh đến xã, phường cùng hạ tầng truyền thanh thông minh IP và 4G.
+                    </p>
+                    <div class="domains-showcase-pills" data-stagger-item="4">
+                      <span class="domains-showcase-pill">Quản trị đa cấp</span>
+                      <span class="domains-showcase-pill">Liên thông tỉnh – cơ sở</span>
+                      <span class="domains-showcase-pill">Truyền thanh thông minh</span>
+                      <span class="domains-showcase-pill">Hạ tầng IP/4G</span>
+                    </div>
+                    <a href="#/dich-vu" class="domains-showcase-cta" data-page-link="dich-vu" data-stagger-item="5">
+                      <span>Xem hệ thống thông tin nguồn</span>
+                      <span class="domains-showcase-cta-arrow" aria-hidden="true">↗</span>
+                    </a>
+                  </article>
+                </div>
+
+                <!-- Right Column: Cinematic Curtain Visual Card -->
+                <div class="domains-showcase-visual-wrap" id="domains-showcase-visual-wrap">
+                  <div class="domains-showcase-ambient" id="domains-showcase-ambient" data-tone="0">
+                    <div class="domains-showcase-card">
+                      <div class="domains-showcase-layer" data-domain-layer="0" style="z-index:1;">
+                        <img src="./src/assets/images/trang-chu/chuyen-doi-so.jpg" alt="Kiến trúc chuyển đổi số doanh nghiệp" loading="eager" decoding="async" />
+                      </div>
+                      <div class="domains-showcase-layer" data-domain-layer="1" style="z-index:2;clip-path:inset(100% 0 0 0 round 12px);">
+                        <img src="./src/assets/images/trang-chu/software.avif" alt="Tư vấn và phát triển phần mềm" loading="eager" decoding="async" />
+                      </div>
+                      <div class="domains-showcase-layer" data-domain-layer="2" style="z-index:3;clip-path:inset(100% 0 0 0 round 12px);">
+                        <img src="./src/assets/images/trang-chu/AI-Image.jpg" alt="Trung tâm vận hành trí tuệ nhân tạo" loading="eager" decoding="async" />
+                      </div>
+                      <div class="domains-showcase-layer" data-domain-layer="3" style="z-index:4;clip-path:inset(100% 0 0 0 round 12px);">
+                        <img src="./src/assets/images/trang-chu/thong-tin-nguon.webp" alt="Hệ thống thông tin nguồn và truyền thanh số" loading="eager" decoding="async" />
+                      </div>
+
+                      <div class="domains-showcase-glare" id="domains-showcase-glare" aria-hidden="true"></div>
+
+                      <div class="domains-showcase-badge" id="domains-showcase-badge">
+                        <span class="domains-showcase-badge-icon" id="domains-showcase-badge-icon" aria-hidden="true">
+                          <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="7" y="9" width="12" height="12" rx="1"/>
+                            <rect x="25" y="23" width="12" height="12" rx="1"/>
+                            <path d="M19 15h8v8M25 29h-8v-8"/>
+                          </svg>
+                        </span>
+                        <span id="domains-showcase-badge-text">01 · Chuyển đổi số</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile & Tablet Vertical Editorial Cards (< 1024px) -->
+        <div class="domains-showcase-mobile">
+          <div class="domains-showcase-mobile-head">
+            <h2 class="domains-showcase-heading">Lĩnh vực hoạt động</h2>
+          </div>
+          <div class="domains-showcase-mobile-list">
+            <article class="domains-showcase-mcard" data-domain-mcard>
+              <div class="domains-showcase-mcard-media">
+                <img src="./src/assets/images/trang-chu/chuyen-doi-so.jpg" alt="Kiến trúc chuyển đổi số doanh nghiệp" loading="lazy" decoding="async" />
+                <span class="domains-showcase-mcard-num">01 / 04</span>
+              </div>
+              <div class="domains-showcase-mcard-body">
+                <h3>Chuyển đổi số</h3>
+                <p>Đưa quy trình xử lý giấy tờ lên hệ thống tập trung, đồng bộ dữ liệu giữa các phòng ban và bàn giao phần mềm sát thực tế vận hành.</p>
+                <div class="domains-showcase-pills">
+                  <span class="domains-showcase-pill">Số hóa quy trình</span>
+                  <span class="domains-showcase-pill">Dữ liệu tập trung</span>
+                  <span class="domains-showcase-pill">Phần mềm điều hành</span>
+                  <span class="domains-showcase-pill">Triển khai thực tế</span>
+                </div>
+                <a href="#/dich-vu" class="domains-showcase-cta" data-page-link="dich-vu">
+                  <span>Xem giải pháp chuyển đổi số</span>
+                  <span class="domains-showcase-cta-arrow" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="domains-showcase-mcard" data-domain-mcard>
+              <div class="domains-showcase-mcard-media">
+                <img src="./src/assets/images/trang-chu/software.avif" alt="Tư vấn và phát triển phần mềm" loading="lazy" decoding="async" />
+                <span class="domains-showcase-mcard-num">02 / 04</span>
+              </div>
+              <div class="domains-showcase-mcard-body">
+                <h3>Tư vấn và phát triển phần mềm</h3>
+                <p>Khảo sát, tư vấn, thiết kế và lập trình các giải pháp phần mềm, ứng dụng di động, website và hệ thống quản trị tối ưu cho cơ quan, doanh nghiệp.</p>
+                <div class="domains-showcase-pills">
+                  <span class="domains-showcase-pill">Phát triển phần mềm</span>
+                  <span class="domains-showcase-pill">Ứng dụng di động</span>
+                  <span class="domains-showcase-pill">Hệ thống quản trị</span>
+                  <span class="domains-showcase-pill">Kiểm thử &amp; bảo trì</span>
+                </div>
                 <a
-                  href="https://masothue.com/tra-cuu-ma-so-thue-theo-nganh-nghe/tu-van-may-tinh-va-quan-ly-co-so-ha-tang-may-tinh-6220"
+                  href="https://masothue.com/tra-cuu-ma-so-thue-theo-nganh-nghe/lap-trinh-may-vi-tinh-6201"
                   target="_blank"
                   rel="noopener noreferrer"
+                  class="domains-showcase-cta"
                 >
-                  Tư vấn máy tính và quản lý cơ sở hạ tầng máy tính ↗
+                  <span>Xem mã ngành 6201</span>
+                  <span class="domains-showcase-cta-arrow" aria-hidden="true">↗</span>
                 </a>
-              </h3>
-              <p>Thiết kế kiến trúc mạng, máy chủ, quản trị và vận hành hạ tầng CNTT ổn định cho cơ quan và doanh nghiệp.</p>
-            </div>
-            <svg class="checker-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <rect x="6" y="8" width="32" height="10" rx="2"/>
-              <rect x="6" y="24" width="32" height="10" rx="2"/>
-              <circle cx="12" cy="13" r="1.5" fill="currentColor"/>
-              <circle cx="12" cy="29" r="1.5" fill="currentColor"/>
-            </svg>
-          </article>
-          <div class="checker-photo" data-aos="fade-left" data-aos-delay="100">
-            <img src="./src/assets/images/pillar-infra.webp" alt="Hạ tầng máy chủ và trung tâm dữ liệu" loading="lazy" decoding="async" />
-          </div>
+              </div>
+            </article>
 
-          <article class="checker-text" data-aos="fade-left" data-aos-delay="200">
-            <div>
-              <h3>Trí tuệ nhân tạo (AI)</h3>
-              <p>Phát triển trợ lý ảo AI chuyên ngành tiếng Việt, xử lý văn bản hành chính và giọng đọc phát thanh tự động.</p>
-            </div>
-            <svg class="checker-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <circle cx="22" cy="22" r="7"/>
-              <path d="M22 6v6M22 32v6M6 22h6M32 22h6M10.7 10.7l4.2 4.2M29.1 29.1l4.2 4.2M33.3 10.7l-4.2 4.2M14.9 29.1l-4.2 4.2"/>
-            </svg>
-          </article>
-          <div class="checker-photo" data-aos="fade-left" data-aos-delay="200">
-            <img src="./src/assets/images/pillar-ai.webp" alt="Trung tâm vận hành trí tuệ nhân tạo" loading="lazy" decoding="async" />
-          </div>
+            <article class="domains-showcase-mcard" data-domain-mcard>
+              <div class="domains-showcase-mcard-media">
+                <img src="./src/assets/images/trang-chu/AI-Image.jpg" alt="Trung tâm vận hành trí tuệ nhân tạo" loading="lazy" decoding="async" />
+                <span class="domains-showcase-mcard-num">03 / 04</span>
+              </div>
+              <div class="domains-showcase-mcard-body">
+                <h3>Trí tuệ nhân tạo (AI)</h3>
+                <p>Xây dựng trợ lý ảo tiếng Việt theo nghiệp vụ riêng, hỗ trợ tra cứu văn bản hành chính và tạo giọng đọc phát thanh tự động.</p>
+                <div class="domains-showcase-pills">
+                  <span class="domains-showcase-pill">Trợ lý ảo tiếng Việt</span>
+                  <span class="domains-showcase-pill">Văn bản hành chính</span>
+                  <span class="domains-showcase-pill">Giọng đọc tự động</span>
+                  <span class="domains-showcase-pill">AI nghiệp vụ</span>
+                </div>
+                <a href="#/dich-vu" class="domains-showcase-cta" data-page-link="dich-vu">
+                  <span>Xem giải pháp AI</span>
+                  <span class="domains-showcase-cta-arrow" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
 
-          <div class="checker-photo" data-aos="fade-right" data-aos-delay="300">
-            <img src="./src/assets/images/pillar-dx.webp" alt="Kiến trúc chuyển đổi số doanh nghiệp" loading="lazy" decoding="async" />
+            <article class="domains-showcase-mcard" data-domain-mcard>
+              <div class="domains-showcase-mcard-media">
+                <img src="./src/assets/images/trang-chu/thong-tin-nguon.webp" alt="Hệ thống thông tin nguồn và truyền thanh số" loading="lazy" decoding="async" />
+                <span class="domains-showcase-mcard-num">04 / 04</span>
+              </div>
+              <div class="domains-showcase-mcard-body">
+                <h3>Hệ thống thông tin nguồn</h3>
+                <p>Kết nối quản trị nội dung xuyên suốt từ cấp tỉnh đến xã, phường cùng hạ tầng truyền thanh thông minh IP và 4G.</p>
+                <div class="domains-showcase-pills">
+                  <span class="domains-showcase-pill">Quản trị đa cấp</span>
+                  <span class="domains-showcase-pill">Liên thông tỉnh – cơ sở</span>
+                  <span class="domains-showcase-pill">Truyền thanh thông minh</span>
+                  <span class="domains-showcase-pill">Hạ tầng IP/4G</span>
+                </div>
+                <a href="#/dich-vu" class="domains-showcase-cta" data-page-link="dich-vu">
+                  <span>Xem hệ thống thông tin nguồn</span>
+                  <span class="domains-showcase-cta-arrow" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
           </div>
-          <article class="checker-text" data-aos="fade-right" data-aos-delay="300">
-            <div>
-              <h3>Chuyển đổi số</h3>
-              <p>Số hóa quy trình nghiệp vụ, đồng bộ dữ liệu tập trung và cung cấp phần mềm điều hành phù hợp thực tiễn đơn vị.</p>
-            </div>
-            <svg class="checker-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <rect x="7" y="9" width="12" height="12" rx="1"/>
-              <rect x="25" y="23" width="12" height="12" rx="1"/>
-              <path d="M19 15h8v8M25 29h-8v-8"/>
-            </svg>
-          </article>
-
-          <div class="checker-photo" data-aos="fade-right" data-aos-delay="400">
-            <img src="./src/assets/images/pillar-broadcast.webp" alt="Hệ thống thông tin nguồn và truyền thanh số" loading="lazy" decoding="async" />
-          </div>
-          <article class="checker-text" data-aos="fade-right" data-aos-delay="400">
-            <div>
-              <h3>Hệ thống thông tin nguồn</h3>
-              <p>Kết nối quản trị nội dung đa cấp từ tỉnh đến cơ sở cùng hạ tầng truyền thanh thông minh thế hệ mới IP/4G.</p>
-            </div>
-            <svg class="checker-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <circle cx="22" cy="24" r="3"/>
-              <path d="M15 17a10 10 0 0 1 14 0M10 12a17 17 0 0 1 24 0M22 27v11"/>
-            </svg>
-          </article>
         </div>
       </section>
 
@@ -2782,7 +3460,7 @@
               </li>
               <li class="spec-row">
                 <b>Ngành nghề chính</b>
-                <span>Mã 6220 · Hạ tầng máy tính</span>
+                <span>Mã 6201 · Phát triển phần mềm</span>
               </li>
               <li class="spec-row">
                 <b>Địa bàn trụ sở</b>
@@ -2833,15 +3511,15 @@
 
       <!-- Band 5: Định hướng phát triển (Gelex Full-Bleed Vision Parallax Carousel) -->
       <section class="band-vision" id="band-vision" tabindex="0" aria-roledescription="carousel" aria-label="Định hướng phát triển">
-        <img src="./src/assets/images/banner-vision.webp" alt="Không gian kiến trúc kính hiện đại" class="band-vision-bg" id="band-vision-bg" loading="lazy" decoding="async" />
+        <img src="./src/assets/images/trang-chu/anh-o-duoi.jpg" alt="Định hướng phát triển Công ty Cổ phần Hệ thống Thông tin SI" class="band-vision-bg" id="band-vision-bg" loading="lazy" decoding="async" />
         <button type="button" class="vision-nav-btn prev" id="vision-prev" aria-label="Nội dung trước">
           <svg width="24" height="58" viewBox="0 0 24 58" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20 4L4 29l16 25"/></svg>
         </button>
         <div class="vision-inner" data-aos="fade-up" data-aos-delay="100">
           <div class="vision-slide-body" id="vision-slide-body">
-            <h2 id="vision-slide-title">Hạ tầng tin cậy</h2>
+            <h2 id="vision-slide-title">Giải pháp phần mềm bền vững</h2>
             <p class="vision-text" id="vision-slide-desc">
-              Mỗi hệ thống máy tính, nền tảng thông tin nguồn và trợ lý ảo AI được xây dựng bám sát quy trình nghiệp vụ, bảo đảm an toàn dữ liệu và vận hành ổn định lâu dài.
+              Mỗi nền tảng quản trị, hệ thống thông tin nguồn và trợ lý ảo AI được thiết kế sát quy trình nghiệp vụ, bảo đảm an toàn dữ liệu và vận hành ổn định lâu dài.
             </p>
           </div>
           <div class="slider-indicators vision-dots" id="vision-dots" role="tablist" aria-label="Chọn nội dung định hướng"></div>
@@ -2875,24 +3553,24 @@
         <div>
           <h2>Về chúng tôi</h2>
           <p style="color:var(--text-secondary);">
-            Công ty Cổ phần Hệ thống Thông tin SI chuyên tư vấn hạ tầng máy tính, ứng dụng trí tuệ nhân tạo, chuyển đổi số và triển khai hệ thống thông tin nguồn tại tỉnh Gia Lai và trên toàn quốc.
+            Công ty Cổ phần Hệ thống Thông tin SI chuyên tư vấn và phát triển phần mềm, ứng dụng trí tuệ nhân tạo, chuyển đổi số và triển khai hệ thống thông tin nguồn tại tỉnh Gia Lai và trên toàn quốc.
           </p>
         </div>
         <div class="milestone-grid">
           <article class="milestone-card" data-aos="fade-up" data-aos-delay="100">
             <div class="milestone-year">01</div>
-            <h3>Tư vấn máy tính và quản lý hạ tầng</h3>
-            <p>Khảo sát, thiết kế kiến trúc máy chủ, mạng nội bộ và quản trị vận hành hạ tầng CNTT theo mã ngành 6220.</p>
+            <h3>Chuyển đổi số</h3>
+            <p>Xây dựng phần mềm điều hành, chuẩn hóa dữ liệu tập trung và liên thông quy trình giữa các đơn vị.</p>
           </article>
           <article class="milestone-card" data-aos="fade-up" data-aos-delay="200">
             <div class="milestone-year">02</div>
-            <h3>Trí tuệ nhân tạo (AI)</h3>
-            <p>Phát triển trợ lý ảo AI hỗ trợ tra cứu văn bản hành chính và công nghệ tổng hợp giọng đọc tiếng Việt.</p>
+            <h3>Tư vấn và phát triển phần mềm</h3>
+            <p>Khảo sát, tư vấn, thiết kế và lập trình các giải pháp phần mềm, ứng dụng di động, website và hệ thống quản trị theo mã ngành 6201.</p>
           </article>
           <article class="milestone-card" data-aos="fade-up" data-aos-delay="300">
             <div class="milestone-year">03</div>
-            <h3>Chuyển đổi số</h3>
-            <p>Xây dựng phần mềm điều hành, chuẩn hóa dữ liệu tập trung và liên thông quy trình giữa các đơn vị.</p>
+            <h3>Trí tuệ nhân tạo (AI)</h3>
+            <p>Phát triển trợ lý ảo AI hỗ trợ tra cứu văn bản hành chính và công nghệ tổng hợp giọng đọc tiếng Việt.</p>
           </article>
           <article class="milestone-card" data-aos="fade-up" data-aos-delay="400">
             <div class="milestone-year">04</div>
@@ -2905,24 +3583,24 @@
       <!-- Gelex 50/50 Vision & Mission Split -->
       <section class="vision-mission-split" id="about-vm">
         <article class="vm-panel" data-aos="fade-left" data-aos-delay="100">
-          <img src="./src/assets/images/pillar-dx.webp" alt="Tầm nhìn công nghệ SI" loading="lazy" decoding="async" />
+          <img src="./src/assets/images/gioi-thieu/tam-nhin.jpg" alt="Tầm nhìn công nghệ SI" loading="lazy" decoding="async" />
           <div class="vm-panel-inner">
             <h2>Tầm nhìn</h2>
-            <p>Trở thành đối tác công nghệ tin cậy trong tư vấn hạ tầng CNTT, chuyển đổi số và triển khai các nền tảng trí tuệ nhân tạo ứng dụng thực chất cho cơ quan, đơn vị và doanh nghiệp.</p>
+            <p>Trở thành đối tác công nghệ tin cậy trong tư vấn và phát triển phần mềm, chuyển đổi số và triển khai các nền tảng trí tuệ nhân tạo ứng dụng thực chất cho cơ quan, đơn vị và doanh nghiệp.</p>
           </div>
         </article>
         <article class="vm-panel" data-aos="fade-right" data-aos-delay="200">
-          <img src="./src/assets/images/pillar-infra.webp" alt="Sứ mệnh kết nối hệ thống" loading="lazy" decoding="async" />
+          <img src="./src/assets/images/gioi-thieu/su-menh.jpg" alt="Sứ mệnh kết nối hệ thống" loading="lazy" decoding="async" />
           <div class="vm-panel-inner">
             <h2>Sứ mệnh</h2>
-            <p>Kết nối đồng bộ hạ tầng máy tính, dữ liệu nguồn và các công cụ AI hiện đại nhằm nâng cao hiệu quả quản trị, truyền thông cơ sở và phục vụ người dân.</p>
+            <p>Kết nối đồng bộ phần mềm quản trị, dữ liệu nguồn và các công cụ AI hiện đại nhằm nâng cao hiệu quả quản trị, truyền thông cơ sở và phục vụ người dân.</p>
           </div>
         </article>
       </section>
 
       <!-- Gelex Core Values Parallax Banner Slider -->
       <section class="band-vision" id="about-values" tabindex="0" aria-roledescription="carousel" aria-label="Giá trị cốt lõi">
-        <img src="./src/assets/images/banner-vision.webp" alt="Giá trị cốt lõi SI" class="band-vision-bg" id="values-banner-bg" loading="lazy" decoding="async" />
+        <img src="./src/assets/images/gioi-thieu/gia-tri-cot-loi.jpg" alt="Giá trị cốt lõi SI" class="band-vision-bg" id="values-banner-bg" loading="lazy" decoding="async" />
         <button type="button" class="vision-nav-btn prev" id="values-prev" aria-label="Giá trị trước">
           <svg width="24" height="58" viewBox="0 0 24 58" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20 4L4 29l16 25"/></svg>
         </button>
@@ -2931,7 +3609,7 @@
           <div class="vision-slide-body" id="values-slide-body">
             <h2 id="values-slide-title">Tin cậy</h2>
             <p class="vision-text" id="values-slide-desc">
-              Đặt tính ổn định của hạ tầng và an toàn dữ liệu của đơn vị làm tiêu chuẩn xuyên suốt mọi dự án.
+              Đặt tính ổn định của hệ thống phần mềm và an toàn dữ liệu của đơn vị làm tiêu chuẩn xuyên suốt mọi dự án.
             </p>
           </div>
           <div class="slider-indicators vision-dots" id="values-dots" role="tablist" aria-label="Chọn giá trị cốt lõi"></div>
@@ -2953,8 +3631,8 @@
             <li class="spec-row">
               <b>Ngành nghề đăng ký</b>
               <span>
-                <a href="https://masothue.com/tra-cuu-ma-so-thue-theo-nganh-nghe/tu-van-may-tinh-va-quan-ly-co-so-ha-tang-may-tinh-6220" target="_blank" rel="noopener noreferrer" style="color:var(--brand-text);">
-                  Tư vấn máy tính và quản lý cơ sở hạ tầng máy tính (6220) ↗
+                <a href="https://masothue.com/tra-cuu-ma-so-thue-theo-nganh-nghe/lap-trinh-may-vi-tinh-6201" target="_blank" rel="noopener noreferrer" style="color:var(--brand-text);">
+                  Tư vấn và phát triển phần mềm (6201) ↗
                 </a>
               </span>
             </li>
@@ -2968,7 +3646,7 @@
          ============================================================ -->
     <div class="page-view" data-page-view="dich-vu">
       <section class="inner-hero">
-        <img src="./src/assets/images/banner-vision.webp" alt="Dịch vụ và sản phẩm công nghệ SI" />
+        <img src="./src/assets/images/dich-vu/banner-dich-vu.webp" alt="Dịch vụ và sản phẩm công nghệ SI" />
         <div class="inner-hero-content">
           <h1>Dịch vụ và Sản phẩm</h1>
         </div>
@@ -2980,7 +3658,7 @@
           <div class="zigzag-text">
             <h3>Giải pháp Chuyển đổi số &amp; Ứng dụng Trí tuệ nhân tạo (AI)</h3>
             <p>
-              Khảo sát hiện trạng hạ tầng máy tính, xây dựng kiến trúc số đồng bộ và tích hợp các mô-đun AI hỗ trợ phân tích dữ liệu, tự động hóa quy trình nghiệp vụ cho doanh nghiệp và cơ quan.
+              Khảo sát nhu cầu nghiệp vụ, xây dựng giải pháp phần mềm đồng bộ và tích hợp các mô-đun AI hỗ trợ phân tích dữ liệu, tự động hóa quy trình nghiệp vụ cho doanh nghiệp và cơ quan.
             </p>
             <button
               type="button"
@@ -2994,7 +3672,7 @@
             </button>
           </div>
           <div class="zigzag-photo">
-            <img src="./src/assets/images/pillar-ai.webp" alt="Giải pháp Chuyển đổi số và Trí tuệ nhân tạo" loading="lazy" decoding="async" />
+            <img src="./src/assets/images/dich-vu/chuyen-doi-so-ai.webp" alt="Giải pháp Chuyển đổi số và Trí tuệ nhân tạo" loading="lazy" decoding="async" />
           </div>
         </article>
 
@@ -3017,7 +3695,7 @@
             </button>
           </div>
           <div class="zigzag-photo">
-            <img src="./src/assets/images/pillar-dx.webp" alt="Hệ thống thông tin nguồn" loading="lazy" decoding="async" />
+            <img src="./src/assets/images/dich-vu/he-thong-thong-tin-nguon.webp" alt="Hệ thống thông tin nguồn" loading="lazy" decoding="async" />
           </div>
         </article>
 
@@ -3040,7 +3718,7 @@
             </button>
           </div>
           <div class="zigzag-photo">
-            <img src="./src/assets/images/pillar-broadcast.webp" alt="Giải pháp Truyền thanh thông minh thế hệ mới" loading="lazy" decoding="async" />
+            <img src="./src/assets/images/dich-vu/truyen-thanh-thong-minh.webp" alt="Giải pháp Truyền thanh thông minh thế hệ mới" loading="lazy" decoding="async" />
           </div>
         </article>
 
@@ -3063,7 +3741,7 @@
             </button>
           </div>
           <div class="zigzag-photo">
-            <img src="./src/assets/images/pillar-infra.webp" alt="Triển khai trợ lý ảo AI tại tỉnh Gia Lai" loading="lazy" decoding="async" />
+            <img src="./src/assets/images/dich-vu/tro-ly-ao-ai-gia-lai.webp" alt="Triển khai trợ lý ảo AI tại tỉnh Gia Lai" loading="lazy" decoding="async" />
           </div>
         </article>
       </section>
@@ -3213,7 +3891,7 @@
         </p>
         <div class="article-body">
           <p>
-            Thông tin được tiếp nhận tại trang Liên hệ gồm Họ tên, Số điện thoại, Email và Nhu cầu chỉ được sử dụng cho mục đích trao đổi kỹ thuật, khảo sát hạ tầng máy tính và đề xuất phương án triển khai theo đúng yêu cầu của Quý đơn vị.
+            Thông tin được tiếp nhận tại trang Liên hệ gồm Họ tên, Số điện thoại, Email và Nhu cầu chỉ được sử dụng cho mục đích trao đổi kỹ thuật, tư vấn giải pháp phần mềm và đề xuất phương án triển khai theo đúng yêu cầu của Quý đơn vị.
           </p>
           <p>
             SI không chuyển giao, mua bán hoặc tiết lộ thông tin liên hệ của khách hàng cho bên thứ ba khi chưa có sự đồng ý bằng văn bản. Mọi yêu cầu cập nhật hoặc xóa thông tin vui lòng liên hệ trực tiếp số điện thoại 0347 775 677 hoặc tại địa chỉ 44 Phan Bá Vành, Phường Quy Nhơn Đông, Tỉnh Gia Lai, Việt Nam.
@@ -3265,7 +3943,7 @@
           <div class="si-wf__cta-copy">
             <h2 class="si-wf__cta-title">Kết nối hệ thống, sẵn sàng chuyển đổi số cùng SI</h2>
             <p class="si-wf__cta-desc">
-              Tư vấn máy tính, quản lý cơ sở hạ tầng CNTT, hệ thống thông tin nguồn, truyền thanh thông minh và trợ lý ảo AI tại tỉnh Gia Lai.
+              Tư vấn và phát triển phần mềm, chuyển đổi số, hệ thống thông tin nguồn, truyền thanh thông minh và trợ lý ảo AI tại tỉnh Gia Lai.
             </p>
           </div>
 
@@ -3299,11 +3977,11 @@
               <h3 class="si-wf__brand-name">Công ty Cổ phần Hệ thống Thông tin SI</h3>
             </div>
             <p class="si-wf__brand-desc">
-              Đơn vị tư vấn máy tính, quản lý cơ sở hạ tầng CNTT, triển khai hệ thống thông tin nguồn, truyền thanh thông minh và trợ lý ảo AI.
+              Đơn vị tư vấn và phát triển phần mềm, chuyển đổi số, triển khai hệ thống thông tin nguồn, truyền thanh thông minh và trợ lý ảo AI.
             </p>
             <div class="si-wf__tax-info">
               <strong>Mã số thuế:</strong> 4101699487<br />
-              <strong>Ngành nghề:</strong> Tư vấn máy tính &amp; quản lý hạ tầng (6220)
+              <strong>Ngành nghề:</strong> Tư vấn &amp; phát triển phần mềm (6201)
             </div>
           </div>
 
@@ -3321,7 +3999,7 @@
           <nav class="si-wf__col--3 si-wf__reveal" aria-label="Giải pháp và pháp lý">
             <h3 class="si-wf__col-heading">Giải pháp</h3>
             <ul class="si-wf__nav-list">
-              <li><a href="#/dich-vu" class="si-wf__nav-link" data-page-link="dich-vu">Tư vấn hạ tầng máy tính</a></li>
+              <li><a href="#/dich-vu" class="si-wf__nav-link" data-page-link="dich-vu">Tư vấn và phát triển phần mềm</a></li>
               <li><a href="#/dich-vu" class="si-wf__nav-link" data-page-link="dich-vu">Hệ thống thông tin nguồn</a></li>
               <li><a href="#/dich-vu" class="si-wf__nav-link" data-page-link="dich-vu">Truyền thanh thông minh AI</a></li>
               <li><a href="#/dich-vu" class="si-wf__nav-link" data-page-link="dich-vu">Trợ lý ảo tỉnh Gia Lai</a></li>
@@ -3422,7 +4100,7 @@
   <div class="robot-greeting" id="robot-greeting" role="status" aria-live="polite" aria-hidden="true">
     <span class="robot-greeting-tag">Đại diện số SI</span>
     <p class="robot-greeting-text">
-      Công ty Cổ phần Hệ thống Thông tin SI — Kết nối hệ thống, kết nối giá trị. Sẵn sàng hỗ trợ tư vấn hạ tầng, AI và hệ thống thông tin nguồn.
+      Công ty Cổ phần Hệ thống Thông tin SI — Kết nối hệ thống, kết nối giá trị. Sẵn sàng hỗ trợ tư vấn phần mềm, chuyển đổi số, AI và hệ thống thông tin nguồn.
     </p>
     <a href="#/lien-he" class="btn-roll" id="robot-greeting-cta" data-page-link="lien-he" style="width:100%;">
       <span class="btn-roll-mask">
@@ -3434,31 +4112,15 @@
 
   <script type="module">
     /* ============================================================
-       CẤU HÌNH HERO CANVAS (MẠNG LƯỚI NÚT + ĐƯỜNG KẺ CHẠY MINTLIFY)
+       CẤU HÌNH HERO CANVAS (DÒNG CHẢY DẢI SỢI — NHẸ GPU, 60FPS)
        ============================================================ */
     const HERO_NET_CONFIG = {
-      // 1. Mạng lưới nút kết nối đồng bộ theo dòng chảy
-      desktopNodes: 56,        // Số lượng nút trên màn hình rộng (>= 700px)
-      mobileNodes: 26,         // Số lượng nút khi chiều rộng < 700px
-      streamNodeRatio: 0.48,   // Tỷ lệ nút trôi bám dọc theo dải dòng chảy
-      mobileBreakpoint: 700,   // Ngưỡng chiều rộng chuyển sang chế độ mobile (px)
-      minRadius: 1.4,          // Bán kính chấm tròn nhỏ nhất (px)
-      maxRadius: 2.8,          // Bán kính chấm tròn lớn nhất (px)
-      maxSpeed: 0.14,          // Tốc độ di chuyển tối đa mỗi trục (±0.14 px/frame)
-      linkDistance: 135,       // Khoảng cách tối đa để nối 2 nút (px)
-      maxLinkAlpha: 0.46,      // Độ trong suốt tối đa của đường nối nút
-      pointerRadius: 190,      // Bán kính nối dây tới con trỏ chuột/chạm (px)
-      maxPointerAlpha: 0.72,   // Độ mờ tối đa của đường nối tới con trỏ
-
-      // 2. Dòng chảy dải sợi điêu khắc bao quanh vùng chữ Hero
       ribbonStrands: 21,       // Số sợi đường cong song song tạo dải dòng chảy
-      ribbonSamples: 36,       // Độ mịn chia đoạn theo chiều dài sợi
-      ribbonRevealMs: 2600,    // Thời gian vẽ mở đầu chậm, rõ đồng nhịp với animation chữ (ms)
+      ribbonSamples: 32,       // Độ mịn chia đoạn theo chiều dài sợi
+      ribbonRevealMs: 2600,    // Thời gian vẽ mở đầu đồng nhịp với animation chữ (ms)
       ribbonSpeed: 0.24,       // Tốc độ uốn lượn chậm rãi, tự nhiên của dải sợi
       pulseCount: 5,           // Số xung sáng chạy dọc theo các sợi cùng lúc
       pulseLength: 0.11,       // Chiều dài tương đối của mỗi vệt sáng
-
-      // 3. Hiệu năng
       maxDpr: 1.5,             // Giới hạn devicePixelRatio tối đa
     };
 
@@ -3502,41 +4164,24 @@
     };
 
     /* ============================================================
-       2. HERO CANVAS: MINTLIFY RUNNING LINES + INTERACTIVE NODE NETWORK
+       2. HERO CANVAS: SCULPTED DUAL-BLUE FLOWING RIBBON (NO NODE LINKS)
        ============================================================ */
     const heroSection = document.getElementById('hero-dashboard');
     const heroCanvas = document.getElementById('hero-network-canvas');
     const heroCtx = heroCanvas.getContext('2d');
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    let paletteState = readCanvasPalette();
     let heroW = 0;
     let heroH = 0;
-    let heroDocLeft = 0;
-    let heroDocTop = 0;
-    let heroNodes = [];
     let heroRafId = 0;
     let ribbonStartMs = performance.now();
-    const pointerState = { x: 0, y: 0, active: false };
 
     let isHomeRoute = true;
     let isHeroInViewport = true;
     let isTabVisible = !document.hidden;
 
-    const LINK_BUCKET_COUNT = 5;
-    const PTR_BUCKET_COUNT = 4;
-    const linkBuckets = Array.from({ length: LINK_BUCKET_COUNT }, () => []);
-    const linkBucketCounts = new Int32Array(LINK_BUCKET_COUNT);
-    const ptrBuckets = Array.from({ length: PTR_BUCKET_COUNT }, () => []);
-    const ptrBucketCounts = new Int32Array(PTR_BUCKET_COUNT);
-
     let strandGradients = [];
     let strandWidths = [];
-    let linkBucketStyles = [];
-    let ptrBucketStyles = [];
-    let nodeFillStyle = '';
-    let nodeStreamFillStyle = '';
-    let nodeHaloStyle = '';
 
     const RIBBON_SAMPLES = HERO_NET_CONFIG.ribbonSamples;
     const ribbonT = new Float32Array(RIBBON_SAMPLES + 1);
@@ -3560,23 +4205,6 @@
     const _pulseB = { x: 0, y: 0 };
 
     const rebuildHeroRenderCaches = () => {
-      const { primary, accent } = paletteState;
-      nodeStreamFillStyle = `rgba(${primary.r}, ${primary.g}, ${primary.b}, 0.94)`;
-      nodeFillStyle = `rgba(${accent.r}, ${accent.g}, ${accent.b}, 0.68)`;
-      nodeHaloStyle = `rgba(${primary.r}, ${primary.g}, ${primary.b}, 0.16)`;
-
-      linkBucketStyles = new Array(LINK_BUCKET_COUNT);
-      for (let b = 0; b < LINK_BUCKET_COUNT; b++) {
-        const a = (((b + 0.5) / LINK_BUCKET_COUNT) * HERO_NET_CONFIG.maxLinkAlpha).toFixed(3);
-        linkBucketStyles[b] = `rgba(${primary.r}, ${primary.g}, ${primary.b}, ${a})`;
-      }
-
-      ptrBucketStyles = new Array(PTR_BUCKET_COUNT);
-      for (let b = 0; b < PTR_BUCKET_COUNT; b++) {
-        const a = (((b + 0.5) / PTR_BUCKET_COUNT) * HERO_NET_CONFIG.maxPointerAlpha).toFixed(3);
-        ptrBucketStyles[b] = `rgba(${accent.r}, ${accent.g}, ${accent.b}, ${a})`;
-      }
-
       const strands = HERO_NET_CONFIG.ribbonStrands;
       strandGradients = new Array(strands);
       strandWidths = new Float32Array(strands);
@@ -3601,58 +4229,6 @@
           grad.addColorStop(0.84, `rgba(${r}, ${g}, ${b}, ${(peakAlpha * 0.92).toFixed(3)})`);
           grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
           strandGradients[s] = grad;
-        }
-      }
-    };
-
-    const randomSpeed = () => {
-      const s = (Math.random() * 2 - 1) * HERO_NET_CONFIG.maxSpeed;
-      return Math.abs(s) < 0.04 ? (s < 0 ? -0.05 : 0.05) : s;
-    };
-
-    const createHeroNode = (w, h, onStream) => {
-      if (onStream) {
-        const strandIdx = Math.floor(Math.random() * HERO_NET_CONFIG.ribbonStrands);
-        const t = Math.random();
-        return {
-          onStream: true,
-          strandIdx,
-          t,
-          tSpeed: 0.00018 + Math.random() * 0.00026,
-          jitterX: (Math.random() - 0.5) * 44,
-          jitterY: (Math.random() - 0.5) * 44,
-          x: w * 0.5,
-          y: h * 0.5,
-          vx: 0,
-          vy: 0,
-          r: lerp(HERO_NET_CONFIG.minRadius + 0.3, HERO_NET_CONFIG.maxRadius, Math.random()),
-        };
-      }
-      return {
-        onStream: false,
-        x: Math.random() * w,
-        y: Math.random() * h,
-        vx: randomSpeed(),
-        vy: randomSpeed(),
-        r: lerp(HERO_NET_CONFIG.minRadius, HERO_NET_CONFIG.maxRadius - 0.3, Math.random()),
-      };
-    };
-
-    const syncNodeCount = (w, h) => {
-      const target = w < HERO_NET_CONFIG.mobileBreakpoint
-        ? HERO_NET_CONFIG.mobileNodes
-        : HERO_NET_CONFIG.desktopNodes;
-      heroCanvas.dataset.nodeCount = String(target);
-      const streamTarget = Math.round(target * HERO_NET_CONFIG.streamNodeRatio);
-
-      if (heroNodes.length > target) heroNodes.length = target;
-      while (heroNodes.length < target) {
-        heroNodes.push(createHeroNode(w, h, heroNodes.length < streamTarget));
-      }
-      for (let i = 0; i < heroNodes.length; i++) {
-        if (!heroNodes[i].onStream) {
-          heroNodes[i].x = clamp(heroNodes[i].x, 0, w);
-          heroNodes[i].y = clamp(heroNodes[i].y, 0, h);
         }
       }
     };
@@ -3764,164 +4340,334 @@
       ctx.restore();
     };
 
+    // True 3D Volumetric Floating Particles (3D Shaded Orbs + DoF Bokeh + Back/Front Ribbon Depth)
+    const PARTICLE_3D_CFG = {
+      desktopCount: 160,
+      mobileCount: 72,
+      fov: 520,
+      zMin: -110,
+      zMax: 420,
+      splitZ: 40,
+    };
+
+    const createParticleSprite = (r, g, b, isBokeh) => {
+      const size = 64;
+      const half = size * 0.5;
+      const c = document.createElement('canvas');
+      c.width = size;
+      c.height = size;
+      const gCtx = c.getContext('2d');
+      if (isBokeh) {
+        const grad = gCtx.createRadialGradient(half, half, 0, half, half, half);
+        grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0.34)`);
+        grad.addColorStop(0.45, `rgba(${r}, ${g}, ${b}, 0.20)`);
+        grad.addColorStop(0.78, `rgba(${r}, ${g}, ${b}, 0.08)`);
+        grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+        gCtx.fillStyle = grad;
+        gCtx.fillRect(0, 0, size, size);
+      } else {
+        // Soft outer aura
+        const aura = gCtx.createRadialGradient(half, half, half * 0.2, half, half, half);
+        aura.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0.22)`);
+        aura.addColorStop(0.6, `rgba(${r}, ${g}, ${b}, 0.08)`);
+        aura.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+        gCtx.fillStyle = aura;
+        gCtx.fillRect(0, 0, size, size);
+
+        // 3D shaded orb with gentle specular highlight
+        const orbR = half * 0.42;
+        const sphere = gCtx.createRadialGradient(
+          half - orbR * 0.32,
+          half - orbR * 0.32,
+          orbR * 0.08,
+          half,
+          half,
+          orbR
+        );
+        sphere.addColorStop(0, `rgba(${Math.min(255, r + 120)}, ${Math.min(255, g + 90)}, 255, 0.78)`);
+        sphere.addColorStop(0.48, `rgba(${r}, ${g}, ${b}, 0.72)`);
+        sphere.addColorStop(1, `rgba(${Math.round(r * 0.65)}, ${Math.round(g * 0.72)}, ${Math.round(b * 0.88)}, 0.62)`);
+        gCtx.fillStyle = sphere;
+        gCtx.beginPath();
+        gCtx.arc(half, half, orbR, 0, Math.PI * 2);
+        gCtx.fill();
+      }
+      return c;
+    };
+
+    const PARTICLE_PALETTE = [
+      [1, 178, 253],   // SI Electric Cyan (#01B2FD)
+      [24, 146, 240],  // Soft Tech Azure
+      [16, 108, 206],  // Soft SI Blue
+      [108, 216, 255], // Airy Sky Cyan
+    ];
+    const SHARP_SPRITES = PARTICLE_PALETTE.map(([r, g, b]) => createParticleSprite(r, g, b, false));
+    const BOKEH_SPRITES = PARTICLE_PALETTE.map(([r, g, b]) => createParticleSprite(r, g, b, true));
+
+    const heroCopyBoxEl = heroSection.querySelector('.hero-copy-box');
+
+    let particles3D = [];
+    let camTargetX = 0;
+    let camTargetY = 0;
+    let camX = 0;
+    let camY = 0;
+    let heroRectLeft = 0;
+    let heroRectTop = 0;
+
+    // Sylva-style distance-based 3D cursor particle trail (zero-GC ring buffer)
+    const SPRAY_N = 480;
+    const SPRAY_LIFE = 1.6; // seconds
+    const sprayOriginX = new Float32Array(SPRAY_N);
+    const sprayOriginY = new Float32Array(SPRAY_N);
+    const sprayOriginZ = new Float32Array(SPRAY_N);
+    const sprayVelX = new Float32Array(SPRAY_N);
+    const sprayVelY = new Float32Array(SPRAY_N);
+    const sprayVelZ = new Float32Array(SPRAY_N);
+    const sprayBirth = new Float32Array(SPRAY_N);
+    const spraySize = new Float32Array(SPRAY_N);
+    const sprayPhase = new Float32Array(SPRAY_N);
+    const sprayColor = new Uint8Array(SPRAY_N);
+    sprayBirth.fill(-999);
+
+    let sprayHead = 0;
+    let sprayIdle = 0;
+    let sprayTimeSec = 0;
+    let ptrLive = false;
+    let ptrAtX = 0;
+    let ptrAtY = 0;
+    let ptrLastX = 99999;
+    let ptrLastY = 99999;
+
+    const spawnCursorGrain = (x, y, boost = 1) => {
+      const i = sprayHead;
+      sprayHead = (sprayHead + 1) % SPRAY_N;
+      sprayOriginX[i] = x + (Math.random() * 2 - 1) * 14 * boost;
+      sprayOriginY[i] = y + (Math.random() * 2 - 1) * 14 * boost;
+      sprayOriginZ[i] = (Math.random() * 2 - 1) * 75;
+      sprayVelX[i] = (Math.random() * 2 - 1) * 42 * boost;
+      sprayVelY[i] = -(4 + Math.random() * 58 + 20 * (boost - 1)) * boost;
+      sprayVelZ[i] = (Math.random() * 2 - 1) * 38 * boost;
+      sprayBirth[i] = sprayTimeSec;
+      spraySize[i] = (5.5 + Math.random() * 3.2) * (0.9 + 0.1 * boost);
+      sprayPhase[i] = Math.random();
+      const r = Math.random();
+      sprayColor[i] = r < 0.48 ? 0 : (r < 0.74 ? 1 : (r < 0.90 ? 2 : 3));
+    };
+
+    const emitCursorSpray = (dtSec) => {
+      if (reducedMotionQuery.matches) return;
+      if (!ptrLive) {
+        ptrLastX = 99999;
+        return;
+      }
+      if (ptrLastX > 90000) {
+        ptrLastX = ptrAtX;
+        ptrLastY = ptrAtY;
+        return;
+      }
+      const dx = ptrAtX - ptrLastX;
+      const dy = ptrAtY - ptrLastY;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      const count = Math.min(14, Math.floor(dist / 7));
+      for (let k = 1; k <= count; k++) {
+        const f = k / count;
+        spawnCursorGrain(ptrLastX + dx * f, ptrLastY + dy * f, 1);
+      }
+      if (count > 0) {
+        ptrLastX = ptrAtX;
+        ptrLastY = ptrAtY;
+        sprayIdle = 0;
+      } else {
+        sprayIdle += dtSec;
+        if (sprayIdle > 0.055) {
+          spawnCursorGrain(ptrAtX, ptrAtY, 1);
+          sprayIdle = 0;
+        }
+      }
+    };
+
+    const drawCursorSpray = (ctx) => {
+      if (reducedMotionQuery.matches) return;
+      const fov = PARTICLE_3D_CFG.fov;
+      ctx.save();
+      for (let i = 0; i < SPRAY_N; i++) {
+        const age = sprayTimeSec - sprayBirth[i];
+        if (age < 0 || age > SPRAY_LIFE) continue;
+
+        const u = age / SPRAY_LIFE;
+        const drag = 1 - 0.34 * u;
+        const px = sprayOriginX[i] + sprayVelX[i] * age * drag + Math.sin(sprayPhase[i] * 6.28318 + age * 2.6) * 22 * u;
+        const py = sprayOriginY[i] + sprayVelY[i] * age * drag - 46 * age;
+        const pz = sprayOriginZ[i] + sprayVelZ[i] * age * drag;
+
+        const depthDenom = fov + pz;
+        if (depthDenom <= 40) continue;
+        const proj = fov / depthDenom;
+
+        const alpha = smoothstep01(0, 0.09, u) * (1 - smoothstep01(0.40, 1.0, u)) * 0.58;
+        if (alpha <= 0.015) continue;
+
+        const size = spraySize[i] * proj * (0.55 + 0.45 * (1 - u));
+        if (px < -size || px > heroW + size || py < -size || py > heroH + size) continue;
+
+        const isBokeh = pz < -30;
+        const sprite = isBokeh ? BOKEH_SPRITES[sprayColor[i]] : SHARP_SPRITES[sprayColor[i]];
+        const drawSz = isBokeh ? size * 1.12 : size;
+
+        ctx.globalAlpha = alpha;
+        ctx.drawImage(sprite, px - drawSz * 0.5, py - drawSz * 0.5, drawSz, drawSz);
+      }
+      ctx.restore();
+    };
+
+    const create3DParticle = (spreadZ = true) => {
+      const colorIdx = Math.random() < 0.45 ? 0 : (Math.random() < 0.72 ? 1 : (Math.random() < 0.88 ? 2 : 3));
+      const z = spreadZ
+        ? lerp(PARTICLE_3D_CFG.zMin, PARTICLE_3D_CFG.zMax, Math.random())
+        : PARTICLE_3D_CFG.zMax;
+      return {
+        // Normalized 3D space around center: x in [-0.78..0.78], y in [-0.72..0.72]
+        x: (Math.random() - 0.5) * 1.56,
+        y: (Math.random() - 0.5) * 1.44,
+        z,
+        vx: 0.00018 + Math.random() * 0.00038,   // Gentle drift toward top-right along flow
+        vy: -(0.00024 + Math.random() * 0.00046),
+        vz: -(0.18 + Math.random() * 0.42),      // Soft forward float toward camera
+        baseSize: 6.8 + Math.random() * 3.4,
+        phase: Math.random() * Math.PI * 2,
+        freq: 0.65 + Math.random() * 1.15,
+        amp: 0.006 + Math.random() * 0.014,
+        colorIdx,
+        revealAt: Math.random() * 0.82,
+      };
+    };
+
+    const sync3DParticles = () => {
+      const target = heroW < 700 ? PARTICLE_3D_CFG.mobileCount : PARTICLE_3D_CFG.desktopCount;
+      if (particles3D.length > target) particles3D.length = target;
+      while (particles3D.length < target) particles3D.push(create3DParticle(true));
+    };
+
+    const smoothstep01 = (e0, e1, v) => {
+      const u = clamp((v - e0) / (e1 - e0), 0, 1);
+      return u * u * (3 - 2 * u);
+    };
+
+    const update3DParticles = (stepScale) => {
+      const dtSec = clamp(stepScale * 0.016667, 0.004, 0.05);
+      sprayTimeSec += dtSec;
+
+      const camEase = 1 - Math.pow(1 - 0.08, stepScale);
+      camX += (camTargetX - camX) * camEase;
+      camY += (camTargetY - camY) * camEase;
+
+      if (heroCopyBoxEl && !reducedMotionQuery.matches) {
+        const tx = (camX * 0.09).toFixed(2);
+        const ty = (camY * 0.09).toFixed(2);
+        heroCopyBoxEl.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+      }
+
+      emitCursorSpray(dtSec);
+
+      for (let i = 0; i < particles3D.length; i++) {
+        const p = particles3D[i];
+        p.x += p.vx * stepScale;
+        p.y += p.vy * stepScale;
+        p.z += p.vz * stepScale;
+
+        if (p.x > 0.82) p.x = -0.82;
+        if (p.y < -0.78) p.y = 0.78;
+        if (p.z < PARTICLE_3D_CFG.zMin) {
+          p.z = PARTICLE_3D_CFG.zMax;
+          p.x = (Math.random() - 0.5) * 1.56;
+          p.y = (Math.random() - 0.5) * 1.44;
+        }
+      }
+    };
+
+    const draw3DParticlePass = (ctx, elapsedSec, revealProgress, pass) => {
+      const fov = PARTICLE_3D_CFG.fov;
+      const splitZ = PARTICLE_3D_CFG.splitZ;
+      const cx = heroW * 0.5;
+      const cy = heroH * 0.5;
+      const isBack = pass === 'back';
+
+      ctx.save();
+      for (let i = 0; i < particles3D.length; i++) {
+        const p = particles3D[i];
+        if (isBack ? p.z < splitZ : p.z >= splitZ) continue;
+
+        const appear = smoothstep01(p.revealAt, p.revealAt + 0.18, revealProgress);
+        if (appear <= 0.01) continue;
+
+        const depthDenom = fov + p.z;
+        if (depthDenom <= 40) continue;
+        const proj = fov / depthDenom;
+
+        // Organic 3D helical curl + camera depth parallax
+        const curlX = Math.sin(elapsedSec * p.freq + p.phase) * p.amp;
+        const curlY = Math.cos(elapsedSec * p.freq * 0.85 + p.phase * 1.3) * p.amp;
+        const sx = cx + (p.x + curlX) * heroW * proj - camX * proj;
+        const sy = cy + (p.y + curlY) * heroH * proj - camY * proj;
+
+        const drawSize = p.baseSize * proj * (0.72 + 0.28 * appear);
+        if (sx < -drawSize || sx > heroW + drawSize || sy < -drawSize || sy > heroH + drawSize) continue;
+
+        // Smooth edge fade near zMin and zMax so particles never pop abruptly
+        const nearFade = smoothstep01(PARTICLE_3D_CFG.zMin, PARTICLE_3D_CFG.zMin + 65, p.z);
+        const farFade = 1 - smoothstep01(PARTICLE_3D_CFG.zMax - 90, PARTICLE_3D_CFG.zMax, p.z);
+        const twinkle = 0.78 + 0.22 * Math.sin(elapsedSec * 2.2 + p.phase);
+        const depthAlpha = lerp(0.80, 0.48, clamp((p.z - PARTICLE_3D_CFG.zMin) / (PARTICLE_3D_CFG.zMax - PARTICLE_3D_CFG.zMin), 0, 1));
+        const alpha = depthAlpha * nearFade * farFade * twinkle * appear;
+        if (alpha <= 0.015) continue;
+
+        const isBokeh = p.z < -35;
+        const sprite = isBokeh ? BOKEH_SPRITES[p.colorIdx] : SHARP_SPRITES[p.colorIdx];
+        const finalSize = isBokeh ? drawSize * 1.15 : drawSize;
+
+        ctx.globalAlpha = alpha;
+        ctx.drawImage(sprite, sx - finalSize * 0.5, sy - finalSize * 0.5, finalSize, finalSize);
+      }
+      ctx.restore();
+    };
+
+    heroSection.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' || reducedMotionQuery.matches) return;
+      const nx = (e.clientX / (window.innerWidth || 1)) - 0.5;
+      const ny = (e.clientY / (window.innerHeight || 1)) - 0.5;
+      camTargetX = nx * 52;
+      camTargetY = ny * 34;
+      ptrAtX = e.clientX - (heroRectLeft - window.scrollX);
+      ptrAtY = e.clientY - (heroRectTop - window.scrollY);
+      ptrLive = true;
+    }, { passive: true });
+    heroSection.addEventListener('pointerdown', (e) => {
+      if (reducedMotionQuery.matches) return;
+      const bx = e.clientX - (heroRectLeft - window.scrollX);
+      const by = e.clientY - (heroRectTop - window.scrollY);
+      for (let k = 0; k < 34; k++) spawnCursorGrain(bx, by, 2.2);
+    }, { passive: true });
+    heroSection.addEventListener('pointerleave', () => {
+      camTargetX = 0;
+      camTargetY = 0;
+      ptrLive = false;
+    });
+
     const drawHeroFrame = (nowMs, advanceMotion, stepScale = 1) => {
       if (heroW <= 0 || heroH <= 0) return;
 
-      const linkDist = HERO_NET_CONFIG.linkDistance;
-      const linkDistSq = linkDist * linkDist;
-      const ptrRad = HERO_NET_CONFIG.pointerRadius;
-      const ptrRadSq = ptrRad * ptrRad;
-
       heroCtx.clearRect(0, 0, heroW, heroH);
 
-      // Layer 1: Sculpted SI dual-blue diagonal stream
       const elapsedSec = advanceMotion ? ((nowMs - ribbonStartMs) / 1000) * HERO_NET_CONFIG.ribbonSpeed : 0;
       const revealProgress = advanceMotion
         ? easeOutCubic(Math.min((nowMs - ribbonStartMs) / HERO_NET_CONFIG.ribbonRevealMs, 1))
         : 1;
+      if (advanceMotion) update3DParticles(stepScale);
+
+      draw3DParticlePass(heroCtx, elapsedSec, revealProgress, 'back');
       drawMintlifyRibbon(heroCtx, elapsedSec, revealProgress);
-
-      // Layer 2: Unified node network (stream-coupled nodes + ambient nodes)
-      const count = heroNodes.length;
-      const strands = HERO_NET_CONFIG.ribbonStrands;
-      for (let i = 0; i < count; i++) {
-        const n = heroNodes[i];
-        if (n.onStream) {
-          if (advanceMotion) {
-            n.t += n.tSpeed * stepScale;
-            if (n.t > 1) n.t -= 1;
-          }
-          sampleRibbonPoint(n.strandIdx, strands, n.t, elapsedSec, heroW, heroH, _ribbonPt);
-          n.x = _ribbonPt.x + n.jitterX;
-          n.y = _ribbonPt.y + n.jitterY;
-        } else if (advanceMotion) {
-          n.x += n.vx * stepScale;
-          n.y += n.vy * stepScale;
-
-          if (n.x <= 0) { n.x = 0; n.vx = Math.abs(n.vx); }
-          else if (n.x >= heroW) { n.x = heroW; n.vx = -Math.abs(n.vx); }
-
-          if (n.y <= 0) { n.y = 0; n.vy = Math.abs(n.vy); }
-          else if (n.y >= heroH) { n.y = heroH; n.vy = -Math.abs(n.vy); }
-        }
-      }
-
-      linkBucketCounts.fill(0);
-      for (let i = 0; i < count; i++) {
-        const a = heroNodes[i];
-        for (let j = i + 1; j < count; j++) {
-          const b = heroNodes[j];
-          const dx = a.x - b.x;
-          const dy = a.y - b.y;
-          const dSq = dx * dx + dy * dy;
-          if (dSq < linkDistSq) {
-            const bIdx = Math.min(LINK_BUCKET_COUNT - 1, Math.floor((1 - Math.sqrt(dSq) / linkDist) * LINK_BUCKET_COUNT));
-            const arr = linkBuckets[bIdx];
-            const pos = linkBucketCounts[bIdx];
-            arr[pos] = a.x;
-            arr[pos + 1] = a.y;
-            arr[pos + 2] = b.x;
-            arr[pos + 3] = b.y;
-            linkBucketCounts[bIdx] = pos + 4;
-          }
-        }
-      }
-
-      const netFade = advanceMotion ? clamp((revealProgress - 0.10) / 0.90, 0, 1) : 1;
-      heroCtx.save();
-      heroCtx.globalAlpha = netFade;
-
-      heroCtx.lineWidth = 1.05;
-      for (let b = 0; b < LINK_BUCKET_COUNT; b++) {
-        const len = linkBucketCounts[b];
-        if (!len) continue;
-        const arr = linkBuckets[b];
-        heroCtx.strokeStyle = linkBucketStyles[b];
-        heroCtx.beginPath();
-        for (let k = 0; k < len; k += 4) {
-          heroCtx.moveTo(arr[k], arr[k + 1]);
-          heroCtx.lineTo(arr[k + 2], arr[k + 3]);
-        }
-        heroCtx.stroke();
-      }
-
-      if (pointerState.active) {
-        ptrBucketCounts.fill(0);
-        const px = pointerState.x;
-        const py = pointerState.y;
-        for (let i = 0; i < count; i++) {
-          const n = heroNodes[i];
-          const dx = n.x - px;
-          const dy = n.y - py;
-          const dSq = dx * dx + dy * dy;
-          if (dSq < ptrRadSq) {
-            const bIdx = Math.min(PTR_BUCKET_COUNT - 1, Math.floor((1 - Math.sqrt(dSq) / ptrRad) * PTR_BUCKET_COUNT));
-            const arr = ptrBuckets[bIdx];
-            const pos = ptrBucketCounts[bIdx];
-            arr[pos] = n.x;
-            arr[pos + 1] = n.y;
-            arr[pos + 2] = px;
-            arr[pos + 3] = py;
-            ptrBucketCounts[bIdx] = pos + 4;
-          }
-        }
-
-        heroCtx.lineWidth = 1.35;
-        for (let b = 0; b < PTR_BUCKET_COUNT; b++) {
-          const len = ptrBucketCounts[b];
-          if (!len) continue;
-          const arr = ptrBuckets[b];
-          heroCtx.strokeStyle = ptrBucketStyles[b];
-          heroCtx.beginPath();
-          for (let k = 0; k < len; k += 4) {
-            heroCtx.moveTo(arr[k], arr[k + 1]);
-            heroCtx.lineTo(arr[k + 2], arr[k + 3]);
-          }
-          heroCtx.stroke();
-        }
-
-        // Delicate royal-blue reticle ring unified with stream spine
-        const { accent } = paletteState;
-        heroCtx.strokeStyle = `rgba(${accent.r}, ${accent.g}, ${accent.b}, 0.34)`;
-        heroCtx.lineWidth = 1.1;
-        heroCtx.beginPath();
-        heroCtx.arc(px, py, 11, 0, Math.PI * 2);
-        heroCtx.stroke();
-      }
-
-      // Soft node halos
-      heroCtx.fillStyle = nodeHaloStyle;
-      heroCtx.beginPath();
-      for (let i = 0; i < count; i++) {
-        const n = heroNodes[i];
-        const hr = n.r * 2.2;
-        heroCtx.moveTo(n.x + hr, n.y);
-        heroCtx.arc(n.x, n.y, hr, 0, Math.PI * 2);
-      }
-      heroCtx.fill();
-
-      // Stream-coupled cyan nodes
-      heroCtx.fillStyle = nodeStreamFillStyle;
-      heroCtx.beginPath();
-      for (let i = 0; i < count; i++) {
-        const n = heroNodes[i];
-        if (!n.onStream) continue;
-        heroCtx.moveTo(n.x + n.r, n.y);
-        heroCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-      }
-      heroCtx.fill();
-
-      // Ambient royal-blue nodes
-      heroCtx.fillStyle = nodeFillStyle;
-      heroCtx.beginPath();
-      for (let i = 0; i < count; i++) {
-        const n = heroNodes[i];
-        if (n.onStream) continue;
-        heroCtx.moveTo(n.x + n.r, n.y);
-        heroCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-      }
-      heroCtx.fill();
-      heroCtx.restore();
+      draw3DParticlePass(heroCtx, elapsedSec, revealProgress, 'front');
+      drawCursorSpray(heroCtx);
     };
 
     const resizeHeroCanvas = () => {
@@ -3929,8 +4675,8 @@
       if (rect.width <= 0 || rect.height <= 0) return;
       heroW = Math.round(rect.width);
       heroH = Math.round(rect.height);
-      heroDocLeft = rect.left + window.scrollX;
-      heroDocTop = rect.top + window.scrollY;
+      heroRectLeft = rect.left + window.scrollX;
+      heroRectTop = rect.top + window.scrollY;
       const dpr = Math.min(window.devicePixelRatio || 1, HERO_NET_CONFIG.maxDpr);
 
       heroCanvas.width = Math.round(heroW * dpr);
@@ -3938,7 +4684,7 @@
       heroCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       rebuildHeroRenderCaches();
-      syncNodeCount(heroW, heroH);
+      sync3DParticles();
       if (reducedMotionQuery.matches) {
         drawHeroFrame(performance.now(), false);
       }
@@ -3988,41 +4734,13 @@
       }
     };
 
-    const updatePointerFromClient = (clientX, clientY) => {
-      pointerState.x = clientX - (heroDocLeft - window.scrollX);
-      pointerState.y = clientY - (heroDocTop - window.scrollY);
-      pointerState.active =
-        pointerState.x >= 0 &&
-        pointerState.x <= heroW &&
-        pointerState.y >= 0 &&
-        pointerState.y <= heroH;
-      if (reducedMotionQuery.matches) drawHeroFrame(performance.now(), false);
-    };
-
-    const clearPointer = () => {
-      pointerState.active = false;
-      if (reducedMotionQuery.matches) drawHeroFrame(performance.now(), false);
-    };
-
-    heroSection.addEventListener('pointermove', (e) => updatePointerFromClient(e.clientX, e.clientY), { passive: true });
-    heroSection.addEventListener('pointerleave', clearPointer);
-    heroSection.addEventListener('pointercancel', clearPointer);
-    heroSection.addEventListener('touchstart', (e) => {
-      if (e.touches[0]) updatePointerFromClient(e.touches[0].clientX, e.touches[0].clientY);
-    }, { passive: true });
-    heroSection.addEventListener('touchmove', (e) => {
-      if (e.touches[0]) updatePointerFromClient(e.touches[0].clientX, e.touches[0].clientY);
-    }, { passive: true });
-    heroSection.addEventListener('touchend', clearPointer);
-    heroSection.addEventListener('touchcancel', clearPointer);
-
     if (typeof IntersectionObserver === 'function') {
       const heroObserver = new IntersectionObserver((entries) => {
         const entry = entries[0];
         if (!entry) return;
         isHeroInViewport = entry.isIntersecting;
         syncHeroLoopState();
-      }, { threshold: 0, rootMargin: '80px 0px' });
+      }, { threshold: 0, rootMargin: '0px' });
       heroObserver.observe(heroSection);
     }
 
@@ -4087,7 +4805,7 @@
         cat: 'ai',
         catLabel: 'Trợ lý ảo & AI',
         date: '15/03/2026',
-        img: './src/assets/images/hoinghi.avif',
+        img: './src/assets/images/tin-tuc/hoinghi.avif',
         sourceLabel: 'Báo Gia Lai',
         sourceUrl: 'https://baogialai.com.vn/hon-120-hoc-vien-duoc-tap-huan-su-dung-nen-tang-tro-ly-ao-post333727.html',
         title: 'Triển khai trợ lý ảo AI hỗ trợ nghiệp vụ cho các cơ quan, đơn vị tỉnh Gia Lai',
@@ -4103,7 +4821,7 @@
         cat: 'truyen-thanh',
         catLabel: 'Truyền thanh thông minh',
         date: '04/03/2026',
-        img: './src/assets/images/pillar-broadcast.webp',
+        img: './src/assets/images/tin-tuc/AI-trong-truyen-thanh.png',
         title: 'Ứng dụng AI vào giải pháp Truyền thanh thông minh thế hệ mới',
         summary: 'Chuyển đổi văn bản sang giọng đọc AI tự nhiên, lập lịch phát thanh tự động và giám sát cụm loa trực tuyến trên hạ tầng IP/4G.',
         paragraphs: [
@@ -4117,7 +4835,7 @@
         cat: 'thong-tin-nguon',
         catLabel: 'Hệ thống thông tin nguồn',
         date: '19/02/2026',
-        img: './src/assets/images/pillar-dx.webp',
+        img: './src/assets/images/tin-tuc/chuan-hoa-thong-tin.jpg',
         title: 'Chuẩn hóa Hệ thống thông tin nguồn kết nối xuyên suốt từ tỉnh đến cơ sở',
         summary: 'Xây dựng trục quản trị nội dung tuyên truyền tập trung, lưu trữ số hóa và chia sẻ dữ liệu thông suốt giữa các đơn vị.',
         paragraphs: [
@@ -4126,24 +4844,24 @@
         ],
       },
       {
-        id: 'ha-tang-may-tinh-chuyen-doi-so',
+        id: 'phan-mem-ai-tu-dong-hoa-nghiep-vu',
         cat: 'ai',
-        catLabel: 'Chuyển đổi số & Hạ tầng',
-        date: '02/02/2026',
-        img: './src/assets/images/pillar-infra.webp',
-        title: 'Tư vấn quản lý cơ sở hạ tầng máy tính làm nền tảng cho chuyển đổi số bền vững',
-        summary: 'Chuẩn hóa hạ tầng máy chủ, mạng nội bộ và quy trình vận hành giúp doanh nghiệp và cơ quan triển khai AI an toàn, ổn định.',
+        catLabel: 'Phần mềm & AI',
+        date: '10/03/2026',
+        img: './src/assets/images/trang-chu/AI-Image.jpg',
+        title: 'Triển khai phần mềm sử dụng AI cho các cơ quan trong tự động hóa quy trình nghiệp vụ',
+        summary: 'Ứng dụng trí tuệ nhân tạo vào phần mềm điều hành giúp cơ quan tự động phân loại văn bản, tổng hợp dữ liệu và rút ngắn thời gian xử lý công việc hàng ngày.',
         paragraphs: [
-          'Chuyển đổi số và ứng dụng Trí tuệ nhân tạo chỉ phát huy tối đa hiệu quả khi được xây dựng trên nền tảng hạ tầng máy tính ổn định và có quy trình quản trị bài bản.',
-          'Đội ngũ kỹ sư SI đồng hành từ khâu khảo sát, tư vấn cấu hình thiết bị, chuẩn hóa mạng nội bộ đến giám sát và bảo trì định kỳ cho các đơn vị tại Quy Nhơn Đông, tỉnh Gia Lai.',
+          'Công ty Cổ phần Hệ thống Thông tin SI triển khai các giải pháp phần mềm tích hợp trí tuệ nhân tạo (AI) hỗ trợ các cơ quan, đơn vị tự động hóa quy trình tiếp nhận, phân loại hồ sơ, đối chiếu số liệu và lập báo cáo định kỳ.',
+          'Hệ thống được thiết kế sát với quy trình nghiệp vụ thực tế, cho phép kết nối dữ liệu giữa các phòng ban, giảm thao tác thủ công lặp lại nhưng vẫn bảo đảm kiểm soát quyền truy cập và an toàn thông tin nội bộ.',
         ],
       },
     ];
 
     const VISION_SLIDES = [
       {
-        title: 'Hạ tầng tin cậy',
-        desc: 'Mỗi hệ thống máy tính, nền tảng thông tin nguồn và trợ lý ảo AI được xây dựng bám sát quy trình nghiệp vụ, bảo đảm an toàn dữ liệu và vận hành ổn định lâu dài.',
+        title: 'Giải pháp phần mềm bền vững',
+        desc: 'Mỗi nền tảng quản trị, hệ thống thông tin nguồn và trợ lý ảo AI được thiết kế sát quy trình nghiệp vụ, bảo đảm an toàn dữ liệu và vận hành ổn định lâu dài.',
       },
       {
         title: 'Ứng dụng AI thực chất',
@@ -4151,7 +4869,7 @@
       },
       {
         title: 'Đồng hành triển khai',
-        desc: 'Đội ngũ kỹ sư SI hỗ trợ từ khâu tư vấn kiến trúc, cài đặt vận hành đến đào tạo chuyển giao và bảo trì liên tục.',
+        desc: 'Đội ngũ kỹ sư SI hỗ trợ từ khâu tư vấn kiến trúc, phát triển phần mềm đến đào tạo chuyển giao và bảo trì liên tục.',
       },
     ];
 
@@ -4311,7 +5029,7 @@
     const CORE_VALUES_SLIDES = [
       {
         title: 'Tin cậy',
-        desc: 'Đặt tính ổn định của hạ tầng và an toàn dữ liệu của đơn vị làm tiêu chuẩn xuyên suốt mọi dự án.',
+        desc: 'Đặt tính ổn định của hệ thống phần mềm và an toàn dữ liệu của đơn vị làm tiêu chuẩn xuyên suốt mọi dự án.',
       },
       {
         title: 'Đồng bộ',
@@ -5805,6 +6523,282 @@
       });
     }
     }
+
+    /* ============================================================
+       9. SCROLL-DRIVEN STICKY 4-DOMAIN EDITORIAL SHOWCASE
+       ============================================================ */
+    (() => {
+      const trackEl = document.getElementById('domains-showcase-track');
+      const stageEl = document.getElementById('domains-showcase-stage');
+      const ambientEl = document.getElementById('domains-showcase-ambient');
+      const glareEl = document.getElementById('domains-showcase-glare');
+      const badgeIconEl = document.getElementById('domains-showcase-badge-icon');
+      const badgeTextEl = document.getElementById('domains-showcase-badge-text');
+      if (!trackEl || !stageEl || !ambientEl) return;
+
+      const stepBtns = Array.from(trackEl.querySelectorAll('[data-domain-step]'));
+      const segFills = Array.from(trackEl.querySelectorAll('[data-domain-seg]'));
+      const panels = Array.from(trackEl.querySelectorAll('[data-domain-panel]'));
+      const layers = Array.from(trackEl.querySelectorAll('[data-domain-layer]'));
+      const layerImgs = layers.map((el) => el.querySelector('img'));
+      const mobileCards = Array.from(document.querySelectorAll('[data-domain-mcard]'));
+
+      const BADGE_META = [
+        {
+          label: '01 · Chuyển đổi số',
+          svg: '<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="9" width="12" height="12" rx="1"/><rect x="25" y="23" width="12" height="12" rx="1"/><path d="M19 15h8v8M25 29h-8v-8"/></svg>',
+        },
+        {
+          label: '02 · Phát triển phần mềm',
+          svg: '<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 14l-8 8 8 8M28 14l8 8-8 8M24 10l-4 24"/></svg>',
+        },
+        {
+          label: '03 · Trí tuệ nhân tạo (AI)',
+          svg: '<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2"><circle cx="22" cy="22" r="7"/><path d="M22 6v6M22 32v6M6 22h6M32 22h6M10.7 10.7l4.2 4.2M29.1 29.1l4.2 4.2M33.3 10.7l-4.2 4.2M14.9 29.1l-4.2 4.2"/></svg>',
+        },
+        {
+          label: '04 · Hệ thống thông tin nguồn',
+          svg: '<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2"><circle cx="22" cy="24" r="3"/><path d="M15 17a10 10 0 0 1 14 0M10 12a17 17 0 0 1 24 0M22 27v11"/></svg>',
+        },
+      ];
+
+      const DAMPING = 0.1;
+      const EPSILON = 0.0005;
+      const desktopQuery = window.matchMedia('(min-width: 1024px)');
+      const smoothstep = (e0, e1, x) => {
+        const t = clamp((x - e0) / (e1 - e0), 0, 1);
+        return t * t * (3 - 2 * t);
+      };
+
+      let targetProgress = 0;
+      let currentProgress = 0;
+      let hasEntered = false;
+      let activeIdx = 0;
+      let initialized = false;
+      let rafId = 0;
+
+      // Subtle 3D pointer tilt state
+      let targetRx = 0;
+      let targetRy = 0;
+      let currRx = 0;
+      let currRy = 0;
+
+      const setActivePanel = (nextIdx) => {
+        if (nextIdx === activeIdx) return;
+        const prevIdx = activeIdx;
+        activeIdx = nextIdx;
+
+        panels.forEach((p, idx) => {
+          p.classList.remove('is-exiting');
+          if (idx === nextIdx) {
+            p.classList.add('is-active');
+            p.setAttribute('aria-hidden', 'false');
+          } else {
+            p.classList.remove('is-active');
+            p.setAttribute('aria-hidden', 'true');
+            if (idx === prevIdx) p.classList.add('is-exiting');
+          }
+        });
+
+        stepBtns.forEach((btn, idx) => {
+          btn.classList.toggle('is-active', idx === nextIdx);
+          btn.classList.toggle('is-passed', idx < nextIdx);
+          if (idx === nextIdx) btn.setAttribute('aria-current', 'step');
+          else btn.removeAttribute('aria-current');
+        });
+
+        ambientEl.dataset.tone = String(nextIdx);
+        if (badgeIconEl && badgeTextEl && BADGE_META[nextIdx]) {
+          badgeIconEl.innerHTML = BADGE_META[nextIdx].svg;
+          badgeTextEl.textContent = BADGE_META[nextIdx].label;
+        }
+      };
+
+      const triggerStageEntrance = () => {
+        if (hasEntered) return;
+        hasEntered = true;
+        stageEl.classList.add('is-entered');
+        window.setTimeout(() => stageEl.classList.add('is-settled'), 1250);
+      };
+
+      const computeScrollTargets = () => {
+        const rect = trackEl.getBoundingClientRect();
+        const vh = window.innerHeight || 1;
+        const scrollable = Math.max(1, rect.height - vh);
+        targetProgress = clamp(-rect.top / scrollable, 0, 1);
+        if (!hasEntered && rect.top < vh * 0.86) {
+          triggerStageEntrance();
+        }
+      };
+
+      const applyVisualState = () => {
+        const rm = reducedMotionQuery.matches;
+
+        // 1. Continuous progress segments (0 -> 3)
+        const stageFloat = currentProgress * 3;
+        for (let s = 0; s < segFills.length; s++) {
+          const segProgress = clamp(stageFloat - s, 0, 1);
+          segFills[s].style.transform = `scaleX(${segProgress.toFixed(4)})`;
+        }
+
+        // 2. Hysteresis active index for left editorial swap (prevents boundary flicker)
+        let desiredIdx = activeIdx;
+        if (stageFloat > activeIdx + 0.56 && activeIdx < 3) {
+          desiredIdx = Math.min(3, Math.round(stageFloat));
+        } else if (stageFloat < activeIdx - 0.56 && activeIdx > 0) {
+          desiredIdx = Math.max(0, Math.round(stageFloat));
+        } else if (Math.abs(stageFloat - activeIdx) > 1.1) {
+          desiredIdx = clamp(Math.round(stageFloat), 0, 3);
+        }
+        setActivePanel(desiredIdx);
+
+        // 3. Cinematic curtain clip-path reveal + depth recede + subtle vertical parallax
+        for (let i = 0; i < layers.length; i++) {
+          const layer = layers[i];
+          const img = layerImgs[i];
+          if (rm) {
+            const visible = i <= desiredIdx;
+            layer.style.clipPath = visible ? 'inset(0% 0 0 0 round 12px)' : 'inset(100% 0 0 0 round 12px)';
+            if (img) {
+              img.style.transform = 'scale(1)';
+              img.style.filter = 'brightness(1)';
+            }
+            continue;
+          }
+
+          if (i === 0) {
+            layer.style.clipPath = 'inset(0% 0 0 0 round 12px)';
+            const outT = smoothstep(0.08, 0.92, clamp(stageFloat, 0, 1));
+            const driftY = (-outT * 8).toFixed(2);
+            if (img) {
+              img.style.transform = `translate3d(0, ${driftY}px, 0) scale(${lerp(1.0, 0.96, outT).toFixed(4)})`;
+              img.style.filter = `brightness(${lerp(1, 0.88, outT).toFixed(4)})`;
+            }
+          } else {
+            const inT = smoothstep(0.08, 0.92, clamp(stageFloat - (i - 1), 0, 1));
+            const outT = i < layers.length - 1
+              ? smoothstep(0.08, 0.92, clamp(stageFloat - i, 0, 1))
+              : 0;
+            const topInset = ((1 - inT) * 100).toFixed(3);
+            layer.style.clipPath = `inset(${topInset}% 0 0 0 round 12px)`;
+            if (img) {
+              const scaleVal = lerp(1.05, 1.0, inT) - outT * 0.04;
+              const driftY = (lerp(10, 0, inT) - outT * 8).toFixed(2);
+              const brightVal = lerp(1.0, 0.88, outT);
+              img.style.transform = `translate3d(0, ${driftY}px, 0) scale(${scaleVal.toFixed(4)})`;
+              img.style.filter = `brightness(${brightVal.toFixed(4)})`;
+            }
+          }
+        }
+
+        // 4. Subtle 3D tilt on ambient card
+        if (!rm) {
+          ambientEl.style.transform = `rotateX(${currRx.toFixed(3)}deg) rotateY(${currRy.toFixed(3)}deg)`;
+        } else {
+          ambientEl.style.transform = 'none';
+        }
+      };
+
+      const tick = () => {
+        rafId = 0;
+        if (!desktopQuery.matches || document.body.dataset.page !== 'home') return;
+
+        computeScrollTargets();
+        const rm = reducedMotionQuery.matches;
+        if (!initialized || rm) {
+          currentProgress = targetProgress;
+          currRx = 0;
+          currRy = 0;
+          if (rm) triggerStageEntrance();
+          initialized = true;
+        } else {
+          currentProgress += (targetProgress - currentProgress) * DAMPING;
+          currRx += (targetRx - currRx) * 0.12;
+          currRy += (targetRy - currRy) * 0.12;
+        }
+
+        const progDone = Math.abs(targetProgress - currentProgress) < EPSILON;
+        const tiltDone = Math.abs(targetRx - currRx) < 0.01 && Math.abs(targetRy - currRy) < 0.01;
+        if (progDone) currentProgress = targetProgress;
+        if (tiltDone) { currRx = targetRx; currRy = targetRy; }
+
+        applyVisualState();
+
+        if (!rm && (!progDone || !tiltDone)) {
+          rafId = requestAnimationFrame(tick);
+        }
+      };
+
+      const scheduleTick = () => {
+        if (!desktopQuery.matches || document.body.dataset.page !== 'home') return;
+        if (!rafId) rafId = requestAnimationFrame(tick);
+      };
+
+      // Clickable 01-04 progress steps -> smooth scroll to exact stage
+      stepBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.domainStep || 0);
+          const rect = trackEl.getBoundingClientRect();
+          const trackTop = rect.top + window.scrollY;
+          const scrollable = Math.max(1, rect.height - window.innerHeight);
+          const targetY = trackTop + (idx / 3) * scrollable;
+          window.scrollTo({
+            top: targetY,
+            behavior: reducedMotionQuery.matches ? 'auto' : 'smooth',
+          });
+        });
+      });
+
+      // Micro-parallax 3D tilt on visual card hover (desktop pointer only)
+      ambientEl.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse' || reducedMotionQuery.matches || !desktopQuery.matches) return;
+        const r = ambientEl.getBoundingClientRect();
+        const nx = clamp((e.clientX - r.left) / r.width, 0, 1);
+        const ny = clamp((e.clientY - r.top) / r.height, 0, 1);
+        targetRy = (nx - 0.5) * 4;   // ±2deg
+        targetRx = (0.5 - ny) * 4;   // ±2deg
+        if (glareEl) {
+          glareEl.style.setProperty('--gx', `${(nx * 100).toFixed(1)}%`);
+          glareEl.style.setProperty('--gy', `${(ny * 100).toFixed(1)}%`);
+        }
+        ambientEl.classList.add('is-tilting');
+        scheduleTick();
+      }, { passive: true });
+
+      ambientEl.addEventListener('pointerleave', () => {
+        targetRx = 0;
+        targetRy = 0;
+        ambientEl.classList.remove('is-tilting');
+        scheduleTick();
+      });
+
+      // Mobile vertical cards reveal via IntersectionObserver
+      if (mobileCards.length && typeof IntersectionObserver === 'function') {
+        const mIo = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              mIo.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
+        mobileCards.forEach((card) => mIo.observe(card));
+      } else {
+        mobileCards.forEach((card) => card.classList.add('is-visible'));
+      }
+
+      window.addEventListener('scroll', scheduleTick, { passive: true });
+      window.addEventListener('resize', debounce(() => {
+        initialized = false;
+        scheduleTick();
+      }, 120));
+      window.addEventListener('hashchange', () => {
+        initialized = false;
+        scheduleTick();
+      });
+
+      scheduleTick();
+    })();
   </script>
 </body>
 </html>
