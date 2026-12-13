@@ -4,6 +4,8 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
+const rootDir = import.meta.dirname;
+
 export default defineConfig(() => {
   return {
     plugins: [
@@ -13,7 +15,7 @@ export default defineConfig(() => {
           server.middlewares.use((req, res, next) => {
             const urlPath = (req.url || '/').split('?')[0];
             if (urlPath === '/' || urlPath === '/index.html') {
-              const htmlPath = path.resolve(__dirname, 'index.html');
+              const htmlPath = path.resolve(rootDir, 'index.html');
               const html = fs.readFileSync(htmlPath, 'utf-8');
               res.statusCode = 200;
               res.setHeader('Content-Type', 'text/html; charset=utf-8');
@@ -26,7 +28,7 @@ export default defineConfig(() => {
       },
       react(),
       tailwindcss(),
-      // Preserves the single-file standalone index.html in dist/ and copies any src/assets.
+      // Preserves the single-file standalone index.html in dist/, copies src/assets, and removes duplicate dist/assets.
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
@@ -34,19 +36,26 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcHtml = path.resolve(__dirname, 'index.html');
+          const distDir = path.resolve(rootDir, 'dist');
+          const srcHtml = path.resolve(rootDir, 'index.html');
           if (fs.existsSync(distDir) && fs.existsSync(srcHtml)) {
             fs.copyFileSync(srcHtml, path.resolve(distDir, 'index.html'));
           }
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const srcAssets = path.resolve(rootDir, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+          const dupBundledAssets = path.resolve(distDir, 'assets');
+          if (fs.existsSync(dupBundledAssets)) {
+            fs.rmSync(dupBundledAssets, {recursive: true, force: true});
+          }
         },
       },
     ],
+    optimizeDeps: {
+      entries: [],
+    },
     build: {
       rollupOptions: {
         external: ['three', /^three\/addons\//],
@@ -54,7 +63,7 @@ export default defineConfig(() => {
     },
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(rootDir, '.'),
       },
     },
     server: {
